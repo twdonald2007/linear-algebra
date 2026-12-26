@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.4　Matrix representation of a linear operator｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="f74">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="f74">
+  <h2>7.4　Matrix representation of a linear operator</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture10 p10–18</span>、<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture11 p1–3</span>　·　課本 7.4</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>求 coordinate vector [<span class="i">v</span>]<sub><span class="i">B</span></sub>，在 ℛ<sup>n</sup> 用一次 RREF 同時換好幾個 vectors 的座標。</li>
+    <li>寫出 [<span class="i">T</span>]<sub><span class="i">B</span></sub> = [ [<span class="i">T</span>(<span class="i">v</span><sub>1</sub>)]<sub><span class="i">B</span></sub> ⋯ [<span class="i">T</span>(<span class="i">v<sub>n</sub></span>)]<sub><span class="i">B</span></sub> ]，並用 <b>Theorem 7.10</b> 計算 <span class="i">T</span>(<span class="i">v</span>)。</li>
+    <li>用 [<span class="i">T</span>]<sub><span class="i">B</span></sub> 求 <span class="i">T</span> 的 eigenvalues、eigenvectors、inverse、null space、range，再換回原空間。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：coordinate vector 與 matrix representation</span>　$\mathcal{B} = \{\mathbf{v}_1,\ldots,\mathbf{v}_n\}$ 是 $V$ 的 ordered basis。$[\mathbf{v}]_{\mathcal{B}} = \Phi_{\mathcal{B}}(\mathbf{v})$；注意 $[\mathbf{v}_j]_{\mathcal{B}} = \mathbf{e}_j$。對 linear operator $T: V\to V$，$\Phi_{\mathcal{B}}T\Phi_{\mathcal{B}}^{-1}: \mathcal{R}^n\to\mathcal{R}^n$ 是 linear，它的 standard matrix 叫 $T$ 對 $\mathcal{B}$ 的 matrix representation：
+$$[T]_{\mathcal{B}} = \bigl[\,[T(\mathbf{v}_1)]_{\mathcal{B}}\ \ [T(\mathbf{v}_2)]_{\mathcal{B}}\ \cdots\ [T(\mathbf{v}_n)]_{\mathcal{B}}\,\bigr].$$</div>
+  <div class="thm"><span class="tag">Theorem 7.10</span>　對所有 $\mathbf{v}\in V$，
+$$[T(\mathbf{v})]_{\mathcal{B}} = [T]_{\mathcal{B}}\,[\mathbf{v}]_{\mathcal{B}} .$$
+<div class="src">Claim（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture10 p16</span>）：令 $A = [T]_{\mathcal{B}}$。(a) $T$ invertible $\iff$ $A$ invertible；(b) $\mathbf{v}$ 是 $T$ 的 eigenvector $\iff$ $[\mathbf{v}]_{\mathcal{B}}$ 是 $A$ 的 eigenvector（同一個 eigenvalue）；(c) $\mathbf{v}\in$ null space of $T$ $\iff$ $[\mathbf{v}]_{\mathcal{B}}\in\operatorname{Null} A$（range 對應 $\operatorname{Col} A$）。換 basis：$[T]_{\mathcal{B}}$ 與 $[T]_{\mathcal{B}'}$ 是 similar matrices。</div></div>
+  <div class="thm"><span class="tag">$T: V\to W$ 的版本（作業 51–53）</span>　$\mathcal{B}$、$\mathcal{C}$ 分別是 $V$、$W$ 的 basis，$\dim V = n$、$\dim W = m$。$m\times n$ 的 $[T]_{\mathcal{B}}^{\mathcal{C}}$ 第 $j$ 個 column 是 $[T(\mathbf{v}_j)]_{\mathcal{C}}$，且 $[T(\mathbf{v})]_{\mathcal{C}} = [T]_{\mathcal{B}}^{\mathcal{C}}[\mathbf{v}]_{\mathcal{B}}$。</div>
+  <div class="warn"><b>最常錯：column 放 <span class="i">T</span>(<span class="i">v<sub>j</sub></span>) 本身。</b>要放的是它對 <span class="i">B</span> 的座標。在 ℛ<sup>n</sup> 用非 standard basis 時這兩者不同（下面第二個例題）。另外 [<span class="i">T</span>]<sub><span class="i">B</span></sub> 的 eigenvectors 是 ℛ<sup>n</sup> 的座標，答案要用 <span class="i">Φ</span><sub><span class="i">B</span></sub><sup>−1</sup> 換回多項式或 matrix；basis 的順序換了，座標和 matrix 也跟著換。</div>
+
+  <div class="recipe"><h4>解題食譜：用 [<span class="i">T</span>]<sub><span class="i">B</span></sub> 解 <span class="i">T</span> 的問題</h4><ol>
+    <li>算每個 <span class="i">T</span>(<span class="i">v<sub>j</sub></span>)。</li>
+    <li>寫成 <span class="i">B</span> 的座標，當第 <span class="i">j</span> 個 column，得到 <span class="i">A</span> = [<span class="i">T</span>]<sub><span class="i">B</span></sub>。</li>
+    <li>對 <span class="i">A</span> 做 Ch 2–5 的計算（eigenvalues、<span class="i">A</span><sup>−1</sup>、Null <span class="i">A</span>…）。</li>
+    <li>把得到的 ℛ<sup>n</sup> vectors 用 <span class="i">Φ</span><sub><span class="i">B</span></sub><sup>−1</sup> 換回 <span class="i">V</span> 的元素。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture10 p13</span>、p16–17）：<span class="i">T</span>: <span class="i">𝒫</span><sub>2</sub> → <span class="i">𝒫</span><sub>2</sub>，<span class="i">T</span>(<span class="i">p</span>) = <span class="i">p</span>(0) + 3<span class="i">p</span>(1)<span class="i">x</span> + <span class="i">p</span>(2)<span class="i">x</span><sup>2</sup>，<span class="i">B</span> = {1, <span class="i">x</span>, <span class="i">x</span><sup>2</sup>}。</p>
+  <ol class="steps">
+    <li><div class="ask">算 <span class="i">T</span>(1)、<span class="i">T</span>(<span class="i">x</span>)、<span class="i">T</span>(<span class="i">x</span><sup>2</sup>)，寫出 [<span class="i">T</span>]<sub><span class="i">B</span></sub>。</div><div class="ans"><span class="i">T</span>(1) = 1 + 3<span class="i">x</span> + <span class="i">x</span><sup>2</sup>、<span class="i">T</span>(<span class="i">x</span>) = 3<span class="i">x</span> + 2<span class="i">x</span><sup>2</sup>、<span class="i">T</span>(<span class="i">x</span><sup>2</sup>) = 3<span class="i">x</span> + 4<span class="i">x</span><sup>2</sup>。<span class="i">A</span> = [<span class="i">T</span>]<sub><span class="i">B</span></sub> = <span class="mx" data-m="1,0,0;3,3,3;1,2,4"></span>。</div></li>
+    <li><div class="ask"><span class="i">T</span> 的 eigenvalues。</div><div class="ans">det(<span class="i">A − tI</span>) = (1 − <span class="i">t</span>)[(3 − <span class="i">t</span>)(4 − <span class="i">t</span>) − 6] = −(<span class="i">t</span> − 1)<sup>2</sup>(<span class="i">t</span> − 6)。eigenvalues 1（multiplicity 2）與 6。</div></li>
+    <li><div class="ask">eigenspaces，換回多項式。</div><div class="ans">Null(<span class="i">A − I</span>) = Span{(0, −3, 2)} → {−3<span class="i">x</span> + 2<span class="i">x</span><sup>2</sup>}；Null(<span class="i">A</span> − 6<span class="i">I</span>) = Span{(0, 1, 1)} → {<span class="i">x</span> + <span class="i">x</span><sup>2</sup>}。dim <span class="i">E</span><sub>1</sub> = 1 &lt; 2，所以 <span class="i">T</span> 找不到由 eigenvectors 組成的 basis。驗算：<span class="i">T</span>(<span class="i">x + x</span><sup>2</sup>) = 0 + 3·2<span class="i">x</span> + 6<span class="i">x</span><sup>2</sup> = 6(<span class="i">x + x</span><sup>2</sup>) ✓。</div></li>
+    <li><div class="ask"><span class="i">T</span><sup>−1</sup>。</div><div class="ans">det <span class="i">A</span> = 6 ≠ 0，<span class="i">T</span> invertible。<span class="i">A</span><sup>−1</sup> = (1/6)<span class="mx" data-m="6,0,0;-9,4,-3;3,-2,3"></span>，所以 <span class="i">T</span><sup>−1</sup>(<span class="i">a + bx + cx</span><sup>2</sup>) = <span class="i">a</span> + (1/6)(−9<span class="i">a</span> + 4<span class="i">b</span> − 3<span class="i">c</span>)<span class="i">x</span> + (1/6)(3<span class="i">a</span> − 2<span class="i">b</span> + 3<span class="i">c</span>)<span class="i">x</span><sup>2</sup>。</div></li>
+  </ol>
+  <p class="ex-title">逐步例題（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture10 p12–14</span>）：<span class="i">T</span>(<span class="i">x</span><sub>1</sub>, <span class="i">x</span><sub>2</sub>, <span class="i">x</span><sub>3</sub>) = (3<span class="i">x</span><sub>1</sub> + <span class="i">x</span><sub>3</sub>, <span class="i">x</span><sub>1</sub> + <span class="i">x</span><sub>2</sub>, −<span class="i">x</span><sub>1</sub> − <span class="i">x</span><sub>2</sub> + 3<span class="i">x</span><sub>3</sub>)，<span class="i">B</span> = {(1, 1, 1), (1, 2, 3), (2, 1, 1)}，求 [<span class="i">T</span>]<sub><span class="i">B</span></sub>。</p>
+  <ol class="steps">
+    <li><div class="ask">算 <span class="i">T</span>(<span class="i">v</span><sub>1</sub>)、<span class="i">T</span>(<span class="i">v</span><sub>2</sub>)、<span class="i">T</span>(<span class="i">v</span><sub>3</sub>)。</div><div class="ans">(4, 2, 1)、(6, 3, 6)、(7, 3, 0)。這些<b>還不是</b> columns。</div></li>
+    <li><div class="ask">一次求三個座標。</div><div class="ans">化簡 [<span class="i">v</span><sub>1</sub> <span class="i">v</span><sub>2</sub> <span class="i">v</span><sub>3</sub> | <span class="i">T</span>(<span class="i">v</span><sub>1</sub>) <span class="i">T</span>(<span class="i">v</span><sub>2</sub>) <span class="i">T</span>(<span class="i">v</span><sub>3</sub>)] 成 [<span class="i">I</span> | ⋯]，右半邊就是三個座標。</div></li>
+    <li><div class="ask">寫出 [<span class="i">T</span>]<sub><span class="i">B</span></sub> 並驗算第一個 column。</div><div class="ans">[<span class="i">T</span>]<sub><span class="i">B</span></sub> = <span class="mx" data-m="3,-9,8;-1,3,-3;1,6,1"></span>。驗算：3(1, 1, 1) − (1, 2, 3) + (2, 1, 1) = (4, 2, 1) = <span class="i">T</span>(<span class="i">v</span><sub>1</sub>) ✓。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="f74">
+    <li data-a="T"><span class="q">[<span class="i">T</span>(<span class="i">v</span>)]<sub><span class="i">B</span></sub> = [<span class="i">T</span>]<sub><span class="i">B</span></sub>[<span class="i">v</span>]<sub><span class="i">B</span></sub>。</span><span class="fb">Theorem 7.10。</span></li>
+    <li data-a="F"><span class="q">[<span class="i">T</span>]<sub><span class="i">B</span></sub> 的第 <span class="i">j</span> 個 column 是 <span class="i">T</span>(<span class="i">v<sub>j</sub></span>)。</span><span class="fb">是 [<span class="i">T</span>(<span class="i">v<sub>j</sub></span>)]<sub><span class="i">B</span></sub>，<span class="i">T</span>(<span class="i">v<sub>j</sub></span>) 可能根本不是 ℛ<sup>n</sup> 的 vector。</span></li>
+    <li data-a="T"><span class="q"><span class="i">T</span> invertible ⇔ [<span class="i">T</span>]<sub><span class="i">B</span></sub> invertible。</span><span class="fb">講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture10 p16</span> Claim (a)。</span></li>
+    <li data-a="T"><span class="q">同一個 <span class="i">T</span> 對不同 basis 的 matrix representations 是 similar。</span><span class="fb">所以它們有相同的 characteristic polynomial、eigenvalues、det、trace。</span></li>
+    <li data-a="F"><span class="q">[<span class="i">v</span>]<sub><span class="i">B</span></sub> 和 <span class="i">B</span> 中 vectors 的排列順序無關。</span><span class="fb"><span class="i">B</span> 是 ordered basis，換順序座標的分量也跟著換。</span></li>
+    <li data-a="T"><span class="q"><span class="i">U</span>(<span class="i">A</span>) = <span class="i">A</span><sup>T</sup> on <span class="i">M</span><sub>2×2</sub> 的 eigenvalues 是 1 與 −1。</span><span class="fb"><span class="i">U</span>(<span class="i">U</span>(<span class="i">A</span>)) = <span class="i">A</span> ⇒ <span class="i">λ</span><sup>2</sup> = 1。<span class="i">E</span><sub>1</sub> 是 symmetric matrices（dim 3），<span class="i">E</span><sub>−1</sub> 是 skew-symmetric matrices（dim 1）（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture11 p2–3</span>）。</span></li>
+  </ol>
+  <p class="score" data-score="f74"></p>
+
+  <h3>現在去寫作業</h3>
+  <table class="hw" id="hw" data-hw="f74"><thead><tr><th>題號</th><th>用哪個食譜／提示</th><th>完成</th></tr></thead><tbody>
+    <tr><td>10<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td><span class="i">B</span> = {<span class="i">e<sup>t</sup></span>, <span class="i">te<sup>t</sup></span>, <span class="i">t</span><sup>2</sup><span class="i">e<sup>t</sup></span>}、<span class="i">T = D</span>：<span class="i">D</span>(<span class="i">te<sup>t</sup></span>) = <span class="i">e<sup>t</sup></span> + <span class="i">te<sup>t</sup></span>，<span class="i">D</span>(<span class="i">t</span><sup>2</sup><span class="i">e<sup>t</sup></span>) = 2<span class="i">te<sup>t</sup></span> + <span class="i">t</span><sup>2</sup><span class="i">e<sup>t</sup></span>。和講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture10 p13</span> 的 {<span class="i">e<sup>t</sup></span>cos <span class="i">t</span>, <span class="i">e<sup>t</sup></span>sin <span class="i">t</span>} 同一個做法。</td></tr>
+    <tr><td>11<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>就是上面第一個例題。</td></tr>
+    <tr><td>12、16<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td><span class="i">M</span><sub>2×2</sub> 或 symmetric 2×2 的 basis：算 <span class="i">T</span>(<span class="i">v<sub>j</sub></span>) 後要寫成 <span class="i">B</span> 的組合。16 的 basis 不是 standard，要解一個小 linear system。</td></tr>
+    <tr><td>20、26<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>對 10、16 的 [<span class="i">T</span>]<sub><span class="i">B</span></sub> 求 eigenvalues 和 eigenspaces，最後一定要換回函數／matrix。</td></tr>
+    <tr><td>45、46<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>45：<span class="i">T</span>(<span class="i">A</span>) = (trace <span class="i">A</span>)<span class="i">B</span>，linear 用 trace 的 linearity；46：<span class="i">T</span>(<span class="i">A</span>) = <span class="i">BA</span>，invertible ⇔ <span class="i">B</span> invertible（⇐ inverse 是左乘 <span class="i">B</span><sup>−1</sup>；⇒ 若 <span class="i">B</span> singular，取 <span class="i">A</span> 的 columns 都在 Null <span class="i">B</span>）。</td></tr>
+    <tr><td>51–53<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td><span class="i">T</span>: <span class="i">V</span> → <span class="i">W</span> 的版本：第 <span class="i">j</span> 個 column 是 [<span class="i">T</span>(<span class="i">v<sub>j</sub></span>)]<sub><span class="i">C</span></sub>，matrix 是 <span class="i">m×n</span>（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture10 p18</span>）。</td></tr>
+    <tr><td>54、55<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>題目允許用計算機；先寫出 4×4 的 [<span class="i">T</span>]<sub><span class="i">B</span></sub>，再用計算器頁的特徵值工具核對。</td></tr>
+  </tbody></table>
+  <label class="done-toggle"><input type="checkbox" data-done="f74"> 我學完 7.4 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+<script src="../data/site.js"></script>
+<script src="../data/hw.js"></script>
+<script src="../hw/solutions.js"></script>
+<script src="../data/finalpast.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/hw.js"></script>
+</body>
+</html>

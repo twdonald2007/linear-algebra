@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.4　Least-squares approximation｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="f64">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="f64">
+  <h2>6.4　Least-squares approximation</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture08 p6–8</span>（p9 的 Inconsistent Systems of Linear Equations* 講義註明 not in any exam）　·　課本 6.4　·　先複習：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture08 p2–5</span> 的 orthogonal projection matrix</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>把「找一條線最貼近 <span class="i">n</span> 個資料點」寫成「在 Col <span class="i">C</span> 裡找最接近 <span class="i">y</span> 的 vector」。</li>
+    <li>用 normal equations <span class="i">C</span><sup>T</sup><span class="i">Ca</span> = <span class="i">C</span><sup>T</sup><span class="i">y</span> 求 least-squares line 與 least-squares quadratic。</li>
+    <li>算 error sum of squares <span class="i">E</span>，並用「residual 與 Col <span class="i">C</span> orthogonal」驗算。</li>
+  </ul></div>
+
+  <h3>先看圖</h3>
+  <p>拖動綠色的資料點。藍線是 least-squares line，紅色虛線是每個點的 vertical error <span class="i">y<sub>i</sub></span> − (<span class="i">a</span><sub>0</sub> + <span class="i">a</span><sub>1</sub><span class="i">x<sub>i</sub></span>)。<span class="i">E</span> 是這些紅線長度的平方和；藍線是讓 <span class="i">E</span> 最小的那一條。把所有點拖到同一條線上，<span class="i">E</span> 會變成 0。</p>
+  <div class="demo" id="lsqDemo">
+    <div class="row">
+      <canvas width="440" height="440" aria-label="可拖曳資料點的 least-squares line 圖"></canvas>
+      <div class="side">
+        <div class="chips">
+          <button class="chip" data-p="0,1;1,3;2,4;3,4">講義型例題</button>
+          <button class="chip" data-p="-3,-2;-1,-1;1,1;3,2">接近一直線</button>
+          <button class="chip" data-p="-2,3;-1,0;1,0;2,3">拋物線形</button>
+        </div>
+        <div class="read" aria-live="polite"></div>
+        <div class="hint"><span class="key" style="background:var(--green)"></span>資料點（可拖）　<span class="key" style="background:var(--cobalt)"></span>least-squares line　<span class="key" style="background:var(--rose)"></span>error</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：least-squares line</span>　給 $n$ 個資料點 $(x_1,y_1),\ldots,(x_n,y_n)$，$x_i$ 互不相同。對直線 $y = a_0 + a_1x$，error sum of squares 是
+$$E = \sum_{i=1}^{n}\bigl(y_i - (a_0 + a_1x_i)\bigr)^2 .$$
+使 $E$ 最小的直線叫 least-squares line。</div>
+  <div class="thm"><span class="tag">轉成 orthogonal projection</span>　令
+$$\mathbf{y} = \begin{bmatrix}y_1\\ \vdots\\ y_n\end{bmatrix},\quad \mathbf{v}_1 = \begin{bmatrix}1\\ \vdots\\ 1\end{bmatrix},\quad \mathbf{v}_2 = \begin{bmatrix}x_1\\ \vdots\\ x_n\end{bmatrix},\quad C = [\mathbf{v}_1\ \mathbf{v}_2],\quad W = \operatorname{Col} C .$$
+則 $E = \|\mathbf{y} - C\mathbf{a}\|^2$，$\mathbf{a} = (a_0, a_1)$。$E$ 最小 $\iff$ $C\mathbf{a}$ 是 $W$ 中最接近 $\mathbf{y}$ 的 vector，也就是 $C\mathbf{a} = P_W\mathbf{y}$。因為 $x_i$ 互不相同，$C$ 的 columns linearly independent，所以
+$$\mathbf{a} = (C^TC)^{-1}C^T\mathbf{y}, \qquad\text{等價於解 normal equations } C^TC\,\mathbf{a} = C^T\mathbf{y}.$$
+<div class="src">二次式 $y = a_0 + a_1x + a_2x^2$：再加一個 column $\mathbf{v}_3 = (x_1^2,\ldots,x_n^2)$，$n \ge 3$ 且 $x_i$ 互不相同時同一個公式成立。$k$ 次多項式同理。</div></div>
+  <div class="warn"><b>三個容易錯的地方：</b>(1) <span class="i">E</span> 量的是<b>垂直</b>距離的平方和，不是點到直線的垂直投影距離。(2) <span class="i">C</span> 的第一個 column 是全 1，對應 <span class="i">a</span><sub>0</sub>；順序寫反答案也會反。(3) 不必真的求 (<span class="i">C</span><sup>T</sup><span class="i">C</span>)<sup>−1</sup>，直接解 2×2 或 3×3 的 normal equations 比較快也比較不會算錯。</div>
+
+  <div class="recipe"><h4>解題食譜：least-squares line（或 quadratic）</h4><ol>
+    <li>寫出 <span class="i">C</span>（全 1、<span class="i">x<sub>i</sub></span>、需要時 <span class="i">x<sub>i</sub></span><sup>2</sup>）和 <span class="i">y</span>。</li>
+    <li>算 <span class="i">C</span><sup>T</sup><span class="i">C</span> 和 <span class="i">C</span><sup>T</sup><span class="i">y</span>（entry 就是 <span class="i">n</span>、Σ<span class="i">x<sub>i</sub></span>、Σ<span class="i">x<sub>i</sub></span><sup>2</sup>、Σ<span class="i">y<sub>i</sub></span>、Σ<span class="i">x<sub>i</sub>y<sub>i</sub></span>）。</li>
+    <li>解 <span class="i">C</span><sup>T</sup><span class="i">Ca</span> = <span class="i">C</span><sup>T</sup><span class="i">y</span>，寫出 <span class="i">y</span> = <span class="i">a</span><sub>0</sub> + <span class="i">a</span><sub>1</sub><span class="i">x</span>。</li>
+    <li>驗算：residual <span class="i">e = y − Ca</span> 的分量加起來要是 0（<span class="i">e</span> ⊥ <span class="i">v</span><sub>1</sub>），<span class="i">e</span>·<span class="i">v</span><sub>2</sub> 也要是 0。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題：資料點 (0, 1)、(1, 3)、(2, 4)、(3, 4)，求 least-squares line 與 <span class="i">E</span>。</p>
+  <ol class="steps">
+    <li><div class="ask">寫出 <span class="i">C</span> 與 <span class="i">y</span>。</div><div class="ans"><span class="i">C</span> = <span class="mx" data-m="1,0;1,1;1,2;1,3"></span>，<span class="i">y</span> = (1, 3, 4, 4)。</div></li>
+    <li><div class="ask">算 <span class="i">C</span><sup>T</sup><span class="i">C</span> 和 <span class="i">C</span><sup>T</sup><span class="i">y</span>。</div><div class="ans"><span class="i">C</span><sup>T</sup><span class="i">C</span> = <span class="mx" data-m="4,6;6,14"></span>（<span class="i">n</span> = 4、Σ<span class="i">x<sub>i</sub></span> = 6、Σ<span class="i">x<sub>i</sub></span><sup>2</sup> = 14），<span class="i">C</span><sup>T</sup><span class="i">y</span> = (12, 23)（Σ<span class="i">y<sub>i</sub></span> = 12、Σ<span class="i">x<sub>i</sub>y<sub>i</sub></span> = 0 + 3 + 8 + 12 = 23）。</div></li>
+    <li><div class="ask">解 normal equations。</div><div class="ans">4<span class="i">a</span><sub>0</sub> + 6<span class="i">a</span><sub>1</sub> = 12、6<span class="i">a</span><sub>0</sub> + 14<span class="i">a</span><sub>1</sub> = 23 ⇒ <span class="i">a</span><sub>1</sub> = 1、<span class="i">a</span><sub>0</sub> = 3/2。least-squares line：<span class="i">y</span> = 3/2 + <span class="i">x</span>。</div></li>
+    <li><div class="ask">算 <span class="i">E</span> 並驗算。</div><div class="ans">直線在 <span class="i">x</span> = 0, 1, 2, 3 的值是 3/2, 5/2, 7/2, 9/2，residual <span class="i">e</span> = (−1/2, 1/2, 1/2, −1/2)，<span class="i">E</span> = 4 · 1/4 = 1。驗算：分量和 = 0 ✓；<span class="i">e</span>·(0, 1, 2, 3) = 0 + 1/2 + 1 − 3/2 = 0 ✓。注意這條線一個資料點都沒經過，這很正常。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="f64">
+    <li data-a="T"><span class="q">least-squares line 讓資料點到直線的 vertical error 平方和最小。</span><span class="fb">這就是 <span class="i">E</span> 的定義。</span></li>
+    <li data-a="F"><span class="q">least-squares line 一定至少經過兩個資料點。</span><span class="fb">上面的例題一個點都沒經過。</span></li>
+    <li data-a="T"><span class="q">若所有資料點都在同一條直線上，least-squares line 就是那條直線。</span><span class="fb">那條線使 <span class="i">E</span> = 0，不可能更小。</span></li>
+    <li data-a="T"><span class="q">residual <span class="i">e = y − Ca</span> 與 Col <span class="i">C</span> orthogonal。</span><span class="fb"><span class="i">Ca = P<sub>W</sub>y</span>，所以 <span class="i">e</span> ∈ <span class="i">W</span><sup>⊥</sup>；這就是 <span class="i">C</span><sup>T</sup><span class="i">e</span> = 0，也就是 normal equations。</span></li>
+    <li data-a="F"><span class="q">就算所有 <span class="i">x<sub>i</sub></span> 都相等，<span class="i">C</span><sup>T</sup><span class="i">C</span> 仍然 invertible。</span><span class="fb">那時 <span class="i">v</span><sub>2</sub> = <span class="i">x</span><sub>1</sub><span class="i">v</span><sub>1</sub>，columns linearly dependent，<span class="i">C</span><sup>T</sup><span class="i">C</span> singular。</span></li>
+    <li data-a="T"><span class="q"><span class="i">Ca</span> 等於 <span class="i">y</span> 在 Col <span class="i">C</span> 上的 orthogonal projection。</span><span class="fb">closest vector property：<span class="i">W</span> 中最接近 <span class="i">y</span> 的就是 <span class="i">P<sub>W</sub>y</span>。</span></li>
+  </ol>
+  <p class="score" data-score="f64"></p>
+
+  <h3>現在去寫作業</h3>
+  <table class="hw" id="hw" data-hw="f64"><thead><tr><th>題號</th><th>用哪個食譜／提示</th><th>完成</th></tr></thead><tbody>
+    <tr><td>3<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>五個點的 least-squares line，照食譜。對答案：<span class="i">y</span> = 16/5 + (8/5)<span class="i">x</span>。</td></tr>
+    <tr><td>11<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td><span class="i">n</span> = 2 是二次式，<span class="i">C</span> 有三個 columns。這四個點剛好在 <span class="i">y</span> = 3 − <span class="i">x</span> + <span class="i">x</span><sup>2</sup> 上，所以 <span class="i">E</span> = 0。</td></tr>
+    <tr><td>34<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>設 <span class="i">c</span><sub>1</sub><span class="i">v</span><sub>1</sub> + <span class="i">c</span><sub>2</sub><span class="i">v</span><sub>2</sub> + <span class="i">c</span><sub>3</sub><span class="i">v</span><sub>3</sub> = 0，代表多項式 <span class="i">c</span><sub>1</sub> + <span class="i">c</span><sub>2</sub><span class="i">x</span> + <span class="i">c</span><sub>3</sub><span class="i">x</span><sup>2</sup> 有 <span class="i">n</span> ≥ 3 個相異的根，所以是零多項式。</td></tr>
+    <tr><td>35<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>兩個方向：<span class="i">v</span> 是解 ⇔ <span class="i">A</span>(<span class="i">v − v</span><sub>0</sub>) = <span class="i">c − c</span> = 0 ⇔ <span class="i">v − v</span><sub>0</sub> ∈ Null <span class="i">A</span>。</td></tr>
+  </tbody></table>
+  <label class="done-toggle"><input type="checkbox" data-done="f64"> 我學完 6.4 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+<script src="../data/site.js"></script>
+<script src="../data/hw.js"></script>
+<script src="../hw/solutions.js"></script>
+<script src="../data/finalpast.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/hw.js"></script>
+<script src="../assets/js/plane.js"></script>
+<script src="../assets/js/demos/lsq.js"></script>
+</body>
+</html>

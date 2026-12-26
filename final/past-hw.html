@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歷屆期末出過的功課｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="fpast">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="fpast">
+  <h2>歷屆期末出過的功課</h2>
+  <p class="lede">把 Ch 5–7 的指定功課逐題對照 2011–2024 共 12 份期末（缺 2017、2023）。<b>原題</b>是期末題目和功課幾乎一字不差；<b>同型</b>是同一個命題或同一種算法，只換數字或換空間。點題號會跳到那一節的功課表，表裡同樣標了 <span class="fp o">期末原題</span> <span class="fp s">期末同型</span>。</p>
+  <div class="thm"><b>重點：</b>期末大約一半的題目在功課裡找得到原題或同型題，T/F 和證明題最明顯。先做「原題」，再每種「同型」挑一題算。課本 6.5-45 不在指定功課裡，但 2022 Q3、2024 Q2 都是它的原文，一定要做。</div>
+  <div class="seg" role="group" aria-label="篩選" id="fpFilter" style="margin:1rem 0">
+    <button type="button" data-f="all" aria-pressed="true">全部</button><button type="button" data-f="原題" aria-pressed="false">只看原題</button><button type="button" data-f="同型" aria-pressed="false">只看同型</button>
+  </div>
+  <p id="fpCount" class="meta"></p>
+  <table class="hw" id="fpTable"><thead><tr><th>功課</th><th>等級</th><th>歷屆期末</th></tr></thead><tbody></tbody></table>
+  <p class="meta">完整說明（包括期末出過但功課沒有、功課有但期末沒出過的部分）在電腦上的 <code>Final/功課與期末對照.md</code>。</p>
+  <label class="done-toggle"><input type="checkbox" data-done="fpast"> 我把原題都做完了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+<script src="../data/site.js"></script>
+<script src="../data/finalpast.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/pasthw.js"></script>
+</body>
+</html>

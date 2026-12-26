@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首頁｜線性代數自學站</title>
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body data-root="" data-page="home">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<header class="hero">
+  <div>
+    <h1>先懂，再寫作業</h1>
+    <p class="when">期中：Ch 1–3、4.1–4.3　·　Quiz 2：Ch 5、6.1–6.3　·　期末新增：6.4–6.6、Ch 7<br>期末考 12/28（一）10:00–12:00，範圍 Ch 5、6、7，距離還有 <b id="days">–</b> 天</p>
+    <p class="lede">期中、Quiz 2 和期末的範圍放在同一個網站，每一節都照同一個順序走：先用圖看懂在幹嘛，再記住定理，接著照「解題食譜」一步一步做例題，最後用是非題自我檢測，才去寫作業和考古題。</p>
+  </div>
+  <div>
+    <canvas id="heroCanvas" width="420" height="420" aria-label="矩陣把平面變形的動畫，特徵方向以藍線標示"></canvas>
+    <div class="cap">矩陣 <span class="mx" data-m="2,1;1,2"></span> 把整個平面拉歪，只有藍色兩條線上的向量方向不變：這兩條就是特徵向量的方向。</div>
+  </div>
+</header>
+<ol class="how" aria-label="使用方法">
+  <li><b>看圖</b>：拖動圖上的向量，先有幾何直覺（3Blue1Brown 的做法）。</li>
+  <li><b>記定理與食譜</b>：定理編號對應老師講義，食譜是考試的固定步驟。</li>
+  <li><b>逐步例題</b>：每一步先自己想，再按「看這一步」對答案。</li>
+  <li><b>自測後寫題目</b>：是非題答對 80% 以上，再做下面的作業清單（Quiz 2）或考古題清單（期中）。</li>
+</ol>
+<div id="parts"></div>
+<footer>
+  <p>期中部分來源：馮世邁老師 Lecture01–05；課本 Ch 1–3、Sec 4.1–4.3（排除 * 小節）；2015–2024 歷屆期中考與官方解答（2019、2023、2025 缺檔）。</p>
+  <p>Quiz 2 部分題目與頁碼來源：Spence, Insel &amp; Friedberg《Elementary Linear Algebra: A Matrix Approach》2nd ed. 習題；馮世邁老師 Lecture06、Lecture07、ALecture08；outline-2026 作業清單；2024/11/29 Quiz 2。進度只存在這台電腦的瀏覽器裡。</p>
+</footer>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="data/site.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/plane.js"></script>
+<script src="assets/js/demos/hero.js"></script>
+</body>
+</html>

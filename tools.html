@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>對答案計算器｜線性代數自學站</title>
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body data-root="" data-page="tools">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="tools">
+  <h2>對答案計算器</h2>
+  <p class="lede">寫完作業用來核對，用分數精確計算。<b>先自己寫再按</b>，不然就變成看解答了。數字用空白或逗號分開，分數寫成 1/2。</p>
+
+  
+  <div class="tool" id="toolRref">
+    <h3 style="margin-top:0">RREF、rank 與三個 subspaces 的 basis（期中）</h3>
+    <label for="rrefIn" class="meta">每個 row 一行</label>
+    <textarea id="rrefIn" spellcheck="false">1 -1 2 2 1 2
+-1 1 -2 2 3 6
+2 -3 4 2 0 3
+-3 2 -6 0 3 9</textarea>
+    <label class="chk"><input type="checkbox" id="rrefAug" checked> 最後一個 column 是 b（augmented matrix）</label><br>
+    <button class="go" data-run2="rref">算 RREF、general solution、Col／Row／Null 的 basis</button>
+    <div class="out" aria-live="polite"></div>
+  </div>
+
+  <div class="tool" id="toolDet">
+    <h3 style="margin-top:0">Determinant 與 inverse（期中）</h3>
+    <label for="detIn" class="meta">方陣，每個 row 一行</label>
+    <textarea id="detIn" spellcheck="false">2 1 5 2
+2 1 8 1
+2 -1 5 3
+4 -2 10 3</textarea>
+    <button class="go" data-run2="det">算 det A 與 A<sup>−1</sup></button>
+    <div class="out" aria-live="polite"></div>
+  </div>
+
+  <div class="tool" id="toolLsq">
+    <h3 style="margin-top:0">Least-squares line／quadratic（期末 6.4）</h3>
+    <label for="lsqIn" class="meta">每行一個資料點：x y</label>
+    <textarea id="lsqIn" spellcheck="false">1 5
+2 6
+3 8
+4 10
+5 11</textarea>
+    <label class="chk">次數 <select id="lsqDeg"><option value="1">1（直線）</option><option value="2">2（二次式）</option></select></label><br>
+    <button class="go" data-run3="lsq">解 normal equations</button>
+    <div class="out" aria-live="polite"></div>
+  </div>
+
+  <div class="tool" id="toolEig">
+    <h3 style="margin-top:0">特徵值與對角化（2×2 到 4×4，Quiz 2）</h3>
+    <label for="eigIn" class="meta">每列一行</label>
+    <textarea id="eigIn" spellcheck="false">1 -2 2
+8 11 -8
+4 4 -1</textarea>
+    <button class="go" data-run="eig">算 CP、特徵空間、P 和 D</button>
+    <div class="out" aria-live="polite"></div>
+  </div>
+
+  <div class="tool" id="toolProj">
+    <h3 style="margin-top:0">Gram–Schmidt 與投影矩陣 P<sub>W</sub></h3>
+    <label for="projIn" class="meta">每行一個生成 W 的向量</label>
+    <textarea id="projIn" spellcheck="false">1 0 -1 1
+2 1 -1 0</textarea>
+    <label for="projV" class="meta">要投影的向量 v（可留白）</label>
+    <textarea id="projV" spellcheck="false" style="min-height:2.4rem">1 2 3 4</textarea>
+    <button class="go" data-run="proj">算正交基底、P<sub>W</sub>、投影</button>
+    <div class="out" aria-live="polite"></div>
+  </div>
+
+  <div class="tool" id="toolPerp">
+    <h3 style="margin-top:0">正交補空間 S<sup>⊥</sup></h3>
+    <label for="perpIn" class="meta">每行一個 S 中的向量</label>
+    <textarea id="perpIn" spellcheck="false">1 -1 2</textarea>
+    <button class="go" data-run="perp">求 S<sup>⊥</sup> 的基底</button>
+    <div class="out" aria-live="polite"></div>
+  </div>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="data/site.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/linalg.js"></script>
+<script src="assets/js/tools.js"></script>
+</body>
+</html>

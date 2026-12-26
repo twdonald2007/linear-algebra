@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2　Basis 與 dimension｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="m42">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="m42">
+  <h2>4.2　Basis 與 dimension</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture04 p.6–14</span>、<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture05 p.1–5</span>　·　課本 4.2　·　歷屆：basis 的兩個條件 8 年都考</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>說出 basis = linearly independent + spans，dimension = basis 的 vector 個數。</li>
+    <li>從 <span class="i">Ax</span> = 0 的參數式取 Null <span class="i">A</span> 的 basis。</li>
+    <li>已知 dim <span class="i">V</span> = <span class="i">k</span> 時，<span class="i">k</span> 個 vectors 只要證 linearly independent 或 spans 其中一個。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：basis 與 dimension</span>　$V$ 是 nonzero subspace。$V$ 的一個 basis 是同時滿足 (1) linearly independent、(2) spans $V$ 的有限集合。$V$ 的所有 bases 都有相同個數的 vectors，這個數叫 $\dim V$。
+<div class="src">$\{\mathbf{e}_1,\ldots,\mathbf{e}_n\}$ 是 $\mathcal{R}^n$ 的 standard basis，$\dim\mathcal{R}^n = n$。依本課本慣例零 subspace 不談 basis，但定義 $\dim\{\mathbf{0}\} = 0$。</div></div>
+  <div class="thm"><span class="tag">定理</span>　設 $\dim V = k$，$S \subseteq V$。
+(1) linearly independent 的 $S$ 至多 $k$ 個 vectors；spans $V$ 的 $S$ 至少 $k$ 個。
+(2) 若 $S$ 恰有 $k$ 個 vectors：$S$ linearly independent $\iff$ $S$ spans $V$ $\iff$ $S$ 是 basis。
+(3) Reduction Theorem：generating set 可以刪成 basis；Extension Theorem：linearly independent set 可以擴充成 basis。
+(4) $V \subseteq W \Rightarrow \dim V \le \dim W$；若再有 $\dim V = \dim W$，則 $V = W$。</div>
+  <div class="warn"><b>basis 是 vectors 的集合：</b>不是 RREF 裡的數字 1，也不包含 particular solution。basis 不唯一，但個數唯一。<span class="i">M</span> 和 <span class="i">M</span><sup>−1</sup> 的 columns 都可以是 ℛ<sup>n</sup> 的 basis，推不出 <span class="i">M = M</span><sup>−1</sup>（2022 Q1(g)）。</div>
+
+  <div class="recipe"><h4>解題食譜：Null <span class="i">A</span> 的 basis</h4><ol>
+    <li><span class="i">A</span> 化成 RREF。</li>
+    <li>寫出 <span class="i">Ax</span> = 0 的參數式 <span class="i">x</span> = <span class="i">t</span><sub>1</sub><span class="i">v</span><sub>1</sub> + ⋯ + <span class="i">t<sub>k</sub>v<sub>k</sub></span>。</li>
+    <li>{<span class="i">v</span><sub>1</sub>, …, <span class="i">v<sub>k</sub></span>} 就是 basis，dim = free variable 個數。</li>
+    <li>把每個 <span class="i">v<sub>i</sub></span> 代回原方程驗算。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題（2024 期中 Q8）：<span class="i">S</span> = {<span class="i">x</span> ∈ ℛ<sup>4</sup> : <span class="i">x</span><sub>1</sub> − <span class="i">x</span><sub>2</sub> + 2<span class="i">x</span><sub>3</sub> = 0, <span class="i">x</span><sub>3</sub> + 3<span class="i">x</span><sub>4</sub> = 0}。證明是 subspace，求 basis 與 dimension。</p>
+  <ol class="steps">
+    <li><div class="ask">寫成 Null <span class="i">A</span>。</div><div class="ans"><span class="i">S</span> = Null <span class="i">A</span>，<span class="i">A</span> = <span class="mx" data-m="1,-1,2,0;0,0,1,3"></span>。null space 一定是 subspace。</div></li>
+    <li><div class="ask">化成 RREF。</div><div class="ans">−2r<sub>2</sub> + r<sub>1</sub> → r<sub>1</sub>：<span class="mx" data-m="1,-1,0,-6;0,0,1,3"></span>。pivot 在 columns 1、3，<span class="i">x</span><sub>2</sub>、<span class="i">x</span><sub>4</sub> free。</div></li>
+    <li><div class="ask">參數式。</div><div class="ans"><span class="i">x</span><sub>1</sub> = <span class="i">x</span><sub>2</sub> + 6<span class="i">x</span><sub>4</sub>，<span class="i">x</span><sub>3</sub> = −3<span class="i">x</span><sub>4</sub>：<span class="i">x</span> = <span class="i">x</span><sub>2</sub>(1, 1, 0, 0) + <span class="i">x</span><sub>4</sub>(6, 0, −3, 1)。</div></li>
+    <li><div class="ask">basis、dimension、驗算。</div><div class="ans">basis {(1, 1, 0, 0), (6, 0, −3, 1)}，dim <span class="i">S</span> = 2。代 (6, 0, −3, 1)：6 − 0 − 6 = 0 ✓、−3 + 3 = 0 ✓。</div></li>
+  </ol>
+  <p class="ex-title">證明題（2020 Q5 型）：{<span class="i">u<sub>1</sub>, …, u<sub>k</sub></span>} 是 <span class="i">V</span> 的 basis，證明 {<span class="i">u</span><sub>1</sub> + ⋯ + <span class="i">u<sub>k</sub></span>, <span class="i">u</span><sub>2</sub>, …, <span class="i">u<sub>k</sub></span>} 也是 basis。</p>
+  <ol class="steps">
+    <li><div class="ask">為什麼只要證 linearly independent？</div><div class="ans">新集合在 <span class="i">V</span> 裡、恰有 <span class="i">k</span> = dim <span class="i">V</span> 個 vectors，由定理 (2) 只需證其一。</div></li>
+    <li><div class="ask">設 linear combination = 0 並改寫。</div><div class="ans"><span class="i">c</span><sub>1</sub>(<span class="i">u</span><sub>1</sub> + ⋯ + <span class="i">u<sub>k</sub></span>) + <span class="i">c</span><sub>2</sub><span class="i">u</span><sub>2</sub> + ⋯ + <span class="i">c<sub>k</sub>u<sub>k</sub></span> = <span class="i">c</span><sub>1</sub><span class="i">u</span><sub>1</sub> + (<span class="i">c</span><sub>1</sub> + <span class="i">c</span><sub>2</sub>)<span class="i">u</span><sub>2</sub> + ⋯ + (<span class="i">c</span><sub>1</sub> + <span class="i">c<sub>k</sub></span>)<span class="i">u<sub>k</sub></span> = 0。</div></li>
+    <li><div class="ask">用原 basis linearly independent。</div><div class="ans"><span class="i">c</span><sub>1</sub> = 0，<span class="i">c</span><sub>1</sub> + <span class="i">c<sub>i</sub></span> = 0 ⇒ 所有 <span class="i">c<sub>i</sub></span> = 0。得證。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="m42">
+    <li data-a="T"><span class="q">ℛ<sup>3</sup> 的任何 basis 都恰有 3 個 vectors。</span><span class="fb">dim ℛ<sup>3</sup> = 3。</span></li>
+    <li data-a="T"><span class="q">ℛ<sup>3</sup> 中 3 個 linearly independent vectors 一定是 ℛ<sup>3</sup> 的 basis。</span><span class="fb">個數 = dimension，只需證其一。</span></li>
+    <li data-a="F"><span class="q">一個 subspace 的 basis 是唯一的。</span><span class="fb">{<span class="i">e</span><sub>1</sub>, <span class="i">e</span><sub>2</sub>} 和 {<span class="i">e</span><sub>1</sub>, <span class="i">e</span><sub>1</sub> + <span class="i">e</span><sub>2</sub>} 都是 ℛ<sup>2</sup> 的 basis。</span></li>
+    <li data-a="T"><span class="q">若 <span class="i">S</span> spans <span class="i">V</span> 且 dim <span class="i">V</span> = 4，則 <span class="i">S</span> 至少有 4 個 vectors。</span><span class="fb">generating set 可刪成 basis，basis 有 4 個。</span></li>
+    <li data-a="F"><span class="q">dim{0} = 1。</span><span class="fb">dim{0} = 0。</span></li>
+    <li data-a="T"><span class="q"><span class="i">V</span> ⊆ <span class="i">W</span> 且 dim <span class="i">V</span> = dim <span class="i">W</span>，則 <span class="i">V = W</span>。</span><span class="fb"><span class="i">V</span> 的 basis 是 <span class="i">W</span> 中 dim <span class="i">W</span> 個 linearly independent vectors，所以也 spans <span class="i">W</span>。</span></li>
+  </ol>
+  <p class="score" data-score="m42"></p>
+
+  <h3>現在去寫考古題</h3>
+  <div data-exams="m42"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="m42"> 我學完 4.2 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/exams.js"></script>
+<script src="../assets/js/exams.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1　Subspace｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="m41">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="m41">
+  <h2>4.1　Subspace</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture04 p.1–5</span>　·　課本 4.1　·　歷屆：判斷 subspace 8 年中 7 年考，而且常是大題</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>用三個條件證明一個集合是 subspace，或指出哪個條件失敗並給反例。</li>
+    <li>知道 Null <span class="i">A</span>、Col <span class="i">A</span>、Row <span class="i">A</span>、Span <span class="i">S</span> 都是 subspace，並說出各自在哪個 ℛ<sup>k</sup> 裡。</li>
+    <li>處理 <span class="i">V</span> + <span class="i">W</span>、<span class="i">V</span> ∩ <span class="i">W</span>、<span class="i">V</span> ∪ <span class="i">W</span>、<span class="i">T</span>(<span class="i">V</span>) 這類證明題。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：subspace</span>　$W \subseteq \mathcal{R}^n$ 是 subspace，若
+(1) $\mathbf{0}\in W$；(2) $\mathbf{u},\mathbf{v}\in W \Rightarrow \mathbf{u}+\mathbf{v}\in W$；(3) $\mathbf{u}\in W,\ c\in\mathcal{R} \Rightarrow c\mathbf{u}\in W$。</div>
+  <div class="thm"><span class="tag">定理：與 matrix 有關的 subspaces</span>　$A$ 為 $m\times n$：
+$$\operatorname{Null} A = \{\mathbf{x}\in\mathcal{R}^n : A\mathbf{x}=\mathbf{0}\} \subseteq \mathcal{R}^n,\quad \operatorname{Col} A = \operatorname{Span}\{\mathbf{a}_1,\ldots,\mathbf{a}_n\}\subseteq\mathcal{R}^m,\quad \operatorname{Row} A = \operatorname{Col} A^T \subseteq \mathcal{R}^n$$
+都是 subspace。$\operatorname{Span} S$ 是包含 $S$ 的最小 subspace。若 $T = T_A$，range of $T$ = $\operatorname{Col} A$，null space of $T$ = $\operatorname{Null} A$。</div>
+  <div class="thm"><span class="tag">性質</span>　$V$、$W$ 是 subspaces，則 $V\cap W$ 與 $V+W = \{\mathbf{v}+\mathbf{w}\}$ 都是 subspace；$V\cup W$ 一般不是（除非其中一個包含另一個）。$T$ linear 時，$T(V)$ 與 $\{\mathbf{u} : T(\mathbf{u})\in W\}$ 都是 subspace。$\mathbf{v}+W$ 是 subspace $\iff \mathbf{v}\in W$。</div>
+  <div class="warn"><b>看到平方不要急著說不是：</b>實數上 <span class="i">x</span><sup>2</sup> + <span class="i">y</span><sup>2</sup> = 0 ⇔ <span class="i">x = y</span> = 0，是零 subspace；(<span class="i">x + y</span>)<sup>2</sup> = 0 ⇔ <span class="i">x + y</span> = 0，也是 subspace。<span class="i">Ax = b</span>（<span class="i">b</span> ≠ 0）的解集合不含 0，一定不是 subspace。</div>
+
+  <div class="recipe"><h4>解題食譜：判斷 subspace</h4><ol>
+    <li>0 在不在？不在就直接「不是」，寫出 0 不滿足的那條式子。</li>
+    <li>能寫成 Null <span class="i">C</span>（一組 homogeneous 線性方程）或 Span <span class="i">S</span>？能就是 subspace，一句話引用定理。</li>
+    <li>都不行就找反例：兩個元素相加跑出去，或乘 −1、乘 2 跑出去。</li>
+    <li>題目要 dimension 時，Null <span class="i">C</span> 的 dimension = <span class="i">n</span> − rank <span class="i">C</span>。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題（2024 期中 Q4）：判斷 ℛ<sup>3</sup> 的子集是否為 subspace，是的話求 dimension。</p>
+  <ol class="steps">
+    <li><div class="ask"><span class="i">S</span><sub>1</sub> = {(<span class="i">x, y, z</span>) : <span class="i">x</span> + 2<span class="i">y</span> − <span class="i">z</span> = 0}。</div><div class="ans"><span class="i">S</span><sub>1</sub> = Null [1 2 −1]，是 subspace。rank 1，dimension = 3 − 1 = 2。</div></li>
+    <li><div class="ask"><span class="i">S</span><sub>2</sub> = {(<span class="i">x, y, z</span>) : <span class="i">x</span><sup>2</sup> + <span class="i">y</span><sup>2</sup> + <span class="i">z</span><sup>2</sup> = 1}。</div><div class="ans">0 + 0 + 0 ≠ 1，0 ∉ <span class="i">S</span><sub>2</sub>，不是 subspace。</div></li>
+    <li><div class="ask"><span class="i">S</span><sub>3</sub> = {(<span class="i">x, y, z</span>) : <span class="i">x + y + z</span> = 0 且 2<span class="i">x</span> − <span class="i">y = z</span>}。</div><div class="ans">移項成 2<span class="i">x</span> − <span class="i">y</span> − <span class="i">z</span> = 0，<span class="i">S</span><sub>3</sub> = Null <span class="mx" data-m="1,1,1;2,-1,-1"></span>，是 subspace。</div></li>
+    <li><div class="ask">求 dim <span class="i">S</span><sub>3</sub>。</div><div class="ans">RREF = <span class="mx" data-m="1,0,0;0,1,1"></span>，rank 2，dimension = 1，basis {(0, −1, 1)}。</div></li>
+  </ol>
+  <p class="ex-title">證明題（2021 Q2 型）：<span class="i">V</span>、<span class="i">W</span> 是 ℛ<sup>n</sup> 的 subspaces，證明 <span class="i">V</span> + <span class="i">W</span> 是 subspace。</p>
+  <ol class="steps">
+    <li><div class="ask">零向量。</div><div class="ans">0 = 0 + 0，0 ∈ <span class="i">V</span>、0 ∈ <span class="i">W</span>，所以 0 ∈ <span class="i">V</span> + <span class="i">W</span>。</div></li>
+    <li><div class="ask">加法封閉。</div><div class="ans">(<span class="i">v</span><sub>1</sub> + <span class="i">w</span><sub>1</sub>) + (<span class="i">v</span><sub>2</sub> + <span class="i">w</span><sub>2</sub>) = (<span class="i">v</span><sub>1</sub> + <span class="i">v</span><sub>2</sub>) + (<span class="i">w</span><sub>1</sub> + <span class="i">w</span><sub>2</sub>)，括號分別在 <span class="i">V</span>、<span class="i">W</span>。</div></li>
+    <li><div class="ask">scalar multiplication 封閉。</div><div class="ans"><span class="i">c</span>(<span class="i">v + w</span>) = <span class="i">cv</span> + <span class="i">cw</span> ∈ <span class="i">V</span> + <span class="i">W</span>。三條件成立。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="m41">
+    <li data-a="T"><span class="q">{0} 是 ℛ<sup>n</sup> 的 subspace。</span><span class="fb">三個條件都成立（零 subspace）。</span></li>
+    <li data-a="F"><span class="q">{(<span class="i">x, y</span>) : <span class="i">x + y</span> = 1} 是 ℛ<sup>2</sup> 的 subspace。</span><span class="fb">0 + 0 ≠ 1。</span></li>
+    <li data-a="F"><span class="q">{(<span class="i">x, y</span>) : <span class="i">x</span><sup>2</sup> + <span class="i">y</span><sup>2</sup> = 0} 不是 subspace。</span><span class="fb">這個集合就是 {0}，是 subspace。</span></li>
+    <li data-a="T"><span class="q">兩個 subspaces 的交集是 subspace。</span><span class="fb">三個條件在兩邊都成立。</span></li>
+    <li data-a="F"><span class="q">兩個 subspaces 的聯集一定是 subspace。</span><span class="fb"><span class="i">x</span> 軸 ∪ <span class="i">y</span> 軸：<span class="i">e</span><sub>1</sub> + <span class="i">e</span><sub>2</sub> 不在裡面。</span></li>
+    <li data-a="F"><span class="q"><span class="i">A</span> 是 <span class="i">m×n</span>，Col <span class="i">A</span> 是 ℛ<sup>n</sup> 的 subspace。</span><span class="fb">columns 在 ℛ<sup>m</sup>，所以 Col <span class="i">A</span> ⊆ ℛ<sup>m</sup>。</span></li>
+    <li data-a="F"><span class="q"><span class="i">Ax = b</span>（<span class="i">b</span> ≠ 0）的解集合是 subspace。</span><span class="fb"><span class="i">A</span>0 = 0 ≠ <span class="i">b</span>，0 不在裡面。</span></li>
+  </ol>
+  <p class="score" data-score="m41"></p>
+
+  <h3>現在去寫考古題</h3>
+  <div data-exams="m41"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="m41"> 我學完 4.1 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/exams.js"></script>
+<script src="../assets/js/exams.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

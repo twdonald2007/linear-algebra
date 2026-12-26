@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末模擬卷 I・II・III（全英文 A4）｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body data-root="../" data-page="fmock" data-mockset="final">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="fmock">
+  <h2>期末模擬卷 I・II・III（全英文 A4）</h2>
+  <p class="lede">三份新出的期末模擬卷，範圍是 Ch 5、6.1–6.6、Ch 7，所有打 * 的內容都不考（Lecture11 p6）。每份 120 分鐘、100 分，題型是選擇、填充、是非附理由、計算和證明，數值答案都用程式以分數精確驗算過。按「看 A4 考卷」翻完整頁面，或按「下載考卷 PDF」「下載詳解 PDF」存到電腦再列印。</p>
+  <div class="thm"><b>出題依據：</b>這三份是在拿到歷屆期末卷之前出的，參考的是歷屆 midterm、Quiz 2 的題型，再配合期末範圍、講義例題和作業題。真正的期末沒有選擇、填充，證明比重也更高，請搭配「歷屆期末出過的功課」一起準備。</div>
+  <div class="mk-grid" id="mkGrid"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="fmock"> 我寫完三份期末模擬卷了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+<div id="a4v" role="dialog" aria-modal="true" aria-labelledby="a4t">
+  <div class="bar">
+    <span class="t" id="a4t">Mock Exam</span>
+    <div class="seg" role="group" aria-label="考卷或詳解"><button type="button" id="a4e" aria-pressed="true">考卷</button><button type="button" id="a4s" aria-pressed="false">詳解</button></div>
+    <button type="button" class="ic" id="a4z" title="放大／適合寬度" aria-label="放大或適合寬度">⤢</button>
+    <a class="mk-btn pri" id="a4pdf" href="#" target="_blank" rel="noopener">開啟 PDF</a>
+    <button type="button" class="ic" id="a4x" aria-label="關閉">✕</button>
+  </div>
+  <div id="a4pages"></div>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/mock-papers.js"></script>
+</body>
+</html>

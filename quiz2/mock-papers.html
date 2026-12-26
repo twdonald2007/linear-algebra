@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模擬卷 I・II（全英文 A4）｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body data-root="../" data-page="mock2">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="mock2">
+  <h2>模擬卷 I・II（全英文 A4）</h2>
+  <p class="lede">兩份新出的 Quiz 2 模擬卷，題型比 2024 那份多：選擇、填充、是非附理由、計算、證明都有。每份 50 分鐘、100 分，數字全新，數值答案都用程式驗算過。按「看 A4 考卷」可以翻完整的 A4 頁面，按「開啟 PDF」用瀏覽器打開原檔，可直接列印。</p>
+  <div class="mk-grid" id="mkGrid"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="mock2"> 我寫完兩份模擬卷了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+<div id="a4v" role="dialog" aria-modal="true" aria-labelledby="a4t">
+  <div class="bar">
+    <span class="t" id="a4t">Mock Exam</span>
+    <div class="seg" role="group" aria-label="考卷或詳解"><button type="button" id="a4e" aria-pressed="true">考卷</button><button type="button" id="a4s" aria-pressed="false">詳解</button></div>
+    <button type="button" class="ic" id="a4z" title="放大／適合寬度" aria-label="放大或適合寬度">⤢</button>
+    <a class="mk-btn pri" id="a4pdf" href="#" target="_blank" rel="noopener">開啟 PDF</a>
+    <button type="button" class="ic" id="a4x" aria-label="關閉">✕</button>
+  </div>
+  <div id="a4pages"></div>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/mock-papers.js"></script>
+</body>
+</html>

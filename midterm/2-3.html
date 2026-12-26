@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.3　Invertible、elementary matrix 與 column correspondence｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="m23">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="m23">
+  <h2>2.3　Invertible、elementary matrix 與 column correspondence</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture02 p.16–18</span>、<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture03 p.1–4</span>　·　課本 2.3　·　歷屆：「non-pivot column 用前面的 pivot columns 表示」8 年中 7 年考</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>說出 invertible 的定義與 (<span class="i">AB</span>)<sup>−1</sup> = <span class="i">B</span><sup>−1</sup><span class="i">A</span><sup>−1</sup>。</li>
+    <li>把 row operation 寫成左乘 elementary matrix；用 [<span class="i">A</span> <span class="i">I<sub>m</sub></span>] → [<span class="i">R</span> <span class="i">P</span>] 找出 <span class="i">PA = R</span>。</li>
+    <li>用 <b>Column Correspondence Property</b> 從 RREF 讀出 <span class="i">A</span> 的 columns 之間的關係，寫出 <span class="i">A = BC</span>。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：invertible</span>　$n\times n$ matrix $A$ 是 invertible，若存在 $n\times n$ 的 $B$ 使 $AB = BA = I_n$。這個 $B$ 唯一，記作 $A^{-1}$。
+$$(AB)^{-1} = B^{-1}A^{-1}, \qquad (A^T)^{-1} = (A^{-1})^T, \qquad (A^{-1})^{-1} = A.$$
+<div class="src">不是 invertible 的方陣稱為 singular。</div></div>
+  <div class="thm"><span class="tag">定理：elementary matrix</span>　對 $I_m$ 做一次 elementary row operation 得到的 $E$ 稱為 elementary matrix。對 $A$ 做同一個 row operation 的結果就是 $EA$。每個 elementary matrix 都 invertible，且 $E^{-1}$ 也是 elementary matrix（做反向的 row operation）。
+<div class="src">因此若 $R$ 是 $A$ 的 RREF，存在 invertible $P = E_k\cdots E_1$ 使 $PA = R$；把 $[A\ I_m]$ 化簡成 $[R\ P]$ 就能求出 $P$。</div></div>
+  <div class="thm"><span class="tag">Column Correspondence Property</span>　若 $PA = R$ 且 $P$ invertible，則 $A$ 的 columns 和 $R$ 的 columns 滿足<b>相同係數</b>的 linear relations：
+$$\mathbf{a}_j = c_1\mathbf{a}_1 + \cdots + c_k\mathbf{a}_k \iff \mathbf{r}_j = c_1\mathbf{r}_1 + \cdots + c_k\mathbf{r}_k .$$
+<div class="src">推論：$A$ 的 pivot columns linearly independent；每個 non-pivot column 都是它前面 pivot columns 的 linear combination，係數就寫在 $R$ 的那個 column 裡。</div></div>
+  <div class="warn"><b>回原 matrix 取 column：</b>Col <span class="i">A</span> 的 basis 要拿<b>原來 <span class="i">A</span></b> 的 pivot columns，<span class="i">R</span> 的 columns 一般不在 Col <span class="i">A</span> 裡。另外 rank <span class="i">A</span> &lt; <span class="i">m</span> 時使 <span class="i">PA = R</span> 的 <span class="i">P</span> 不唯一。</div>
+
+  <div class="recipe"><h4>解題食譜：求 <span class="i">P</span> 使 <span class="i">PA = R</span></h4><ol>
+    <li>寫 [<span class="i">A</span> <span class="i">I<sub>m</sub></span>]（題目給 [<span class="i">A b</span>] 就寫 [<span class="i">A b</span> <span class="i">I<sub>m</sub></span>]）。</li>
+    <li>只看左半邊化成 RREF，右半邊跟著做。</li>
+    <li>右半邊就是 <span class="i">P</span>。驗算一個 row：<span class="i">P</span> 的第一個 row 乘 <span class="i">A</span> 要等於 <span class="i">R</span> 的第一個 row。</li>
+  </ol></div>
+  <div class="recipe"><h4>解題食譜：rank factorization <span class="i">A = BC</span></h4><ol>
+    <li>化出 RREF <span class="i">R</span>，找 pivot columns。</li>
+    <li><span class="i">B</span> = 原 <span class="i">A</span> 的 pivot columns（<span class="i">m×r</span>）。</li>
+    <li><span class="i">C</span> = <span class="i">R</span> 的 nonzero rows（<span class="i">r×n</span>）。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題（2024 期中 Q1(d)）：<span class="i">A</span> 的 columns 是 <span class="i">a</span><sub>1</sub> = (1, −1, 2, −3)、<span class="i">a</span><sub>2</sub> = (−1, 1, −3, 2)、<span class="i">a</span><sub>3</sub> = (2, −2, 4, −6)、<span class="i">a</span><sub>4</sub> = (2, 2, 2, 0)、<span class="i">a</span><sub>5</sub> = (1, 3, 0, 3)，RREF 是 <span class="mx" data-m="1,0,2,0,-1;0,1,0,0,0;0,0,0,1,1;0,0,0,0,0"></span>。寫出 <span class="i">A = A′C</span>。</p>
+  <ol class="steps">
+    <li><div class="ask">哪些是 pivot columns？</div><div class="ans">columns 1、2、4。所以 <span class="i">A′</span> = [<span class="i">a</span><sub>1</sub> <span class="i">a</span><sub>2</sub> <span class="i">a</span><sub>4</sub>]（4×3）。</div></li>
+    <li><div class="ask">從 <span class="i">R</span> 讀出 non-pivot columns 的關係。</div><div class="ans"><span class="i">r</span><sub>3</sub> = 2<span class="i">r</span><sub>1</sub> ⇒ <span class="i">a</span><sub>3</sub> = 2<span class="i">a</span><sub>1</sub>；<span class="i">r</span><sub>5</sub> = −<span class="i">r</span><sub>1</sub> + <span class="i">r</span><sub>4</sub> ⇒ <span class="i">a</span><sub>5</sub> = −<span class="i">a</span><sub>1</sub> + <span class="i">a</span><sub>4</sub>。</div></li>
+    <li><div class="ask">寫出 <span class="i">C</span> 並驗算。</div><div class="ans"><span class="i">C</span> = <span class="mx" data-m="1,0,2,0,-1;0,1,0,0,0;0,0,0,1,1"></span>（<span class="i">R</span> 的 nonzero rows）。驗算：−(1, −1, 2, −3) + (2, 2, 2, 0) = (1, 3, 0, 3) = <span class="i">a</span><sub>5</sub> ✓。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="m23">
+    <li data-a="T"><span class="q">每個 elementary matrix 都 invertible。</span><span class="fb">反向的 row operation 對應它的 inverse。</span></li>
+    <li data-a="T"><span class="q">若 <span class="i">PA = R</span> 且 <span class="i">P</span> invertible，則 <span class="i">A</span> 和 <span class="i">R</span> 的 columns 有相同係數的 linear relations。</span><span class="fb">Column Correspondence Property：<span class="i">Ax</span> = 0 ⇔ <span class="i">Rx</span> = 0。</span></li>
+    <li data-a="F"><span class="q"><span class="i">R</span> 的 pivot columns 是 Col <span class="i">A</span> 的 basis。</span><span class="fb">要拿原 <span class="i">A</span> 的 pivot columns。</span></li>
+    <li data-a="F"><span class="q">(<span class="i">AB</span>)<sup>−1</sup> = <span class="i">A</span><sup>−1</sup><span class="i">B</span><sup>−1</sup>。</span><span class="fb">順序反過來：<span class="i">B</span><sup>−1</sup><span class="i">A</span><sup>−1</sup>。</span></li>
+    <li data-a="F"><span class="q">使 <span class="i">PA = R</span> 的 invertible <span class="i">P</span> 一定唯一。</span><span class="fb"><span class="i">A</span> = <span class="i">O</span> 時任何 invertible <span class="i">P</span> 都行。rank <span class="i">A</span> = <span class="i">m</span> 時才唯一（2015 Q7(b)）。</span></li>
+    <li data-a="F"><span class="q">兩個 elementary matrices 的乘積還是 elementary matrix。</span><span class="fb">乘積對應兩次 row operations，一般無法用一次完成。</span></li>
+  </ol>
+  <p class="score" data-score="m23"></p>
+
+  <h3>現在去寫考古題</h3>
+  <div data-exams="m23"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="m23"> 我學完 2.3 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/exams.js"></script>
+<script src="../assets/js/exams.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

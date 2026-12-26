@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.1　內積、長度與投影到直線｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="s61">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="s61">
+  <h2>6.1　內積、長度與投影到直線</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture06 p16–20</span>、<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture07 p1</span>　·　ILA 6.1</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>算長度、距離、內積，判斷正交。</li>
+    <li>用公式求 <span class="i">v</span> 投影到直線（或向量 <span class="i">u</span>）上的向量，並求點到直線的距離。</li>
+  </ul></div>
+
+  <h3>先看圖</h3>
+  <p>拖動藍色 <span class="i">v</span>，或拖動灰色把手轉動直線 <span class="i">L</span>。綠色 <span class="i">w</span> 是投影，紅色虛線 <span class="i">v − w</span> 永遠和直線垂直，它的長度就是點到直線的距離。</p>
+  <div class="demo" id="projDemo">
+    <div class="row">
+      <canvas width="440" height="440" aria-label="向量投影到直線的互動圖"></canvas>
+      <div class="side"><div class="read" aria-live="polite"></div>
+        <div class="hint"><span class="key" style="background:var(--cobalt)"></span><span class="i">v</span>　<span class="key" style="background:var(--green)"></span><span class="i">w</span> = 投影　<span class="key" style="background:var(--rose)"></span><span class="i">v − w</span></div></div>
+    </div>
+  </div>
+
+  <h3>定義與定理</h3>
+  <div class="thm"><span class="tag">定義：長度、內積、正交、距離</span>　對 $\mathbf{u}, \mathbf{v} \in \mathcal{R}^n$：
+$$\|\mathbf{v}\| = \sqrt{v_1^{2} + v_2^{2} + \cdots + v_n^{2}}, \qquad \mathbf{u}\cdot\mathbf{v} = u_1v_1 + u_2v_2 + \cdots + u_nv_n = \mathbf{u}^{T}\mathbf{v}.$$
+若 $\mathbf{u}\cdot\mathbf{v} = 0$，稱 $\mathbf{u}$、$\mathbf{v}$ 正交；兩向量的距離是 $\|\mathbf{u} - \mathbf{v}\|$。</div>
+  <div class="thm"><span class="tag">Thm 6.1</span>　對 $\mathbf{u}, \mathbf{v}, \mathbf{w} \in \mathcal{R}^n$ 與純量 $c$：
+$$\begin{aligned} &\mathbf{u}\cdot\mathbf{u} = \|\mathbf{u}\|^{2}, \qquad \mathbf{u}\cdot\mathbf{u} = 0 \iff \mathbf{u} = \mathbf{0}, \\ &\mathbf{u}\cdot\mathbf{v} = \mathbf{v}\cdot\mathbf{u}, \qquad \mathbf{u}\cdot(\mathbf{v}+\mathbf{w}) = \mathbf{u}\cdot\mathbf{v} + \mathbf{u}\cdot\mathbf{w}, \\ &(c\mathbf{u})\cdot\mathbf{v} = c(\mathbf{u}\cdot\mathbf{v}) = \mathbf{u}\cdot(c\mathbf{v}), \qquad \|c\mathbf{v}\| = |c|\,\|\mathbf{v}\|. \end{aligned}$$</div>
+  <div class="thm"><span class="tag">Thm 6.2 畢氏定理</span>　$\mathbf{u}$ 與 $\mathbf{v}$ 正交的充要條件是長度平方相加：
+$$\mathbf{u}\cdot\mathbf{v} = 0 \iff \|\mathbf{u} + \mathbf{v}\|^{2} = \|\mathbf{u}\|^{2} + \|\mathbf{v}\|^{2}.$$</div>
+  <div class="thm"><span class="tag">Claim 2</span>　矩陣移到內積另一邊要轉置：
+$$(A\mathbf{u})\cdot\mathbf{v} = \mathbf{u}\cdot(A^{T}\mathbf{v}).$$
+注意是 $A^{T}$，不是 $A$。<div class="src"><b>證明</b>：$(A\mathbf{u})\cdot\mathbf{v} = (A\mathbf{u})^{T}\mathbf{v} = \mathbf{u}^{T}A^{T}\mathbf{v} = \mathbf{u}\cdot(A^{T}\mathbf{v})$。</div></div>
+  <span class="eq">投影到直線 L 或向量 u：　w = (v·u / ‖u‖²) u</span>
+  <p class="meta">Cauchy–Schwarz、三角不等式在講義打了 *，照期中的規則不考，但作業 6.1 #119 會用到。</p>
+
+  <p class="ex-title">逐步例題（<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture06 p20</span>）：求點 (4, 1) 到直線 <span class="i">y = x</span>/2 的距離。</p>
+  <ol class="steps">
+    <li><div class="ask">直線上取哪個方向向量？</div><div class="ans">取 <span class="i">u</span> = (2, 1)（<span class="i">x</span> 走 2、<span class="i">y</span> 走 1）。任何非零倍數都可以，結果一樣。</div></li>
+    <li><div class="ask">算投影 <span class="i">w</span>。</div><div class="ans"><span class="i">v·u</span> = 8 + 1 = 9，‖<span class="i">u</span>‖<sup>2</sup> = 5，<span class="i">w</span> = (9/5)(2, 1) = (18/5, 9/5)。</div></li>
+    <li><div class="ask">求距離，並檢查垂直。</div><div class="ans"><span class="i">v − w</span> = (2/5, −4/5)；(2/5)(2) + (−4/5)(1) = 0 ✓。距離 = √(4/25 + 16/25) = <b>2√5 / 5</b>。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="s61">
+    <li data-a="F"><span class="q">若 <span class="i">u</span>、<span class="i">v</span> 正交，則 ‖<span class="i">u + v</span>‖ = ‖<span class="i">u</span>‖ + ‖<span class="i">v</span>‖。</span><span class="fb">是平方相加：‖<span class="i">u + v</span>‖<sup>2</sup> = ‖<span class="i">u</span>‖<sup>2</sup> + ‖<span class="i">v</span>‖<sup>2</sup>。</span></li>
+    <li data-a="T"><span class="q">互相正交的向量和的長度平方，等於各自長度平方的和。</span><span class="fb">畢氏定理推廣。</span></li>
+    <li data-a="F"><span class="q">若 <span class="i">u·v</span> = 0，則 <span class="i">u</span> = 0 或 <span class="i">v</span> = 0。</span><span class="fb">(1,0)·(0,1) = 0。</span></li>
+    <li data-a="F"><span class="q">對所有 <span class="i">u</span>、<span class="i">v</span>，|<span class="i">u·v</span>| = ‖<span class="i">u</span>‖‖<span class="i">v</span>‖。</span><span class="fb">那是 Cauchy–Schwarz 的等號情況，一般是 ≤。</span></li>
+    <li data-a="F"><span class="q">對任何 <span class="i">n×n</span> 的 <span class="i">A</span>，<span class="i">Au·v</span> = <span class="i">u·Av</span>。</span><span class="fb">應該是 <span class="i">u</span>·<span class="i">A</span><sup>T</sup><span class="i">v</span>；只有 <span class="i">A</span> 對稱時才相等。</span></li>
+    <li data-a="T"><span class="q">若 <span class="i">w</span> 是 <span class="i">u</span> 在過原點直線上的投影，則 <span class="i">u − w</span> 與直線上每個向量都正交。</span><span class="fb">這正是投影公式的推導方式。</span></li>
+  </ol>
+  <p class="score" data-score="s61"></p>
+
+  <h3>現在去寫作業</h3>
+  <table class="hw" id="hw" data-hw="s61"><thead><tr><th>題號</th><th>用哪個食譜／提示</th><th>完成</th></tr></thead><tbody>
+    <tr><td>TF 61–80</td><td>上面的自測。</td></tr>
+    <tr><td>47、48</td><td>直線 <span class="i">y = mx</span> 取方向 (1, <span class="i">m</span>)，套投影公式，距離 = ‖<span class="i">u − w</span>‖。</td></tr>
+    <tr><td>93</td><td>驗證子空間三條件：含 0、加法封閉、純量乘法封閉（用內積分配律）。這就是 6.3 的 <span class="i">S</span><sup>⊥</sup>。</td></tr>
+    <tr><td>97</td><td>題目有提示：<span class="i">A</span><sup>T</sup><span class="i">Av</span> = 0 ⇒ <span class="i">A</span><sup>T</sup><span class="i">Av·v</span> = ‖<span class="i">Av</span>‖<sup>2</sup> = 0。(b) 再用 rank + nullity = <span class="i">n</span>。</td></tr>
+    <tr><td>98</td><td>展開 ‖<span class="i">v − u</span>‖<sup>2</sup> = (<span class="i">v − u</span>)·(<span class="i">v − u</span>)，和餘弦定理比較。</td></tr>
+    <tr><td>107–120</td><td>外積性質：寫成分量直接驗證；119 用 98 和 118。</td></tr>
+  </tbody></table>
+  <label class="done-toggle"><input type="checkbox" data-done="s61"> 我學完 6.1 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/hw.js"></script>
+<script src="../hw/solutions.js"></script>
+<script src="../data/finalpast.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/hw.js"></script>
+<script src="../assets/js/plane.js"></script>
+<script src="../assets/js/demos/proj.js"></script>
+</body>
+</html>

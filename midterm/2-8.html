@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.8　Composition、one-to-one 與 onto｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="m28">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="m28">
+  <h2>2.8　Composition、one-to-one 與 onto</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture03 p.13–19</span>　·　課本 2.8　·　歷屆：range ＝ Col <span class="i">A</span>、one-to-one／onto 判斷 8 年中 5–7 年考</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>range of <span class="i">T</span> = Col <span class="i">A</span>，null space of <span class="i">T</span> = Null <span class="i">A</span>。</li>
+    <li>onto ⇔ rank <span class="i">A</span> = <span class="i">m</span>；one-to-one ⇔ rank <span class="i">A</span> = <span class="i">n</span>。先比大小就能排除一半情況。</li>
+    <li>composition <span class="i">UT</span> 的 standard matrix 是 <span class="i">BA</span>（先做的寫右邊）。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定理：one-to-one 與 onto</span>　$T:\mathcal{R}^n\to\mathcal{R}^m$ 的 standard matrix 為 $A$（$m\times n$）。
+$$T \text{ onto} \iff \text{columns span } \mathcal{R}^m \iff \operatorname{rank} A = m,$$
+$$T \text{ one-to-one} \iff \operatorname{Null} A = \{\mathbf{0}\} \iff \text{columns linearly independent} \iff \operatorname{rank} A = n.$$
+<div class="src">range of $T$ = $\operatorname{Col} A$；null space of $T$ = $\operatorname{Null} A$。$n < m$ 不可能 onto；$n > m$ 不可能 one-to-one。</div></div>
+  <div class="thm"><span class="tag">定理：composition 與 inverse</span>　$T:\mathcal{R}^n\to\mathcal{R}^m$ 的 standard matrix 為 $A$，$U:\mathcal{R}^m\to\mathcal{R}^p$ 的為 $B$，則 $UT$ 的 standard matrix 是 $BA$。$T:\mathcal{R}^n\to\mathcal{R}^n$ invertible $\iff$ $A$ invertible，且 $T^{-1}$ 的 standard matrix 是 $A^{-1}$。
+<div class="src">$UT$ onto $\Rightarrow$ $U$ onto；$UT$ one-to-one $\Rightarrow$ $T$ one-to-one。經過低維空間的 composition，rank 不超過中間空間的維度。</div></div>
+  <div class="warn"><b>順序：</b><span class="i">UT</span>(<span class="i">x</span>) = <span class="i">U</span>(<span class="i">T</span>(<span class="i">x</span>)) 先做 <span class="i">T</span>，所以是 <span class="i">B</span>(<span class="i">Ax</span>) = (<span class="i">BA</span>)<span class="i">x</span>，不是 <span class="i">AB</span>。另外 one-to-one 比的是 <span class="i">n</span>（column 數），onto 比的是 <span class="i">m</span>（row 數），只記「full rank」很容易比錯。</div>
+
+  <div class="recipe"><h4>解題食譜：判斷 one-to-one、onto</h4><ol>
+    <li>寫出 standard matrix <span class="i">A</span>（<span class="i">m×n</span>）。</li>
+    <li>先看大小：<span class="i">n</span> &lt; <span class="i">m</span> 不可能 onto，<span class="i">n</span> &gt; <span class="i">m</span> 不可能 one-to-one。</li>
+    <li>化簡求 rank：rank = <span class="i">m</span> ⇒ onto；rank = <span class="i">n</span> ⇒ one-to-one。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題（2024 期中 Q5）：<span class="i">T</span><sub>1</sub>(<span class="i">x</span>) = (<span class="i">x</span><sub>1</sub> + <span class="i">x</span><sub>2</sub>, 2<span class="i">x</span><sub>1</sub> − <span class="i">x</span><sub>3</sub>)，<span class="i">T</span><sub>2</sub>(<span class="i">y</span>) = (<span class="i">y</span><sub>1</sub> − <span class="i">y</span><sub>2</sub>, 2<span class="i">y</span><sub>1</sub> + <span class="i">y</span><sub>2</sub>, <span class="i">y</span><sub>1</sub> + 3<span class="i">y</span><sub>2</sub>)。<span class="i">T</span><sub>2</sub><span class="i">T</span><sub>1</sub> 是否 one-to-one、onto？</p>
+  <ol class="steps">
+    <li><div class="ask">寫出兩個 standard matrices。</div><div class="ans"><span class="i">A</span><sub>1</sub> = <span class="mx" data-m="1,1,0;2,0,-1"></span>（2×3），<span class="i">A</span><sub>2</sub> = <span class="mx" data-m="1,-1;2,1;1,3"></span>（3×2）。</div></li>
+    <li><div class="ask"><span class="i">T</span><sub>2</sub><span class="i">T</span><sub>1</sub> 的 standard matrix？</div><div class="ans">先做 <span class="i">T</span><sub>1</sub>，所以是 <span class="i">A</span><sub>2</sub><span class="i">A</span><sub>1</sub> = <span class="mx" data-m="-1,1,1;4,2,-1;7,1,-3"></span>（3×3）。</div></li>
+    <li><div class="ask">不用算也能判斷 rank 嗎？</div><div class="ans">rank <span class="i">A</span><sub>2</sub><span class="i">A</span><sub>1</sub> ≤ rank <span class="i">A</span><sub>1</sub> ≤ 2 &lt; 3：中間只經過 ℛ<sup>2</sup>。實際化簡 rank = 2。</div></li>
+    <li><div class="ask">結論。</div><div class="ans">rank 2 ≠ 3 = <span class="i">n</span>，不是 one-to-one；rank 2 ≠ 3 = <span class="i">m</span>，不是 onto。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="m28">
+    <li data-a="F"><span class="q"><span class="i">T</span>: ℛ<sup>3</sup> → ℛ<sup>2</sup> 可能是 one-to-one。</span><span class="fb">rank ≤ 2 &lt; 3 = <span class="i">n</span>。</span></li>
+    <li data-a="F"><span class="q"><span class="i">T</span>: ℛ<sup>2</sup> → ℛ<sup>3</sup> 可能是 onto。</span><span class="fb">rank ≤ 2 &lt; 3 = <span class="i">m</span>。</span></li>
+    <li data-a="T"><span class="q"><span class="i">T</span> one-to-one ⇔ Null <span class="i">A</span> = {0}。</span><span class="fb"><span class="i">T</span>(<span class="i">u</span>) = <span class="i">T</span>(<span class="i">v</span>) ⇔ <span class="i">A</span>(<span class="i">u − v</span>) = 0。</span></li>
+    <li data-a="F"><span class="q"><span class="i">T</span> 的 standard matrix 是 <span class="i">A</span>、<span class="i">U</span> 的是 <span class="i">B</span>，則 <span class="i">UT</span> 的是 <span class="i">AB</span>。</span><span class="fb">是 <span class="i">BA</span>。</span></li>
+    <li data-a="T"><span class="q"><span class="i">UT</span> onto ⇒ <span class="i">U</span> onto。</span><span class="fb">range of <span class="i">UT</span> ⊆ range of <span class="i">U</span>。</span></li>
+    <li data-a="F"><span class="q"><span class="i">A</span> 是 3×2、rank 2，則 <span class="i">T<sub>A</sub></span> 是 onto。</span><span class="fb">onto 要 rank = 3（是 one-to-one 才對）。</span></li>
+    <li data-a="T"><span class="q"><span class="i">T</span>: ℛ<sup>n</sup> → ℛ<sup>n</sup>：one-to-one ⇔ onto。</span><span class="fb">方陣時 rank = <span class="i">n</span> 同時代表兩者（Invertible Matrix Theorem）。</span></li>
+  </ol>
+  <p class="score" data-score="m28"></p>
+
+  <h3>現在去寫考古題</h3>
+  <div data-exams="m28"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="m28"> 我學完 2.8 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/exams.js"></script>
+<script src="../assets/js/exams.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

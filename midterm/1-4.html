@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.4　Gaussian elimination、rank 與 nullity｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="m14">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="m14">
+  <h2>1.4　Gaussian elimination、rank 與 nullity</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture01 p.14–19</span>、<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture02 p.1–2</span>　·　課本 1.4（排除 Technological Considerations*）　·　歷屆：8 年都考</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>用 Gaussian elimination 化簡：forward pass 得 REF，backward pass 得 RREF。</li>
+    <li>rank <span class="i">A</span> = pivot 個數，nullity <span class="i">A</span> = <span class="i">n</span> − rank <span class="i">A</span>（<span class="i">n</span> 是 column 數）。</li>
+    <li>判斷 <span class="i">Ax = b</span> 無解、唯一解或無限多解，含參數的題目會分情況。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：rank 與 nullity</span>　$A$ 為 $m\times n$。$\operatorname{rank} A$ = $A$ 的 RREF 中 nonzero rows 的個數（= pivot 個數）；
+$$\operatorname{nullity} A = n - \operatorname{rank} A .$$
+<div class="src">nullity 就是解 $A\mathbf{x}=\mathbf{0}$ 時 free variable 的個數。$\operatorname{rank} A \le \min(m,n)$。</div></div>
+  <div class="thm"><span class="tag">定理：解的個數</span>　若 $A\mathbf{x}=\mathbf{b}$ consistent，則
+$$\operatorname{nullity} A = 0 \iff \text{唯一解}, \qquad \operatorname{nullity} A > 0 \iff \text{無限多解}.$$
+<div class="src">$A\mathbf{x}=\mathbf{b}$ consistent $\iff$ $\operatorname{rank}[A\ \mathbf{b}] = \operatorname{rank} A$ $\iff$ $\mathbf{b}$ 是 $A$ 的 columns 的 linear combination。$A\mathbf{x}=\mathbf{b}$ 對每個 $\mathbf{b}\in\mathcal{R}^m$ 都 consistent $\iff \operatorname{rank} A = m$。</div></div>
+  <div class="warn"><b>最常扣分：</b>rank [<span class="i">A b</span>] 和 rank <span class="i">A</span> 混用；只知道 rank <span class="i">A</span> 時，還沒檢查 <span class="i">b</span> 就說「有無限多解」是錯的。nullity 減的是 column 數 <span class="i">n</span>，不是 row 數 <span class="i">m</span>。</div>
+
+  <div class="recipe"><h4>解題食譜：Gaussian elimination</h4><ol>
+    <li>Forward pass：找最左邊的 nonzero column，把一個非零 entry 換到最上面當 pivot。</li>
+    <li>用 row addition 把 pivot 下方全部消成 0；蓋住這個 row，對下面重複 → REF。</li>
+    <li>Backward pass：從最下面的 pivot 開始，scaling 成 1，再把它上方消成 0 → RREF。</li>
+    <li>數 pivot 得 rank，<span class="i">n</span> − rank 得 nullity。</li>
+  </ol></div>
+  <div class="recipe"><h4>解題食譜：含參數的系統</h4><ol>
+    <li>消去時<b>不要除以可能為 0 的式子</b>（如 <span class="i">k</span> − 2）。</li>
+    <li>化到 REF 後，看哪些式子決定 pivot 會不會消失、會不會出現 [0 ⋯ 0 | <span class="i">c</span>]。</li>
+    <li>分「該式 = 0」和「≠ 0」逐一討論。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題：<span class="i">x</span><sub>1</sub> + 2<span class="i">x</span><sub>2</sub> + <span class="i">x</span><sub>3</sub> = 1，2<span class="i">x</span><sub>1</sub> + 4<span class="i">x</span><sub>2</sub> + <span class="i">kx</span><sub>3</sub> = <span class="i">h</span>。依 <span class="i">k</span>、<span class="i">h</span> 判斷解的情況。</p>
+  <ol class="steps">
+    <li><div class="ask">消去一次。</div><div class="ans">−2r<sub>1</sub> + r<sub>2</sub> → r<sub>2</sub>：<span class="mx" data-m="1,2,1,|,1;0,0,k−2,|,h−2"></span></div></li>
+    <li><div class="ask"><span class="i">k</span> ≠ 2 時？</div><div class="ans">pivot 在 columns 1、3，最後一個 column 不是 pivot，consistent。rank = 2，nullity = 3 − 2 = 1 → 無限多解。</div></li>
+    <li><div class="ask"><span class="i">k</span> = 2 時？</div><div class="ans">第二個 row 變成 [0 0 0 | <span class="i">h</span> − 2]。<span class="i">h</span> ≠ 2：inconsistent；<span class="i">h</span> = 2：rank 1、nullity 2，無限多解。</div></li>
+    <li><div class="ask">為什麼不管參數怎麼取，都不會有唯一解？</div><div class="ans">2×3 的 <span class="i">A</span> 滿足 rank <span class="i">A</span> ≤ 2 &lt; 3，所以 nullity ≥ 1。只要 consistent 就有 free variable。先看大小就能預判。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="m14">
+    <li data-a="F"><span class="q"><span class="i">A</span> 是 4×5、rank <span class="i">A</span> = 3，則 <span class="i">Ax = b</span> 一定 consistent。</span><span class="fb">rank 3 &lt; 4 = <span class="i">m</span>，有些 <span class="i">b</span> 會無解。</span></li>
+    <li data-a="T"><span class="q">同上，若 <span class="i">Ax = b</span> consistent，則有無限多解。</span><span class="fb">nullity = 5 − 3 = 2 &gt; 0。</span></li>
+    <li data-a="T"><span class="q"><span class="i">A</span> 是 3×5，則 <span class="i">Ax</span> = 0 有 nontrivial solution。</span><span class="fb">rank ≤ 3，nullity ≥ 2。</span></li>
+    <li data-a="F"><span class="q">nullity <span class="i">A</span> = <span class="i">m</span> − rank <span class="i">A</span>。</span><span class="fb">是 <span class="i">n</span> − rank <span class="i">A</span>，<span class="i">n</span> 是 column 數。</span></li>
+    <li data-a="T"><span class="q"><span class="i">Ax = b</span> 對每個 <span class="i">b</span> ∈ ℛ<sup>m</sup> 都 consistent ⇔ rank <span class="i">A</span> = <span class="i">m</span>。</span><span class="fb">每個 row 都有 pivot，就不可能出現 [0 ⋯ 0 | 1]。</span></li>
+    <li data-a="T"><span class="q"><span class="i">A</span> 是 5×3，則不可能對每個 <span class="i">b</span> ∈ ℛ<sup>5</sup> 都有解。</span><span class="fb">rank ≤ 3 &lt; 5。</span></li>
+  </ol>
+  <p class="score" data-score="m14"></p>
+
+  <h3>現在去寫考古題</h3>
+  <div data-exams="m14"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="m14"> 我學完 1.4 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/exams.js"></script>
+<script src="../assets/js/exams.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

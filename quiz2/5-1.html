@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.1　特徵值與特徵向量｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="s51">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="s51">
+  <h2>5.1　特徵值與特徵向量</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture06 p1–3</span>　·　ILA 5.1　·　3Blue1Brown 第 14 集</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>說出「特徵向量」的幾何意義：被 <span class="i">A</span> 作用後方向不變（只伸縮或反向）。</li>
+    <li>已知特徵值 <span class="i">λ</span>，求特徵空間 <span class="i">E<sub>λ</sub></span> 的基底。</li>
+    <li>已知向量 <span class="i">v</span>，判斷它是不是特徵向量、特徵值是多少。</li>
+  </ul></div>
+
+  <h3>先看圖</h3>
+  <p>拖動藍色向量 <span class="i">v</span>，琥珀色是 <span class="i">Av</span>。大部分時候兩者方向不同；轉到某些方向時兩個會疊在同一條線上，那就是特徵向量。</p>
+  <div class="demo" id="eigDemo">
+    <div class="row">
+      <canvas width="440" height="440" aria-label="可拖曳的特徵向量探索圖"></canvas>
+      <div class="side">
+        <label>矩陣 <span class="i">A</span>（可直接改數字）</label>
+        <div class="mat-in"><input aria-label="a11" value="2"><input aria-label="a12" value="1"><input aria-label="a21" value="1"><input aria-label="a22" value="2"></div>
+        <div class="chips">
+          <button class="chip" data-p="2,1,1,2">拉伸</button>
+          <button class="chip" data-p="1,1,0,1">剪切</button>
+          <button class="chip" data-p="0,-1,1,0">旋轉 90°</button>
+          <button class="chip" data-p="1,0,0,0">投影到 x 軸</button>
+          <button class="chip" data-p="0.85,0.03,0.15,0.97">講義 Ex 3</button>
+        </div>
+        <div class="read" aria-live="polite"></div>
+        <div class="hint"><span class="key" style="background:var(--cobalt)"></span><span class="i">v</span>　<span class="key" style="background:var(--amber)"></span><span class="i">Av</span>　淺藍虛線＝特徵方向</div>
+      </div>
+    </div>
+  </div>
+  <p>試試「旋轉 90°」：沒有任何方向能保持不變，所以沒有實數特徵值（講義 p3 旋轉矩陣的例子）。「剪切」只剩一條特徵方向，這個例子在 5.3 會變成「不能對角化」的經典反例。</p>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：特徵值與特徵向量</span>　設 $A$ 為 $n \times n$ 矩陣。若存在<b>非零</b>向量 $\mathbf{v}$ 滿足
+$$A\mathbf{v} = \lambda\mathbf{v}, \qquad \mathbf{v} \neq \mathbf{0},$$
+則稱 $\mathbf{v}$ 為 $A$ 的特徵向量，純量 $\lambda$ 為對應的特徵值。<div class="src">線性算子 $T:\mathcal{R}^n \to \mathcal{R}^n$，$T(\mathbf{x}) = A\mathbf{x}$，與它的標準矩陣 $A$ 有相同的特徵值與特徵向量。</div></div>
+  <div class="thm"><span class="tag">定義：特徵空間</span>　對應特徵值 $\lambda$ 的特徵空間是齊次方程 $(A-\lambda I_n)\mathbf{x}=\mathbf{0}$ 的解集：
+$$E_{\lambda} = \operatorname{Nul}(A - \lambda I_n).$$
+$E_{\lambda}$ 裡的<b>非零</b>向量全都是特徵向量（$\mathbf{0} \in E_{\lambda}$ 但不是特徵向量）。</div>
+  <div class="warn"><b>最常被考的陷阱：</b>零向量永遠在 <span class="i">E<sub>λ</sub></span> 裡，但零向量<b>不是</b>特徵向量。所以「<span class="i">Av = λv</span> 對某個 <span class="i">v</span> 成立 ⇒ <span class="i">λ</span> 是特徵值」是錯的（<span class="i">v</span> 可能是 0）。</div>
+
+  <div class="recipe"><h4>解題食譜：已知 λ，求 E<sub>λ</sub> 的基底</h4><ol>
+    <li>寫出 <span class="i">A − λI</span>（只改對角線）。</li>
+    <li>化成 RREF。</li>
+    <li>把解寫成「自由變數 × 向量」的參數式。</li>
+    <li>每個自由變數後面的向量，合起來就是基底；dim <span class="i">E<sub>λ</sub></span> = 自由變數個數。</li>
+  </ol></div>
+  <div class="recipe"><h4>解題食譜：已知 v，求 λ</h4><ol><li>算 <span class="i">Av</span>。</li><li>看 <span class="i">Av</span> 是不是 <span class="i">v</span> 的倍數；是的話倍數就是 <span class="i">λ</span>，不是就不是特徵向量。</li></ol></div>
+
+  <p class="ex-title">逐步例題（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture06 p3</span>）：<span class="i">B</span> = <span class="mx" data-m="3,0,0;0,1,2;0,2,1"></span>，<span class="i">λ</span> = 3，求 <span class="i">E</span><sub>3</sub> 的基底。</p>
+  <ol class="steps">
+    <li><div class="ask">先寫出 <span class="i">B − 3I</span>。</div><div class="ans"><span class="mx" data-m="0,0,0;0,-2,2;0,2,-2"></span></div></li>
+    <li><div class="ask">化成 RREF，看哪些是自由變數？</div><div class="ans"><span class="mx" data-m="0,1,-1;0,0,0;0,0,0"></span>　主元在第 2 行，所以 <span class="i">x</span><sub>1</sub>、<span class="i">x</span><sub>3</sub> 自由，<span class="i">x</span><sub>2</sub> = <span class="i">x</span><sub>3</sub>。</div></li>
+    <li><div class="ask">寫成參數式並取基底。</div><div class="ans"><span class="i">x</span> = <span class="i">x</span><sub>1</sub><span class="mx" data-m="1;0;0"></span> + <span class="i">x</span><sub>3</sub><span class="mx" data-m="0;1;1"></span>，基底 {(1,0,0), (0,1,1)}，dim <span class="i">E</span><sub>3</sub> = 2。</div></li>
+    <li><div class="ask">怎麼驗算？</div><div class="ans"><span class="i">B</span>(0,1,1) = (0, 3, 3) = 3·(0,1,1) ✓。考試時花 10 秒驗算一個向量，就能抓到 RREF 算錯。</div></li>
+  </ol>
+
+  <h3>常用性質（都是作業證明題）</h3>
+  <ul>
+    <li><span class="i">A</span> 可逆 ⇔ 0 不是特徵值（#66）。</li>
+    <li><span class="i">λ</span> 是 <span class="i">A</span> 的特徵值且 <span class="i">A</span> 可逆 ⇒ <span class="i">λ</span> ≠ 0，且 1/<span class="i">λ</span> 是 <span class="i">A</span><sup>−1</sup> 的特徵值，特徵向量不變（#67）。</li>
+    <li><span class="i">λ</span><sup>2</sup> 是 <span class="i">A</span><sup>2</sup> 的特徵值（#69）；一般地 <span class="i">λ<sup>k</sup></span> 是 <span class="i">A<sup>k</sup></span> 的特徵值。</li>
+    <li>冪零矩陣（<span class="i">A<sup>k</sup></span> = <span class="i">O</span>）唯一的特徵值是 0（#72）。</li>
+  </ul>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="s51">
+    <li data-a="F"><span class="q">若 <span class="i">Av = λv</span> 對某個向量 <span class="i">v</span> 成立，則 <span class="i">λ</span> 是 <span class="i">A</span> 的特徵值。</span><span class="fb">取 <span class="i">v</span> = 0 時任何 <span class="i">λ</span> 都成立。定義要求 <span class="i">v</span> ≠ 0。</span></li>
+    <li data-a="F"><span class="q"><span class="i">E<sub>λ</sub></span> 中的每一個向量都是對應 <span class="i">λ</span> 的特徵向量。</span><span class="fb">0 在 <span class="i">E<sub>λ</sub></span> 裡，但 0 不是特徵向量。</span></li>
+    <li data-a="T"><span class="q">若 <span class="i">v</span> 是 <span class="i">A</span> 的特徵向量，則對任何非零純量 <span class="i">c</span>，<span class="i">cv</span> 也是。</span><span class="fb"><span class="i">A</span>(<span class="i">cv</span>) = <span class="i">c</span>(<span class="i">λv</span>) = <span class="i">λ</span>(<span class="i">cv</span>)，且 <span class="i">cv</span> ≠ 0。</span></li>
+    <li data-a="F"><span class="q">若 <span class="i">λ</span> 同時是 <span class="i">A</span> 和 <span class="i">B</span> 的特徵值，則 <span class="i">λ</span> 是 <span class="i">A + B</span> 的特徵值。</span><span class="fb">反例：<span class="i">A = B = I</span>，<span class="i">λ</span> = 1，但 <span class="i">A + B</span> = 2<span class="i">I</span> 只有特徵值 2。</span></li>
+    <li data-a="T"><span class="q">若 <span class="i">v</span> 同時是 <span class="i">A</span> 和 <span class="i">B</span> 的特徵向量，則 <span class="i">v</span> 是 <span class="i">AB</span> 的特徵向量。</span><span class="fb"><span class="i">ABv</span> = <span class="i">A</span>(<span class="i">μv</span>) = <span class="i">μλv</span>。</span></li>
+    <li data-a="T"><span class="q">一個特徵向量只會對應唯一一個特徵值。</span><span class="fb">若 <span class="i">λv</span> = <span class="i">μv</span> 且 <span class="i">v</span> ≠ 0，則 <span class="i">λ</span> = <span class="i">μ</span>。</span></li>
+    <li data-a="F"><span class="q">每個 ℛ<sup>n</sup> 上的線性算子都有實數特徵值。</span><span class="fb">旋轉 90° 沒有實數特徵值。</span></li>
+  </ol>
+  <p class="score" data-score="s51"></p>
+
+  <h3>現在去寫作業</h3>
+  <table class="hw" id="hw" data-hw="s51"><thead><tr><th>題號</th><th>用哪個食譜／提示</th><th>完成</th></tr></thead><tbody>
+    <tr><td>TF 41–60</td><td>上面的自測做完，這些大多是同樣的陷阱。</td></tr>
+    <tr><td>24</td><td>已知 <span class="i">λ</span> = 2：化簡 <span class="i">A</span> − 2<span class="i">I</span>，用「求 <span class="i">E<sub>λ</sub></span>」食譜。</td></tr>
+    <tr><td>40</td><td>先寫出 <span class="i">T</span> 的標準矩陣，再同 24。</td></tr>
+    <tr><td>61、62</td><td><span class="i">Iv</span> = 1·<span class="i">v</span>；零算子 <span class="i">Ov</span> = 0·<span class="i">v</span>。特徵空間都是整個 ℛ<sup>n</sup>。</td></tr>
+    <tr><td>66<span class="hot">考過</span></td><td>0 是特徵值 ⇔ <span class="i">Ax</span> = 0 有非零解 ⇔ <span class="i">A</span> 不可逆。</td></tr>
+    <tr><td>67<span class="hot">考過</span></td><td><span class="i">Av = λv</span> 兩邊左乘 <span class="i">A</span><sup>−1</sup>，再除以 <span class="i">λ</span>。</td></tr>
+    <tr><td>69</td><td><span class="i">A</span><sup>2</sup><span class="i">v</span> = <span class="i">A</span>(<span class="i">λv</span>) = <span class="i">λ</span><sup>2</sup><span class="i">v</span>。</td></tr>
+    <tr><td>72</td><td><span class="i">A<sup>k</sup>v</span> = <span class="i">λ<sup>k</sup>v</span> = 0，且 <span class="i">v</span> ≠ 0 ⇒ <span class="i">λ</span> = 0。</td></tr>
+  </tbody></table>
+  <label class="done-toggle"><input type="checkbox" data-done="s51"> 我學完 5.1 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/hw.js"></script>
+<script src="../hw/solutions.js"></script>
+<script src="../data/finalpast.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/hw.js"></script>
+<script src="../assets/js/plane.js"></script>
+<script src="../assets/js/demos/eig.js"></script>
+</body>
+</html>

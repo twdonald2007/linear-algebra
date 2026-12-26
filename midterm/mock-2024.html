@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模擬考：2024 期中考（113-1）｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body data-root="../" data-page="mmock">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="mmock" data-reveal="展開答案">
+  <h2>模擬考：2024 期中考（113-1）</h2>
+  <p class="lede">馮老師班 2024 年的期中考，範圍和題型最接近今年。計時 110 分鐘（10:20–12:10），closed book，全部寫完再一題一題展開對答案。數值答案都用分數精確計算驗算過。原卷 Q3(a) 題目有誤、全員給分，這裡照解答的訂正版本呈現。</p>
+  <p class="meta">原卷與官方解答：<a href="../files/LA_2024_Mid_sol.pdf" target="_blank" rel="noopener">LA_2024_Mid_sol.pdf ↗</a></p>
+
+  <p class="ex-title">1.（25%）[<span class="i">A b</span>] = <span class="mx" data-m="1,-1,2,2,1,|,2;-1,1,-2,2,3,|,6;2,-3,4,2,0,|,3;-3,2,-6,0,3,|,9"></span>，[<span class="i">R c</span>] 是它的 RREF。(a) 求 [<span class="i">R c</span>] 與 4×4 invertible <span class="i">P</span> 使 <span class="i">P</span>[<span class="i">A b</span>] = [<span class="i">R c</span>]（12%）　(b) vector form 的 general solution（4%）　(c) Col <span class="i">A</span>、Row <span class="i">A</span> 的 basis（6%）　(d) <span class="i">A′</span> 由 (c) 中 Col <span class="i">A</span> 的 basis 組成，求 <span class="i">C</span> 使 <span class="i">A = A′C</span>（3%）</p>
+  <ol class="steps">
+    <li><div class="ask">(a)</div><div class="ans">[<span class="i">R c</span>] = <span class="mx" data-m="1,0,2,0,-1,|,-5;0,1,0,0,0,|,-3;0,0,0,1,1,|,2;0,0,0,0,0,|,0"></span>。把 [<span class="i">A b</span> <span class="i">I</span><sub>4</sub>] 一起化簡，官方解答得 <span class="i">P</span> = <span class="mx" data-m="2,-1,-1,0;3/2,-1/2,-1,0;1/4,1/4,0,0;3,-2,-1,1"></span>（det <span class="i">P</span> = 1/4 ≠ 0）。<span class="i">P</span> 不唯一，只要滿足 <span class="i">P</span>[<span class="i">A b</span>] = [<span class="i">R c</span>] 都給分。方法見 <a href="2-3.html">2.3 食譜</a>。</div></li>
+    <li><div class="ask">(b)</div><div class="ans"><span class="i">x</span> = (−5, −3, 0, 2, 0) + <span class="i">x</span><sub>3</sub>(−2, 0, 1, 0, 0) + <span class="i">x</span><sub>5</sub>(1, 0, 0, −1, 1)。過程見 <a href="1-3.html">1.3 例題</a>。</div></li>
+    <li><div class="ask">(c)</div><div class="ans">Col <span class="i">A</span>：{(1, −1, 2, −3), (−1, 1, −3, 2), (2, 2, 2, 0)}；Row <span class="i">A</span>：{(1, 0, 2, 0, −1), (0, 1, 0, 0, 0), (0, 0, 0, 1, 1)}。見 <a href="4-3.html">4.3 例題</a>。</div></li>
+    <li><div class="ask">(d)</div><div class="ans"><span class="i">C</span> = <span class="mx" data-m="1,0,2,0,-1;0,1,0,0,0;0,0,0,1,1"></span>（<span class="i">a</span><sub>3</sub> = 2<span class="i">a</span><sub>1</sub>、<span class="i">a</span><sub>5</sub> = −<span class="i">a</span><sub>1</sub> + <span class="i">a</span><sub>4</sub>）。見 <a href="2-3.html">2.3 例題</a>。</div></li>
+  </ol>
+
+  <p class="ex-title">2.（15%）(a) 求 det <span class="i">M</span>，<span class="i">M</span> = <span class="mx" data-m="2,1,5,2;2,1,8,1;2,-1,5,3;4,-2,10,3"></span>（6%）　(b) 只改 <span class="i">M</span> 的一個 entry 使它不 invertible（3%）　(c) 4×4 的 <span class="i">A</span> = [<span class="i">a</span><sub>1</sub> <span class="i">a</span><sub>2</sub> <span class="i">a</span><sub>3</sub> <span class="i">a</span><sub>4</sub>]、det <span class="i">A</span> = −3，求 (i) det <span class="i">B</span><sup>−1</sup>，<span class="i">B</span> = [<span class="i">a</span><sub>4</sub> <span class="i">a</span><sub>3</sub> <span class="i">a</span><sub>2</sub> <span class="i">a</span><sub>1</sub>]；(ii) det <span class="mx" data-m="A,2A;2A,3A"></span>（6%）</p>
+  <ol class="steps">
+    <li><div class="ask">(a)(b)</div><div class="ans">det <span class="i">M</span> = −36（見 <a href="3-2.html">3.2 例題</a>）。(b) 把 <span class="i">m</span><sub>44</sub> 從 3 改成 6：第 4 個 row 變成 (4, −2, 10, 6)，和第 3 個 row (2, −1, 5, 3) 成比例，det = 0。</div></li>
+    <li><div class="ask">(c)</div><div class="ans">(i) −1/3　(ii) 9。過程見 <a href="3-2.html">3.2 第二個例題</a>。</div></li>
+  </ol>
+
+  <p class="ex-title">3.（10%，訂正版）<span class="i">A</span> 是 <span class="i">m×n</span>、<span class="i">B</span> 是 <span class="i">n×p</span>。(a) 若 <span class="i">AB</span> 的第 <span class="i">i</span> 個 column 是 pivot column，<span class="i">A</span> 的第 <span class="i">i</span> 個 column 是否一定是 pivot column？（5%）　(b) 證明 rank <span class="i">AB</span> ≤ rank <span class="i">A</span>（5%）</p>
+  <ol class="steps">
+    <li><div class="ask">(a)</div><div class="ans">不一定。官方反例：<span class="i">A</span> = <span class="mx" data-m="1,1,1;0,0,1"></span>、<span class="i">B</span> = <span class="mx" data-m="0,0,1;0,1,0;1,0,0"></span>，<span class="i">AB</span> = <span class="mx" data-m="1,1,1;1,0,0"></span>。<span class="i">AB</span> 的 RREF 是 <span class="mx" data-m="1,0,0;0,1,1"></span>，第 2 個 column 是 pivot；<span class="i">A</span> 的 RREF 是 <span class="mx" data-m="1,1,0;0,0,1"></span>，第 2 個 column 不是。正確的版本是「<span class="i">B</span> 的第 <span class="i">i</span> 個 column 是 pivot」。</div></li>
+    <li><div class="ask">(b)</div><div class="ans">Col <span class="i">AB</span> ⊆ Col <span class="i">A</span> ⇒ rank <span class="i">AB</span> ≤ rank <span class="i">A</span>。完整證明見 <a href="4-3.html">4.3 證明題</a>。</div></li>
+  </ol>
+
+  <p class="ex-title">4.（12%）判斷 ℛ<sup>3</sup> 的子集是否為 subspace，是的話求 dimension：<span class="i">S</span><sub>1</sub>：<span class="i">x</span> + 2<span class="i">y</span> − <span class="i">z</span> = 0；<span class="i">S</span><sub>2</sub>：<span class="i">x</span><sup>2</sup> + <span class="i">y</span><sup>2</sup> + <span class="i">z</span><sup>2</sup> = 1；<span class="i">S</span><sub>3</sub>：<span class="i">x + y + z</span> = 0 且 2<span class="i">x</span> − <span class="i">y = z</span>。</p>
+  <ol class="steps">
+    <li><div class="ask">看答案</div><div class="ans"><span class="i">S</span><sub>1</sub> 是，dim 2；<span class="i">S</span><sub>2</sub> 不是（0 ∉ <span class="i">S</span><sub>2</sub>）；<span class="i">S</span><sub>3</sub> 是，dim 1。見 <a href="4-1.html">4.1 例題</a>。官方解答的 <span class="i">S</span><sub>1</sub> 是逐條驗證三個條件，用 Null <span class="i">A</span> 一句帶過也可以，但要寫清楚是哪個 <span class="i">A</span>。</div></li>
+  </ol>
+
+  <p class="ex-title">5.（16%）<span class="i">T</span><sub>1</sub>: ℛ<sup>3</sup> → ℛ<sup>2</sup>，<span class="i">T</span><sub>1</sub>(<span class="i">x</span>) = (<span class="i">x</span><sub>1</sub> + <span class="i">x</span><sub>2</sub>, 2<span class="i">x</span><sub>1</sub> − <span class="i">x</span><sub>3</sub>)；<span class="i">T</span><sub>2</sub>: ℛ<sup>2</sup> → ℛ<sup>3</sup>，<span class="i">T</span><sub>2</sub>(<span class="i">y</span>) = (<span class="i">y</span><sub>1</sub> − <span class="i">y</span><sub>2</sub>, 2<span class="i">y</span><sub>1</sub> + <span class="i">y</span><sub>2</sub>, <span class="i">y</span><sub>1</sub> + 3<span class="i">y</span><sub>2</sub>)。(a)(b) 兩個 standard matrices　(c) <span class="i">T</span><sub>2</sub><span class="i">T</span><sub>1</sub> 的 standard matrix　(d) <span class="i">T</span><sub>2</sub><span class="i">T</span><sub>1</sub> 是否 one-to-one、onto？</p>
+  <ol class="steps">
+    <li><div class="ask">看答案</div><div class="ans"><span class="mx" data-m="1,1,0;2,0,-1"></span>、<span class="mx" data-m="1,-1;2,1;1,3"></span>、<span class="mx" data-m="-1,1,1;4,2,-1;7,1,-3"></span>；rank 2，既不是 one-to-one 也不是 onto。見 <a href="2-8.html">2.8 例題</a>。</div></li>
+  </ol>
+
+  <p class="ex-title">6.（6%）<span class="i">v</span><sub>1</sub> = (1, 0, 1, 2)、<span class="i">v</span><sub>2</sub> = (2, 1, 3, 5)、<span class="i">v</span><sub>3</sub> = (0, 1, 0, 1)、<span class="i">v</span><sub>4</sub> = (3, 2, 4, 6) 是否 linearly independent？</p>
+  <ol class="steps"><li><div class="ask">看答案</div><div class="ans">是，rank 4。見 <a href="1-7.html">1.7 例題</a>。</div></li></ol>
+
+  <p class="ex-title">7.（6%）{<span class="i">u<sub>1</sub>, …, u<sub>k</sub></span>} ⊆ ℛ<sup>n</sup> linearly independent，<span class="i">c<sub>1</sub>, …, c<sub>k</sub></span> 都不為 0，證明 {<span class="i">c<sub>1</sub>u<sub>1</sub>, …, c<sub>k</sub>u<sub>k</sub></span>} linearly independent。</p>
+  <ol class="steps"><li><div class="ask">看答案</div><div class="ans">見 <a href="1-7.html">1.7 證明題</a>：設 Σ<span class="i">d<sub>i</sub></span>(<span class="i">c<sub>i</sub>u<sub>i</sub></span>) = 0 ⇒ <span class="i">d<sub>i</sub>c<sub>i</sub></span> = 0 ⇒ <span class="i">d<sub>i</sub></span> = 0。</div></li></ol>
+
+  <p class="ex-title">8.（10%）<span class="i">S</span> = {<span class="i">x</span> ∈ ℛ<sup>4</sup> : <span class="i">x</span><sub>1</sub> − <span class="i">x</span><sub>2</sub> + 2<span class="i">x</span><sub>3</sub> = 0, <span class="i">x</span><sub>3</sub> + 3<span class="i">x</span><sub>4</sub> = 0}。(a) 證明 <span class="i">S</span> 是 subspace（3%）　(b) basis（4%）　(c) dimension（3%）</p>
+  <ol class="steps"><li><div class="ask">看答案</div><div class="ans"><span class="i">S</span> = Null <span class="mx" data-m="1,-1,2,0;0,0,1,3"></span>；basis {(1, 1, 0, 0), (6, 0, −3, 1)}；dim 2。見 <a href="4-2.html">4.2 例題</a>。</div></li></ol>
+
+  <label class="done-toggle"><input type="checkbox" data-done="mmock"> 我做完期中模擬考了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

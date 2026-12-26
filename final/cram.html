@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考前兩天：計畫與必背證明｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="cram">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="cram">
+  <h2>考前兩天：計畫與必背證明</h2>
+  <p class="lede">期末 12/28（一）10:00–12:00，範圍 Ch 5、6、7，打 * 的不考。歷屆期末約一半題目在功課或舊考卷出現過，所以這兩天的重點是「把會重出的東西做到不會錯」。</p>
+
+  <h3>兩天計畫</h3>
+  <table class="hw"><thead><tr><th>時間</th><th>做什麼</th></tr></thead><tbody>
+    <tr><td><b>週六上午</b></td><td>計時 2 小時寫 <a href="past-finals.html">2024 期末原卷</a>，對答案，錯的記下來。</td></tr>
+    <tr><td><b>週六下午</b></td><td><a href="past-tf.html">T/F 題庫</a> 53 題全做，錯的把理由抄一遍；背下面的「常用反例」。</td></tr>
+    <tr><td><b>週六晚上</b></td><td><a href="past-hw.html">期末出過的功課</a>「原題」那一欄（43 題），每題至少看懂解答。</td></tr>
+    <tr><td><b>週日上午</b></td><td>計時寫 <a href="past-finals.html">2022 期末原卷</a>。</td></tr>
+    <tr><td><b>週日下午</b></td><td>下面 15 個必背證明：先自己寫，再點開對照。寫不出來的隔一小時再寫一次。</td></tr>
+    <tr><td><b>週日晚上</b></td><td>計算各練一題：P_W 與 u = w + z、least squares、Gram–Schmidt（函數空間或 Frobenius）、P₂／M₂ₓ₂ 上的 [T]_B 與 eigenvalue、3×3 diagonalization。早點睡。</td></tr>
+    <tr><td><b>週一早上</b></td><td>只看這一頁的公式和反例，不要再寫新題。</td></tr>
+  </tbody></table>
+
+  <h3>必背公式</h3>
+  <ul>
+    <li>P_W = C(CᵀC)⁻¹Cᵀ（C 的 columns 是 W 的 basis）；columns orthonormal 時 P_W = CCᵀ。</li>
+    <li>orthogonal basis 的投影：w = Σ (u·wᵢ / ‖wᵢ‖²) wᵢ。<b>只有 orthonormal 才可以不除 ‖wᵢ‖²</b>（T/F 常考）。</li>
+    <li>least squares：解 CᵀC a = Cᵀy；E = ‖y − Ca‖²。直線 C = [1 x]，二次 C = [1 x x²]。</li>
+    <li>Gram–Schmidt：v_k = u_k − Σ_{j&lt;k} (⟨u_k, v_j⟩ / ⟨v_j, v_j⟩) v_j，函數空間的內積換成積分。</li>
+    <li>Frobenius：⟨A, B⟩ = trace(ABᵀ) = 對應 entries 相乘再相加。最接近 A 的 symmetric matrix 是 (A + Aᵀ)/2。</li>
+    <li>[T]_𝓑 的第 j 個 column = [T(b_j)]_𝓑。dim Mₙₓₙ = n²，所以 Mₙₓₙ 上的 [T]_𝓑 是 n²×n²。</li>
+    <li>spectral decomposition：A = Σ λᵢ uᵢuᵢᵀ（uᵢ orthonormal eigenvectors），Pᵢ = uᵢuᵢᵀ 滿足 Pᵢ² = Pᵢ、PᵢPⱼ = O、ΣPᵢ = I。</li>
+    <li>characteristic polynomial：det(A − tI)，首項 (−1)ⁿtⁿ；trace = eigenvalue 和、det = eigenvalue 積。</li>
+  </ul>
+
+  <h3>常用反例（T/F 用）</h3>
+  <ul>
+    <li>O、I：symmetric 但任何向量都是 eigenvector → 打掉「eigenvectors 一定正交」「P 一定 orthogonal」。</li>
+    <li>[[0,1],[0,0]] vs O：同 characteristic polynomial 不 similar；不可 diagonalize。</li>
+    <li>[[1,1],[0,1]]：det = 1 但不是 orthogonal；不可 diagonalize。</li>
+    <li>diag(1, 0) = P_W：projection 不是 orthogonal matrix。</li>
+    <li>P = I、Q = −I：P + Q 不是 orthogonal。</li>
+    <li>P 上的微分：onto 但不 one-to-one（無限維）。</li>
+    <li>S = {e₁}：S ∩ S⊥ 是空集合，不是 {0}。</li>
+  </ul>
+
+  <h3>15 個必背證明（先自己寫再點開）</h3>
+  <ol class="proofs">
+    <li><details><summary>orthogonal operator：rotation 型 T(u) = (u·v cosθ + u·w sinθ)v + (−u·v sinθ + u·w cosθ)w（2022 Q3 = 2024 Q2）</summary>令 a = u·v、b = u·w，u = av + bw。‖T(u)‖² = (a cosθ + b sinθ)² + (−a sinθ + b cosθ)² = a² + b² = ‖u‖²；T linear ⇒ orthogonal operator。也可說 [T]_{v,w} 是 rotation matrix。</details></li>
+    <li><details><summary>保持 norm ⇒ 保持 inner product（2011、2013）</summary>‖T(x + y)‖² = ‖x + y‖² 展開：‖Tx‖² + 2⟨Tx, Ty⟩ + ‖Ty‖² = ‖x‖² + 2⟨x, y⟩ + ‖y‖²，兩邊 norm 項相消 ⇒ ⟨Tx, Ty⟩ = ⟨x, y⟩。one-to-one：Tx = 0 ⇒ ‖x‖ = 0。</details></li>
+    <li><details><summary>I − 2vvᵀ（‖v‖ = 1）是 symmetric 且 orthogonal（2011、2014、2022）</summary>(I − 2vvᵀ)ᵀ = I − 2vvᵀ。(I − 2vvᵀ)² = I − 4vvᵀ + 4v(vᵀv)vᵀ = I。所以 AᵀA = A² = I。</details></li>
+    <li><details><summary>orthogonal matrix 的實 eigenvalue 是 ±1（6.5-49）</summary>‖v‖ = ‖Qv‖ = |λ|‖v‖，v ≠ 0 ⇒ |λ| = 1。</details></li>
+    <li><details><summary>P_W² = P_W（6.3-67、2014、2022）</summary>P_W u ∈ W，而 W 裡的向量投影後不變，所以 P_W(P_W u) = P_W u。或用公式：C(CᵀC)⁻¹CᵀC(CᵀC)⁻¹Cᵀ = C(CᵀC)⁻¹Cᵀ。</details></li>
+    <li><details><summary>W = Span S ⇒ W⊥ = S⊥（6.3-57、2014、2022）</summary>S ⊆ W ⇒ W⊥ ⊆ S⊥。反之 z ⊥ 每個 s ∈ S，W 的元素都是 Σcᵢsᵢ，z·Σcᵢsᵢ = Σcᵢ(z·sᵢ) = 0 ⇒ z ∈ W⊥。</details></li>
+    <li><details><summary>P_W P_W⊥ = O、P_W + P_W⊥ = I（6.3-72、73、2018）</summary>u = w + z 唯一分解，P_W u = w、P_W⊥ u = z ⇒ (P_W + P_W⊥)u = u。P_W⊥ u = z ∈ W⊥，P_W z = 0。</details></li>
+    <li><details><summary>invertible ⇔ 0 不是 eigenvalue（5.1-66、2013 Q1）</summary>0 是 eigenvalue ⇔ Ax = 0 有非零解 ⇔ A 不可逆（Invertible Matrix Theorem）。operator 版本用 N(T) ≠ {0}。</details></li>
+    <li><details><summary>λ 是 A 的 eigenvalue ⇒ 1/λ 是 A⁻¹ 的、λᵏ 是 Aᵏ 的（5.1-67、69）</summary>Av = λv，λ ≠ 0（A 可逆）⇒ v = λA⁻¹v ⇒ A⁻¹v = (1/λ)v。Aᵏv = λᵏv 用歸納法。nilpotent Aᵏ = O ⇒ λᵏv = 0 ⇒ λ = 0。</details></li>
+    <li><details><summary>similar ⇒ 相同 characteristic polynomial（2012、2014）</summary>det(P⁻¹AP − tI) = det(P⁻¹(A − tI)P) = det(A − tI)。反過來不成立：[[0,1],[0,0]] 與 O。</details></li>
+    <li><details><summary>A diagonalizable ⇒ Aᵏ diagonalizable；f(A) = O（5.3-84、88，2012、2013）</summary>A = PDP⁻¹ ⇒ Aᵏ = PDᵏP⁻¹。f 是 characteristic polynomial 時 f(A) = P f(D) P⁻¹，f(D) 對角線是 f(λᵢ) = 0。</details></li>
+    <li><details><summary>symmetric：不同 eigenvalue 的 eigenvectors 正交</summary>λ(u·v) = Au·v = u·Av = μ(u·v)，λ ≠ μ ⇒ u·v = 0。</details></li>
+    <li><details><summary>positive definite ⇔ eigenvalue 全正；√A（6.6-59、68、2014）</summary>⇒：0 &lt; vᵀAv = λ‖v‖²。⇐：A = PDPᵀ，xᵀAx = Σλᵢyᵢ²，y = Pᵀx ≠ 0。B = P diag(√λᵢ) Pᵀ 滿足 B² = A。</details></li>
+    <li><details><summary>isomorphism 保持 linearly independent 與 basis（7.3-66、2018）</summary>ΣcᵢT(vᵢ) = T(Σcᵢvᵢ) = 0 ⇒ Σcᵢvᵢ = 0（one-to-one）⇒ cᵢ = 0。onto ⇒ 像集合 span W。</details></li>
+    <li><details><summary>Null(AAᵀ) = Null(Aᵀ)（6.1-97 轉置版、2024 Q5a）</summary>⊇ 顯然。AAᵀx = 0 ⇒ xᵀAAᵀx = ‖Aᵀx‖² = 0 ⇒ Aᵀx = 0。</details></li>
+  </ol>
+  <label class="done-toggle"><input type="checkbox" data-done="cram"> 15 個證明都能自己寫出來</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

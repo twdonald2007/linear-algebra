@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.2　正交集與 Gram–Schmidt｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="s62">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="s62">
+  <h2>6.2　正交集與 Gram–Schmidt</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture07 p2–7</span>、<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">ALecture08 p1</span>　·　ILA 6.4　·　MIT 18.06SC Gram–Schmidt</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>用正交基底寫座標，不用解方程組。</li>
+    <li>用 Gram–Schmidt 把基底變成正交基底，再單位化（2024 Quiz 第 3(a) 題）。</li>
+  </ul></div>
+
+  <h3>定義與定理</h3>
+  <div class="thm"><span class="tag">定義：正交集、單位正交集</span>　集合 $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ 中任兩個<b>不同</b>向量都正交，稱為正交集；若再加上每個都是單位向量，稱為單位正交集（orthonormal）：
+$$\mathbf{v}_i\cdot\mathbf{v}_j = 0 \;(i \neq j), \qquad \text{單位正交另要求 } \|\mathbf{v}_i\| = 1.$$</div>
+  <div class="thm"><span class="tag">Thm 6.5</span>　由<b>非零</b>向量組成的正交集必線性獨立。<div class="src"><b>證明</b>：設 $c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k = \mathbf{0}$，兩邊和 $\mathbf{v}_i$ 做內積，其他項因正交而消失：
+$$c_i\|\mathbf{v}_i\|^{2} = 0 \;\Longrightarrow\; c_i = 0 \quad (\text{因為 } \mathbf{v}_i \neq \mathbf{0}).$$</div></div>
+  <span class="eq">正交基底下的座標：v = Σ (v·v<sub>i</sub> / ‖v<sub>i</sub>‖²) v<sub>i</sub>　（每一項就是 v 在 v<sub>i</sub> 上的投影）</span>
+  <div class="thm"><span class="tag">Thm 6.6 Gram–Schmidt</span>　設 $\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$ 是子空間 $V$ 的基底。令 $\mathbf{v}_1 = \mathbf{u}_1$，並依序定義
+$$\mathbf{v}_i = \mathbf{u}_i - \frac{\mathbf{u}_i\cdot\mathbf{v}_1}{\|\mathbf{v}_1\|^{2}}\mathbf{v}_1 - \frac{\mathbf{u}_i\cdot\mathbf{v}_2}{\|\mathbf{v}_2\|^{2}}\mathbf{v}_2 - \cdots - \frac{\mathbf{u}_i\cdot\mathbf{v}_{i-1}}{\|\mathbf{v}_{i-1}\|^{2}}\mathbf{v}_{i-1},$$
+則 $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ 是 $V$ 的正交基底，而且每一步都有
+$$\operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_i\} = \operatorname{span}\{\mathbf{u}_1, \dots, \mathbf{u}_i\}.$$</div>
+
+  <h3>先看圖</h3>
+  <p>拖動 <span class="i">u</span><sub>1</sub>、<span class="i">u</span><sub>2</sub>。Gram–Schmidt 的第二步就是「把 <span class="i">u</span><sub>2</sub> 在 <span class="i">v</span><sub>1</sub> 上的投影減掉」，剩下的綠色 <span class="i">v</span><sub>2</sub> 自動和 <span class="i">v</span><sub>1</sub> 垂直。</p>
+  <div class="demo" id="gsDemo">
+    <div class="row">
+      <canvas width="440" height="440" aria-label="Gram-Schmidt 二維互動圖"></canvas>
+      <div class="side"><div class="read" aria-live="polite"></div>
+        <div class="hint"><span class="key" style="background:var(--cobalt)"></span><span class="i">u</span><sub>1</sub> = <span class="i">v</span><sub>1</sub>　<span class="key" style="background:var(--amber)"></span><span class="i">u</span><sub>2</sub>　<span class="key" style="background:var(--green)"></span><span class="i">v</span><sub>2</sub></div></div>
+    </div>
+  </div>
+
+  <p class="ex-title">逐步例題（2024 Quiz 第 3(a) 題）：<span class="i">W</span> = Span{(1,0,−1,1), (2,1,−1,0)}，求 <span class="i">W</span> 的單位正交基底。</p>
+  <ol class="steps">
+    <li><div class="ask"><span class="i">v</span><sub>1</sub> = ？‖<span class="i">v</span><sub>1</sub>‖<sup>2</sup> = ？</div><div class="ans"><span class="i">v</span><sub>1</sub> = (1, 0, −1, 1)，‖<span class="i">v</span><sub>1</sub>‖<sup>2</sup> = 3。</div></li>
+    <li><div class="ask">算 <span class="i">u</span><sub>2</sub>·<span class="i">v</span><sub>1</sub>，再求 <span class="i">v</span><sub>2</sub>。</div><div class="ans"><span class="i">u</span><sub>2</sub>·<span class="i">v</span><sub>1</sub> = 2 + 0 + 1 + 0 = 3，<span class="i">v</span><sub>2</sub> = (2,1,−1,0) − (3/3)(1,0,−1,1) = <b>(1, 1, 0, −1)</b>。</div></li>
+    <li><div class="ask">檢查並單位化。</div><div class="ans"><span class="i">v</span><sub>1</sub>·<span class="i">v</span><sub>2</sub> = 1 + 0 + 0 − 1 = 0 ✓。兩個長度都是 √3：{ (1,0,−1,1)/√3, (1,1,0,−1)/√3 }。</div></li>
+  </ol>
+  <div class="warn"><b>考試小技巧：</b>中間出現分數時，可以先把 <span class="i">v<sub>i</sub></span> 乘一個常數變成整數再繼續，正交性不變。最後單位化時才除長度。</div>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="s62">
+    <li data-a="F"><span class="q">ℛ<sup>n</sup> 的任何正交子集都線性獨立。</span><span class="fb">可能含零向量，例如 {0, <span class="i">e</span><sub>1</sub>}。Thm 6.5 要求非零。</span></li>
+    <li data-a="T"><span class="q">每個單位正交集都線性獨立。</span><span class="fb">單位向量一定非零。</span></li>
+    <li data-a="F"><span class="q">若 <span class="i">x ⊥ y</span> 且 <span class="i">y ⊥ z</span>，則 <span class="i">x ⊥ z</span>。</span><span class="fb"><span class="i">x = z</span> = <span class="i">e</span><sub>1</sub>、<span class="i">y</span> = <span class="i">e</span><sub>2</sub>。</span></li>
+    <li data-a="T"><span class="q">Gram–Schmidt 把線性獨立集變成正交集。</span><span class="fb">Thm 6.6。</span></li>
+    <li data-a="T"><span class="q">ℛ<sup>n</sup> 中 <span class="i">n</span> 個非零向量組成的正交集是 ℛ<sup>n</sup> 的基底。</span><span class="fb">線性獨立的 <span class="i">n</span> 個向量。</span></li>
+    <li data-a="F"><span class="q">把兩個單位正交子集合併，仍是單位正交子集。</span><span class="fb">{<span class="i">e</span><sub>1</sub>} 和 {(<span class="i">e</span><sub>1</sub>+<span class="i">e</span><sub>2</sub>)/√2}。</span></li>
+  </ol>
+  <p class="score" data-score="s62"></p>
+
+  <h3>現在去寫作業</h3>
+  <table class="hw" id="hw" data-hw="s62"><thead><tr><th>題號</th><th>用哪個食譜／提示</th><th>完成</th></tr></thead><tbody>
+    <tr><td>14、15、16<span class="hot">考過題型</span></td><td>(a) Gram–Schmidt (b) 單位化。每算出一個 <span class="i">v<sub>i</sub></span> 就和前面的做內積檢查是否為 0。可用下面的計算器對答案。</td></tr>
+    <tr><td>TF 41–52</td><td>上面的自測。</td></tr>
+    <tr><td>55</td><td>把 <span class="i">u</span>、<span class="i">v</span> 都寫成 Σ(<span class="i">u·w<sub>i</sub></span>)<span class="i">w<sub>i</sub></span>，再相加或做內積（Parseval）。</td></tr>
+    <tr><td>56</td><td>Thm 4.4 先擴充成 ℛ<sup>n</sup> 的基底，再做 Gram–Schmidt；前 <span class="i">k</span> 個本來就單位正交，不會被改動。</td></tr>
+    <tr><td>57</td><td>用 56 擴充後，‖<span class="i">u</span>‖<sup>2</sup> = Σ<sub>全部</sub>(<span class="i">u·v<sub>i</sub></span>)<sup>2</sup> ≥ Σ<sub>前 k 個</sub>。</td></tr>
+  </tbody></table>
+  <label class="done-toggle"><input type="checkbox" data-done="s62"> 我學完 6.2 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/hw.js"></script>
+<script src="../hw/solutions.js"></script>
+<script src="../data/finalpast.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/hw.js"></script>
+<script src="../assets/js/plane.js"></script>
+<script src="../assets/js/demos/gs.js"></script>
+</body>
+</html>

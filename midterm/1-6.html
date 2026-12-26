@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.6　Span｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="m16">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="m16">
+  <h2>1.6　Span</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture02 p.3–8</span>　·　課本 1.6</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>說出 Span <span class="i">S</span> 是 <span class="i">S</span> 中 vectors 所有 linear combinations 的集合。</li>
+    <li>把「<span class="i">b</span> ∈ Span{<span class="i">u<sub>1</sub>, …, u<sub>k</sub></span>}」轉成「[<span class="i">u<sub>1</sub> ⋯ u<sub>k</sub></span>]<span class="i">x = b</span> consistent」。</li>
+    <li>判斷 <span class="i">A</span> 的 columns 是否 span ℛ<sup>m</sup>：rank <span class="i">A</span> = <span class="i">m</span>。</li>
+  </ul></div>
+
+  <h3>先看圖</h3>
+  <p>拖動藍色的 <span class="i">u</span> 和琥珀色的 <span class="i">v</span>。只要兩者不共線，Span{<span class="i">u, v</span>} 就是整個平面，綠色的 <span class="i">b</span> 放哪裡都能寫成 <span class="i">c</span><sub>1</sub><span class="i">u</span> + <span class="i">c</span><sub>2</sub><span class="i">v</span>；把 <span class="i">v</span> 拖到 <span class="i">u</span> 那條線上，Span 塌成一條線，線外的 <span class="i">b</span> 就找不到係數。</p>
+  <div class="demo" id="spanDemo">
+    <div class="row">
+      <canvas width="440" height="440" aria-label="可拖曳的 span 探索圖"></canvas>
+      <div class="side">
+        <div class="chips">
+          <button class="chip" data-p="2,1,1,2">一般位置</button>
+          <button class="chip" data-p="2,1,-1,-0.5">共線（dependent）</button>
+          <button class="chip" data-p="1,0,0,1">standard basis</button>
+        </div>
+        <div class="read" aria-live="polite"></div>
+        <div class="hint"><span class="key" style="background:var(--cobalt)"></span><span class="i">u</span>　<span class="key" style="background:var(--amber)"></span><span class="i">v</span>　<span class="key" style="background:var(--green)"></span><span class="i">b</span>（可拖）　淺色＝Span</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：span</span>　$S = \{\mathbf{u}_1,\ldots,\mathbf{u}_k\} \subseteq \mathcal{R}^n$。
+$$\operatorname{Span} S = \{c_1\mathbf{u}_1 + \cdots + c_k\mathbf{u}_k : c_1,\ldots,c_k \in \mathcal{R}\}.$$
+若 $\operatorname{Span} S = V$，稱 $S$ 是 $V$ 的 generating set（$S$ spans $V$）。
+<div class="src">$\mathbf{b}\in\operatorname{Span}\{\mathbf{u}_1,\ldots,\mathbf{u}_k\} \iff [\mathbf{u}_1\ \cdots\ \mathbf{u}_k]\mathbf{x}=\mathbf{b}$ consistent。</div></div>
+  <div class="thm"><span class="tag">定理：span 整個 $\mathcal{R}^m$</span>　$A$ 為 $m \times n$，下列等價：(a) $A$ 的 columns span $\mathcal{R}^m$；(b) $A\mathbf{x}=\mathbf{b}$ 對每個 $\mathbf{b}\in\mathcal{R}^m$ 都有解；(c) $\operatorname{rank} A = m$（每個 row 都有 pivot）。
+<div class="src">所以要 span $\mathcal{R}^m$ 至少要 $m$ 個 vectors。</div></div>
+  <div class="thm"><span class="tag">性質：刪掉多餘的 vector</span>　若 $\mathbf{v}\in\operatorname{Span} S$，則 $\operatorname{Span}(S\cup\{\mathbf{v}\}) = \operatorname{Span} S$。</div>
+  <div class="warn"><b>個數夠不代表 span：</b>ℛ<sup>3</sup> 中 3 個 vectors 可能 linearly dependent，只 span 一個平面。也要分清「某個 vector 的一組 linear combination 表示」和「Span 這個集合」。</div>
+
+  <div class="recipe"><h4>解題食譜：columns 是否 span ℛ<sup>m</sup></h4><ol>
+    <li>把 vectors 當 columns 排成 <span class="i">A</span>。</li>
+    <li>化成 REF（不必到 RREF）。</li>
+    <li>每個 row 都有 pivot（rank <span class="i">A</span> = <span class="i">m</span>）⇔ span ℛ<sup>m</sup>。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題：<span class="i">u</span><sub>1</sub> = (1, 0, 1)、<span class="i">u</span><sub>2</sub> = (0, 1, 1)。判斷 (2, 3, 5) 和 (2, 3, 4) 是否在 Span{<span class="i">u</span><sub>1</sub>, <span class="i">u</span><sub>2</sub>} 中。</p>
+  <ol class="steps">
+    <li><div class="ask">設 <span class="i">c</span><sub>1</sub><span class="i">u</span><sub>1</sub> + <span class="i">c</span><sub>2</sub><span class="i">u</span><sub>2</sub> = (2, 3, 5)，前兩個分量給出什麼？</div><div class="ans"><span class="i">c</span><sub>1</sub> = 2、<span class="i">c</span><sub>2</sub> = 3。</div></li>
+    <li><div class="ask">第三個分量對不對？</div><div class="ans"><span class="i">c</span><sub>1</sub> + <span class="i">c</span><sub>2</sub> = 5 ✓，所以 (2, 3, 5) = 2<span class="i">u</span><sub>1</sub> + 3<span class="i">u</span><sub>2</sub> ∈ Span。</div></li>
+    <li><div class="ask">(2, 3, 4) 呢？</div><div class="ans">一樣得 <span class="i">c</span><sub>1</sub> = 2、<span class="i">c</span><sub>2</sub> = 3，但 2 + 3 ≠ 4，不在 Span 裡。</div></li>
+    <li><div class="ask">幾何上 Span{<span class="i">u</span><sub>1</sub>, <span class="i">u</span><sub>2</sub>} 是什麼？</div><div class="ans">ℛ<sup>3</sup> 中過原點的平面 <span class="i">x + y − z</span> = 0。代 (2, 3, 4) 得 1 ≠ 0，一眼就能判斷。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="m16">
+    <li data-a="T"><span class="q">Span{<span class="i">u<sub>1</sub>, …, u<sub>k</sub></span>} 一定包含零向量。</span><span class="fb">係數全取 0。</span></li>
+    <li data-a="F"><span class="q">ℛ<sup>3</sup> 中任意 3 個 vectors 都 span ℛ<sup>3</sup>。</span><span class="fb">例如三個都在同一個平面上。</span></li>
+    <li data-a="T"><span class="q">ℛ<sup>3</sup> 中 2 個 vectors 不可能 span ℛ<sup>3</sup>。</span><span class="fb">3×2 matrix 的 rank ≤ 2 &lt; 3。</span></li>
+    <li data-a="T"><span class="q">若 <span class="i">u</span><sub>3</sub> 是 <span class="i">u</span><sub>1</sub>、<span class="i">u</span><sub>2</sub> 的 linear combination，則 Span{<span class="i">u</span><sub>1</sub>, <span class="i">u</span><sub>2</sub>, <span class="i">u</span><sub>3</sub>} = Span{<span class="i">u</span><sub>1</sub>, <span class="i">u</span><sub>2</sub>}。</span><span class="fb">刪掉已在 span 裡的 vector 不改變 span。</span></li>
+    <li data-a="T"><span class="q"><span class="i">A</span> 是 3×4 且 rank <span class="i">A</span> = 3，則 <span class="i">A</span> 的 columns span ℛ<sup>3</sup>。</span><span class="fb">rank = <span class="i">m</span> = 3。</span></li>
+    <li data-a="F"><span class="q">Span{<span class="i">u</span>}（<span class="i">u</span> ≠ 0）只包含 <span class="i">u</span> 和零向量。</span><span class="fb">包含所有 <span class="i">cu</span>，是一整條過原點的線。</span></li>
+  </ol>
+  <p class="score" data-score="m16"></p>
+
+  <h3>現在去寫考古題</h3>
+  <div data-exams="m16"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="m16"> 我學完 1.6 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/exams.js"></script>
+<script src="../assets/js/exams.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/plane.js"></script>
+<script src="../assets/js/demos/span.js"></script>
+</body>
+</html>

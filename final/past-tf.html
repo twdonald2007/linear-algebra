@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歷屆期末 T/F 題庫｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="ptf">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="ptf">
+  <h2>歷屆期末 T/F 題庫（53 題）</h2>
+  <p class="lede">2012–2024 期末所有是非題，題目保留英文原文，按 T 或 F 會立刻顯示答案和理由（反例）。答題紀錄存在這台電腦的瀏覽器，下次打開還在。</p>
+  <div class="thm"><b>先看這五題：</b>老師群一直重出 T/F，下面這幾題都出過 3–4 次。
+    <ul>
+      <li>Ax = P_W b 對每個 b 都 consistent（T）：2012、2015、2016、2022</li>
+      <li>相同 characteristic polynomial ⇒ similar（F）：2012、2016、2021</li>
+      <li>A symmetric、A = PDP⁻¹ ⇒ P 的 columns 正交（F）：2016、2020、2022</li>
+      <li>orthogonal basis 的投影公式不除 ‖wᵢ‖²（F）：2020、2022</li>
+      <li>orthogonal matrix 的 eigenvalue 絕對值是 1（T）、I − 2vvᵀ 是 orthogonal（T）、T(A) = PA 是 one-to-one（T）：各 2 次</li>
+    </ul>
+    常用反例：O、I、[[0,1],[0,0]]、[[1,1],[0,1]]、diag(1,0)、P = I 與 Q = −I。</div>
+  <h3 id="y2012">2012 期末 <span class="meta">（100-2，每題 3%，答錯 0 分）</span></h3>
+  <ol class="quiz" data-quiz="ptf2012">
+    <li data-a="F"><span class="q">Let 𝓑 be a basis of ℝⁿ and A be n×n. If ‖Av‖ = ‖v‖ for every v ∈ 𝓑, then A is orthogonal.</span><span class="fb">只在 basis 上保持 norm 不夠。反例：𝓑 = 標準 basis、A = [[1,1],[0,0]]，‖Ae₁‖ = ‖Ae₂‖ = 1，但 A 不是 orthogonal matrix。</span></li>
+    <li data-a="F"><span class="q">If two square matrices have the same characteristic polynomials, then they are similar.</span><span class="fb">[[0,1],[0,0]] 和 O 的 characteristic polynomial 都是 t²，但只有 O 和 O similar。<b>2016 (a)、2021 (a) 重出。</b></span></li>
+    <li data-a="T"><span class="q">In an inner-product space V, if ⟨u, vᵢ⟩ = ⟨w, vᵢ⟩ for every vector vᵢ in a basis for V, then u = w.</span><span class="fb">⟨u − w, vᵢ⟩ = 0 對每個 basis vector 成立 ⇒ u − w 和所有向量正交 ⇒ ⟨u − w, u − w⟩ = 0。</span></li>
+    <li data-a="F"><span class="q">If two vectors are linearly independent and they are both eigenvectors of a symmetric matrix, then they are orthogonal.</span><span class="fb">只有對應「不同 eigenvalue」才正交。A = I 時任何兩個獨立向量都是 eigenvector。</span></li>
+    <li data-a="T"><span class="q">Let A be m×n and W = Col A. Then Ax = P_W b is consistent for every b ∈ ℝᵐ.</span><span class="fb">P_W b ∈ W = Col A。<b>2015 (g)、2016 (g)、2022 (g) 重出，四年都考。</b></span></li>
+  </ol>
+  <p class="meta" data-score="ptf2012"></p>
+  <h3 id="y2014">2014 期末 <span class="meta">（原題要答 Yes/No 並附理由（每題 3% + 3%），這裡改成 T/F）</span></h3>
+  <ol class="quiz" data-quiz="ptf2014">
+    <li data-a="T"><span class="q">For any m×n matrix A, AᵀA is diagonalizable.</span><span class="fb">(AᵀA)ᵀ = AᵀA 是 symmetric matrix，由 Theorem 6.15 可 orthogonally diagonalize。<b>2016 (e) 重出。</b></span></li>
+    <li data-a="T"><span class="q">If A = P⁻¹BP, then A and B have the same eigenvalues.</span><span class="fb">det(A − tI) = det(P⁻¹(B − tI)P) = det(B − tI)。eigenvector 不一定相同。</span></li>
+    <li data-a="T"><span class="q">If Q is an orthogonal matrix, then every eigenvalue of Q has magnitude exactly 1.</span><span class="fb">‖Qv‖ = ‖v‖ 且 Qv = λv ⇒ |λ| = 1（功課 6.5-49）。<b>2022 (d) 重出。</b></span></li>
+    <li data-a="T"><span class="q">A = Iₙ − 2vvᵀ/(vᵀv) is an orthogonal matrix.</span><span class="fb">A 是 symmetric，A² = I − 4vvᵀ/(vᵀv) + 4v(vᵀv)vᵀ/(vᵀv)² = I，所以 AᵀA = I。<b>2011、2022 (e) 重出。</b></span></li>
+  </ol>
+  <p class="meta" data-score="ptf2014"></p>
+  <h3 id="y2015">2015 期末 <span class="meta">（每題 2%，答錯 0 分）</span></h3>
+  <ol class="quiz" data-quiz="ptf2015">
+    <li data-a="F"><span class="q">If P and Q are n×n orthogonal matrices, then P + Q is an orthogonal matrix.</span><span class="fb">P = I、Q = −I，P + Q = O（功課 6.5-23）。</span></li>
+    <li data-a="T"><span class="q">The dimension of the vector space Mₙₓₙ is n².</span><span class="fb">標準 basis 是 n² 個 Eᵢⱼ。</span></li>
+    <li data-a="T"><span class="q">The set of all symmetric matrices is a subspace of Mₙₓₙ.</span><span class="fb">含 O，對加法和 scalar 乘法封閉。</span></li>
+    <li data-a="T"><span class="q">T : Mₙₓₙ → Mₙₓₙ, T(A) = PA with P orthogonal, is a one-to-one linear transformation.</span><span class="fb">PA = O ⇒ A = PᵀPA = O（功課 7.4-46）。<b>2022 (f) 重出。</b></span></li>
+    <li data-a="F"><span class="q">If wᵢ is the orthogonal projection of v on Wᵢ (i = 1, 2), then w₁ + w₂ is the orthogonal projection of v on Span(W₁ ∪ W₂).</span><span class="fb">W₁、W₂ 不正交時不成立。例：W₁ = W₂ = 同一條線，w₁ + w₂ = 2 × 正確答案。</span></li>
+    <li data-a="T"><span class="q">A diagonalizable matrix is similar to a diagonal matrix.</span><span class="fb">定義：A = PDP⁻¹。</span></li>
+    <li data-a="T"><span class="q">Let A be m×n and W = Col A. Then Ax = P_W b is consistent for each b in ℝᵐ.</span><span class="fb">P_W b ∈ Col A。四年重出。</span></li>
+    <li data-a="F"><span class="q">Let S be a nonempty subset of ℝⁿ. Then S ∩ S⊥ = {0}.</span><span class="fb">S 不含 0 時交集是空集合，例如 S = {e₁}。</span></li>
+    <li data-a="F"><span class="q">If S = {v₁, …, vₙ} is a basis of ℝⁿ of eigenvectors of a symmetric matrix, then [v₁ ⋯ vₙ] is orthogonal.</span><span class="fb">A = I 時任何 basis 都由 eigenvectors 組成，不一定 orthonormal。</span></li>
+    <li data-a="T"><span class="q">If w is the orthogonal projection of v onto W, then ‖w‖ ≤ ‖v‖.</span><span class="fb">v = w + z、w ⊥ z ⇒ ‖v‖² = ‖w‖² + ‖z‖²。</span></li>
+  </ol>
+  <p class="meta" data-score="ptf2015"></p>
+  <h3 id="y2016">2016 期末 <span class="meta">（每題 2%，答錯 0 分）</span></h3>
+  <ol class="quiz" data-quiz="ptf2016">
+    <li data-a="F"><span class="q">If two n×n matrices have the same characteristic polynomials, then they are similar.</span><span class="fb">同 2012 (b)。</span></li>
+    <li data-a="T"><span class="q">If {w₁,…,w_k} and {v₁,…,v_k} are orthonormal subsets of ℝⁿ, there exists an orthogonal operator T with T(vᵢ) = wᵢ.</span><span class="fb">兩組都延伸成 orthonormal basis，A = W Vᵀ（功課 6.5-40、55）。<b>2022 (b) 重出。</b></span></li>
+    <li data-a="F"><span class="q">There exists a diagonalizable 3×3 matrix with characteristic polynomial (t−1)(t−2)(t−3).</span><span class="fb">3×3 的 characteristic polynomial 首項是 (−1)³t³，應是 −(t−1)(t−2)(t−3)。陷阱題。</span></li>
+    <li data-a="F"><span class="q">Let W be a nonzero subspace of ℝⁿ. Then P_W is orthogonal.</span><span class="fb">W ≠ ℝⁿ 時 P_W 不可逆（功課 6.5-27）。</span></li>
+    <li data-a="T"><span class="q">Let A be any m×n matrix. Then AᵀA is diagonalizable.</span><span class="fb">AᵀA symmetric。</span></li>
+    <li data-a="F"><span class="q">The matrix representation of a linear operator on Mₙₓₙ w.r.t. a basis is n×n.</span><span class="fb">dim Mₙₓₙ = n²，所以是 n²×n²。<b>2021 (d) 重出。</b></span></li>
+    <li data-a="T"><span class="q">Let A be m×n and W = Col A. Then Ax = P_W b is consistent for every b.</span><span class="fb">四年重出。</span></li>
+    <li data-a="T"><span class="q">W₁ is the orthogonal complement of W₂ iff W₂ is the orthogonal complement of W₁.</span><span class="fb">(W⊥)⊥ = W。</span></li>
+    <li data-a="F"><span class="q">For any basis 𝓑 of an inner product space V, ⟨u, v⟩ = [u]_𝓑 · [v]_𝓑.</span><span class="fb">要 orthonormal basis 才對（2021 (c) 是 T 的版本）。</span></li>
+    <li data-a="F"><span class="q">If A is symmetric and A = PDP⁻¹, then the columns of P are orthogonal.</span><span class="fb">eigenvalue 重複時可選不正交的 eigenvectors，例如 A = I（功課 6.6-22）。<b>2020 (d)、2022 (a) 重出。</b></span></li>
+  </ol>
+  <p class="meta" data-score="ptf2016"></p>
+  <h3 id="y2020">2020 期末 <span class="meta">（每題 2%，False 要給理由（檔名 2020，內頁標錯年份））</span></h3>
+  <ol class="quiz" data-quiz="ptf2020">
+    <li data-a="F"><span class="q">If F and G are subsets of ℝⁿ and F⊥ = G⊥, then F = G.</span><span class="fb">F = {e₁, e₂}、G = {e₁, 2e₂}（功課 6.3-34 原題）。</span></li>
+    <li data-a="T"><span class="q">If the columns of C form a basis for W = ℝⁿ, then C(CᵀC)⁻¹Cᵀ = Iₙ.</span><span class="fb">C 是 n×n 可逆，C(CᵀC)⁻¹Cᵀ = CC⁻¹(Cᵀ)⁻¹Cᵀ = I。</span></li>
+    <li data-a="F"><span class="q">If {w₁,…,w_k} is an orthogonal basis for W, then the projection of u on W is (u·w₁)w₁ + ⋯ + (u·w_k)w_k.</span><span class="fb">要除以 ‖wᵢ‖²，除非是 orthonormal。<b>2022 (c) 重出。</b></span></li>
+    <li data-a="F"><span class="q">If P is a matrix whose columns are eigenvectors of a symmetric matrix, then P is orthogonal.</span><span class="fb">A = O，任何向量都是 eigenvector（功課 6.6-22）。</span></li>
+    <li data-a="F"><span class="q">Distinct eigenvectors of a symmetric matrix are orthogonal.</span><span class="fb">要「不同 eigenvalue」。A = O 時 e₁、2e₁ 都是 eigenvector（功課 6.6-25）。</span></li>
+    <li data-a="T"><span class="q">By a suitable rotation of axes, any conic with center at the origin can be written without an x′y′-term.</span><span class="fb">quadratic form 用 orthogonal diagonalization 消去交叉項（功課 6.6-32）。</span></li>
+    <li data-a="F"><span class="q">If det Q = ±1, then Q is orthogonal.</span><span class="fb">[[1,1],[0,1]]（功課 6.5-24）。</span></li>
+  </ol>
+  <p class="meta" data-score="ptf2020"></p>
+  <h3 id="y2021">2021 期末 <span class="meta">（每題 3%，答錯 0 分）</span></h3>
+  <ol class="quiz" data-quiz="ptf2021">
+    <li data-a="F"><span class="q">If two matrices have the same characteristic polynomial, then they are similar.</span><span class="fb">三度出現。</span></li>
+    <li data-a="F"><span class="q">A linear operator T on a vector space (finite or infinite dimensional) is one-to-one iff onto.</span><span class="fb">無限維不成立：P 上的微分是 onto 但不是 one-to-one。有限維才成立。</span></li>
+    <li data-a="T"><span class="q">If 𝓑 is an orthonormal basis of a finite-dimensional inner product space V, then ⟨v, v⟩ = [v]_𝓑 · [v]_𝓑.</span><span class="fb">Parseval（功課 7.5-86）。</span></li>
+    <li data-a="F"><span class="q">For a linear operator T on Mₙₓₙ and a basis 𝓑, [T]_𝓑 is n×n.</span><span class="fb">n²×n²。</span></li>
+    <li data-a="F"><span class="q">If v = w + z with w in W and z orthogonal to w, then w is the orthogonal projection of v onto W.</span><span class="fb">z 要和整個 W 正交，不是只和 w 正交。</span></li>
+  </ol>
+  <p class="meta" data-score="ptf2021"></p>
+  <h3 id="y2022">2022 期末 <span class="meta">（每題 2%，答錯 0 分）</span></h3>
+  <ol class="quiz" data-quiz="ptf2022">
+    <li data-a="F"><span class="q">If A is symmetric and A = PDP⁻¹, then the columns of P are orthogonal.</span><span class="fb">第三次出現。</span></li>
+    <li data-a="T"><span class="q">Orthonormal subsets {vᵢ} → {wᵢ}: there exists an orthogonal operator T with T(vᵢ) = wᵢ.</span><span class="fb">同 2016 (b)。</span></li>
+    <li data-a="F"><span class="q">If {w₁,…,w_k} is an orthogonal basis for W, the projection of u is (u·w₁)w₁ + ⋯ + (u·w_k)w_k.</span><span class="fb">同 2020 (c)。</span></li>
+    <li data-a="T"><span class="q">If Q is orthogonal, the magnitude of any of its eigenvalues is exactly 1.</span><span class="fb">同 2014 (c)。</span></li>
+    <li data-a="T"><span class="q">If v is a unit vector and P = Iₙ − 2vvᵀ, then P is symmetric and orthogonal.</span><span class="fb">同 2014 (d)。</span></li>
+    <li data-a="T"><span class="q">T(A) = PA on Mₙₓₙ with P orthogonal is a one-to-one linear transformation.</span><span class="fb">同 2015 (d)。</span></li>
+    <li data-a="T"><span class="q">Let A be m×n and W = Col A. Then Ax = P_W b is consistent for each b.</span><span class="fb">第四次出現。</span></li>
+  </ol>
+  <p class="meta" data-score="ptf2022"></p>
+  <h3 id="y2024">2024 期末 <span class="meta">（T : P₂ → P₂，T(p) = 3p(0) + (−2p(1) + p′(0))x + p(2)x²；每題 2%）</span></h3>
+  <ol class="quiz" data-quiz="ptf2024">
+    <li data-a="T"><span class="q">T is a linear transformation.</span><span class="fb">直接驗證 T(ap + q) = aT(p) + T(q)。</span></li>
+    <li data-a="F"><span class="q">T is an isomorphism.</span><span class="fb">T(−2x + x²) = 0，所以不是 one-to-one。[T]_𝓑 的第 2、3 個 columns 成比例。</span></li>
+    <li data-a="F"><span class="q">The eigenvalues of T are 0 and −3.</span><span class="fb">[T]_𝓑 = [[3,0,0],[−2,−1,−2],[1,2,4]]，characteristic polynomial −t(t−3)²，eigenvalue 是 0、3。</span></li>
+    <li data-a="T"><span class="q">The bases of all eigenspaces together form a basis (of the 3-dimensional space).</span><span class="fb">dim E₀ = 1、dim E₃ = 2，加起來 3，T 可 diagonalize。</span></li>
+    <li data-a="T"><span class="q">Every p ∈ P₂ is uniquely a linear combination of {1, 1 + 2x, 1 + 2x + 3x²}.</span><span class="fb">三個多項式的 coordinate vectors 組成上三角、對角線非零的矩陣，是 basis。</span></li>
+  </ol>
+  <p class="meta" data-score="ptf2024"></p>
+  <label class="done-toggle"><input type="checkbox" data-done="ptf"> 53 題都做過，錯的理由也看懂了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

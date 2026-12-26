@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.5　Inner product space｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="f75">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="f75">
+  <h2>7.5　Inner product space</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture11 p4–15</span>　·　課本 7.5</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>驗證一個規則是不是 inner product（四條 axioms），熟悉 dot product、<span class="i">C</span>([<span class="i">a, b</span>]) 上的積分、<span class="i">M</span><sub>m×n</sub> 上的 Frobenius inner product。</li>
+    <li>把 norm、orthogonal、orthonormal basis、Gram–Schmidt、orthogonal projection 從 ℛ<sup>n</sup> 搬到一般 inner product space。</li>
+    <li>求 least-squares approximation：函數用多項式逼近、matrix 投影到 subspace。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：inner product</span>　vector space $V$ 上的 inner product 對每對 $\mathbf{u},\mathbf{v}$ 給一個實數 $\langle\mathbf{u},\mathbf{v}\rangle$，使得對所有 $\mathbf{u},\mathbf{v},\mathbf{w}$ 與 scalar $c$：
+(1) $\mathbf{u}\neq\mathbf{0} \Rightarrow \langle\mathbf{u},\mathbf{u}\rangle > 0$；(2) $\langle\mathbf{u},\mathbf{v}\rangle = \langle\mathbf{v},\mathbf{u}\rangle$；(3) $\langle\mathbf{u}+\mathbf{w},\mathbf{v}\rangle = \langle\mathbf{u},\mathbf{v}\rangle + \langle\mathbf{w},\mathbf{v}\rangle$；(4) $\langle c\mathbf{u},\mathbf{v}\rangle = c\langle\mathbf{u},\mathbf{v}\rangle$。
+有 inner product 的 vector space 叫 inner product space。norm $\|\mathbf{v}\| = \sqrt{\langle\mathbf{v},\mathbf{v}\rangle}$，距離 $\|\mathbf{u}-\mathbf{v}\|$。</div>
+  <div class="thm"><span class="tag">三個標準例子</span>
+$\mathcal{R}^n$：$\langle\mathbf{u},\mathbf{v}\rangle = \mathbf{u}\cdot\mathbf{v}$。
+$C([a,b])$：$\langle f,g\rangle = \int_a^b f(t)g(t)\,dt$（axiom (1) 要用連續性：$f(t_0)\neq0$ 時附近一小段 $f^2 > 0$）。
+$\mathcal{M}_{m\times n}$：Frobenius inner product $\langle A,B\rangle = \operatorname{trace}(AB^T) = a_{11}b_{11}+a_{12}b_{12}+\cdots+a_{mn}b_{mn}$。
+<div class="src">inner product 不唯一，例如 $c\int_a^b f g\,dt$（$c>0$）也是。</div></div>
+  <div class="thm"><span class="tag">Orthogonality 與 orthonormal basis</span>　$\langle\mathbf{u},\mathbf{v}\rangle = 0$ 叫 orthogonal。若 $\{\mathbf{v}_1,\ldots,\mathbf{v}_n\}$ 是 $V$ 的 orthonormal basis，則
+$$\mathbf{v} = \langle\mathbf{v},\mathbf{v}_1\rangle\mathbf{v}_1 + \cdots + \langle\mathbf{v},\mathbf{v}_n\rangle\mathbf{v}_n .$$
+<div class="src">Gram–Schmidt：把 $\mathcal{R}^n$ 公式裡的 dot product 全部換成 inner product，$\mathbf{v}_k = \mathbf{u}_k - \sum_{i<k}\frac{\langle\mathbf{u}_k,\mathbf{v}_i\rangle}{\|\mathbf{v}_i\|^2}\mathbf{v}_i$。</div></div>
+  <div class="thm"><span class="tag">Orthogonal projection 與 least-squares approximation</span>　$W$ 是 subspace，$S^\perp$ 是與 $S$ 中每個 vector 都 orthogonal 的 vectors。每個 $\mathbf{v}$ 唯一寫成 $\mathbf{v} = \mathbf{w}+\mathbf{z}$，$\mathbf{w}\in W$、$\mathbf{z}\in W^\perp$。若 $\{\mathbf{w}_1,\ldots,\mathbf{w}_k\}$ 是 $W$ 的 orthonormal basis，
+$$\mathbf{w} = \langle\mathbf{v},\mathbf{w}_1\rangle\mathbf{w}_1+\cdots+\langle\mathbf{v},\mathbf{w}_k\rangle\mathbf{w}_k ,$$
+而且 $\mathbf{w}$ 是 $W$ 中最接近 $\mathbf{v}$ 的 vector（closest vector property），叫 $\mathbf{v}$ 在 $W$ 上的 least-squares approximation。
+<div class="src">講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture11 p14–15</span>：$C([0,2\pi])$ 中 $\{\tfrac{1}{\sqrt{2\pi}},\tfrac{\cos t}{\sqrt\pi},\tfrac{\sin t}{\sqrt\pi},\ldots\}$ orthonormal，投影到前幾項就是 Fourier series 的部分和。</div></div>
+  <div class="warn"><b>座標的 dot product 不等於 inner product：</b>⟨<span class="i">u, v</span>⟩ = [<span class="i">u</span>]<sub><span class="i">B</span></sub>·[<span class="i">v</span>]<sub><span class="i">B</span></sub> 只在 <span class="i">B</span> 是 orthonormal basis 時成立（作業 71）。例如 <span class="i">𝒫</span><sub>2</sub> 用 ∫<sub>−1</sub><sup>1</sup>，{1, <span class="i">x, x</span><sup>2</sup>} 不 orthogonal：⟨1, <span class="i">x</span><sup>2</sup>⟩ = 2/3 ≠ 0。用 projection 公式前，basis 要先 orthonormal；只有 orthogonal 時要除以 ‖<span class="i">w<sub>i</sub></span>‖<sup>2</sup>。</div>
+
+  <div class="recipe"><h4>解題食譜：在 inner product space 求 least-squares approximation</h4><ol>
+    <li>找 <span class="i">W</span> 的 basis；不 orthogonal 就用 Gram–Schmidt（用題目給的 inner product）。</li>
+    <li>算每個 ⟨<span class="i">v, w<sub>i</sub></span>⟩ 和 ‖<span class="i">w<sub>i</sub></span>‖<sup>2</sup>。</li>
+    <li><span class="i">w</span> = Σ (⟨<span class="i">v, w<sub>i</sub></span>⟩ / ‖<span class="i">w<sub>i</sub></span>‖<sup>2</sup>) <span class="i">w<sub>i</sub></span>。</li>
+    <li>檢查 <span class="i">v − w</span> 和每個 <span class="i">w<sub>i</sub></span> orthogonal；利用奇偶性可以省很多積分。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture11 p9–12</span>）：<span class="i">𝒫</span><sub>2</sub> 用 ⟨<span class="i">p, q</span>⟩ = ∫<sub>−1</sub><sup>1</sup> <span class="i">p</span>(<span class="i">x</span>)<span class="i">q</span>(<span class="i">x</span>) <span class="i">dx</span>。(a) 對 {1, <span class="i">x</span>, <span class="i">x</span><sup>2</sup>} 做 Gram–Schmidt。(b) 求 ∛<span class="i">x</span> 在 <span class="i">𝒫</span><sub>2</sub> 上的 least-squares approximation。</p>
+  <ol class="steps">
+    <li><div class="ask"><span class="i">v</span><sub>1</sub>、<span class="i">v</span><sub>2</sub>。</div><div class="ans"><span class="i">v</span><sub>1</sub> = 1，‖<span class="i">v</span><sub>1</sub>‖<sup>2</sup> = 2。⟨<span class="i">x</span>, 1⟩ = ∫<span class="i">x dx</span> = 0，所以 <span class="i">v</span><sub>2</sub> = <span class="i">x</span>，‖<span class="i">v</span><sub>2</sub>‖<sup>2</sup> = 2/3。</div></li>
+    <li><div class="ask"><span class="i">v</span><sub>3</sub>。</div><div class="ans">⟨<span class="i">x</span><sup>2</sup>, 1⟩ = 2/3、⟨<span class="i">x</span><sup>2</sup>, <span class="i">x</span>⟩ = 0，<span class="i">v</span><sub>3</sub> = <span class="i">x</span><sup>2</sup> − (2/3)/2 · 1 = <span class="i">x</span><sup>2</sup> − 1/3，‖<span class="i">v</span><sub>3</sub>‖<sup>2</sup> = 8/45。normalize 後就是 normalized Legendre polynomials。</div></li>
+    <li><div class="ask">(b) 哪些 inner products 是 0？</div><div class="ans">∛<span class="i">x</span> 是奇函數，1 和 <span class="i">x</span><sup>2</sup> − 1/3 是偶函數，乘起來是奇函數，在 [−1, 1] 積分為 0。只剩 <span class="i">x</span> 那一項。</div></li>
+    <li><div class="ask">算出投影。</div><div class="ans">⟨∛<span class="i">x</span>, <span class="i">x</span>⟩ = 2∫<sub>0</sub><sup>1</sup> <span class="i">x</span><sup>4/3</sup> <span class="i">dx</span> = 6/7。<span class="i">w</span> = (6/7)/(2/3) · <span class="i">x</span> = (9/7)<span class="i">x</span>。這是所有 ≤ 2 次多項式中最接近 ∛<span class="i">x</span> 的。</div></li>
+  </ol>
+  <p class="ex-title">逐步例題（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture11 p7</span>、p13）：<span class="i">M</span><sub>2×2</sub> 用 Frobenius inner product，<span class="i">W</span> = trace 為 0 的 matrices。求 <span class="i">A</span> = <span class="mx" data-m="a,b;c,d"></span> 在 <span class="i">W</span> 上的 orthogonal projection。</p>
+  <ol class="steps">
+    <li><div class="ask"><span class="i">W</span> 的 orthonormal basis。</div><div class="ans"><span class="mx" data-m="0,1;0,0"></span>、<span class="mx" data-m="0,0;1,0"></span>、(1/√2)<span class="mx" data-m="1,0;0,-1"></span>，兩兩 inner product 為 0，長度都是 1。</div></li>
+    <li><div class="ask">算三個 inner products。</div><div class="ans"><span class="i">b</span>、<span class="i">c</span>、(<span class="i">a − d</span>)/√2。</div></li>
+    <li><div class="ask">寫出投影並檢查。</div><div class="ans"><span class="mx" data-m="(a−d)/2,b;c,(d−a)/2"></span>，trace = 0 ✓；<span class="i">A</span> 減掉它得 ((<span class="i">a + d</span>)/2)<span class="i">I</span>，與 <span class="i">W</span> 中每個 matrix 的 inner product 是 ((<span class="i">a + d</span>)/2)·trace = 0 ✓。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="f75">
+    <li data-a="T"><span class="q">⟨<span class="i">A, B</span>⟩ = trace(<span class="i">AB</span><sup>T</sup>) 是 <span class="i">M</span><sub>m×n</sub> 上的 inner product。</span><span class="fb">它等於對應 entries 乘積的和，四條 axioms 都成立（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture11 p6</span>）。</span></li>
+    <li data-a="F"><span class="q">⟨<span class="i">u, v</span>⟩ = |<span class="i">u·v</span>| 是 ℛ<sup>n</sup> 上的 inner product。</span><span class="fb">⟨−<span class="i">u, v</span>⟩ = |<span class="i">u·v</span>| ≠ −⟨<span class="i">u, v</span>⟩，axiom (4) 失敗（作業 50）。</span></li>
+    <li data-a="T"><span class="q">由非零 vectors 組成的 orthogonal set 一定 linearly independent。</span><span class="fb">對 linear combination = 0 兩邊和 <span class="i">v<sub>j</sub></span> 取 inner product，得 <span class="i">c<sub>j</sub></span>‖<span class="i">v<sub>j</sub></span>‖<sup>2</sup> = 0。</span></li>
+    <li data-a="F"><span class="q">對任何 basis <span class="i">B</span>，⟨<span class="i">u, v</span>⟩ = [<span class="i">u</span>]<sub><span class="i">B</span></sub>·[<span class="i">v</span>]<sub><span class="i">B</span></sub>。</span><span class="fb">要 <span class="i">B</span> orthonormal。</span></li>
+    <li data-a="T"><span class="q">Frobenius inner product 下 ⟨<span class="i">A, I<sub>n</sub></span>⟩ = trace <span class="i">A</span>。</span><span class="fb">trace(<span class="i">AI</span><sup>T</sup>) = trace <span class="i">A</span>（第 7 章複習題 48）。</span></li>
+    <li data-a="T"><span class="q">Frobenius inner product 下，symmetric matrix 與 skew-symmetric matrix orthogonal。</span><span class="fb">作業 72。</span></li>
+    <li data-a="F"><span class="q">一個 vector space 上的 inner product 是唯一的。</span><span class="fb"><span class="i">c</span>∫<span class="i">fg</span>（<span class="i">c</span> &gt; 0）都是 <span class="i">C</span>([<span class="i">a, b</span>]) 的 inner product。</span></li>
+  </ol>
+  <p class="score" data-score="f75"></p>
+
+  <h3>現在去寫作業</h3>
+  <table class="hw" id="hw" data-hw="f75"><thead><tr><th>題號</th><th>用哪個食譜／提示</th><th>完成</th></tr></thead><tbody>
+    <tr><td>TF 25–44<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>上面的自測。</td></tr>
+    <tr><td>47–49<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>逐條驗證四條 axioms。47 用 <span class="i">Φ<sub>B</sub></span> linear 且 one-to-one；48 用 <span class="i">A</span> invertible ⇒ <span class="i">u</span> ≠ 0 時 <span class="i">Au</span> ≠ 0；49 用 6.6 的 positive definite 定義。</td></tr>
+    <tr><td>50、53<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>找哪條 axiom 失敗。50 見自測；53 只在 [0, 1] 積分，取一個在 [0, 1] 為 0、在 (1, 2] 不為 0 的連續函數，⟨<span class="i">f, f</span>⟩ = 0 但 <span class="i">f</span> ≠ 0。</td></tr>
+    <tr><td>60<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>Gram–Schmidt 再多做一步得 <span class="i">x</span><sup>3</sup> − (3/5)<span class="i">x</span>；投影 ∛<span class="i">x</span> 時新增一項（偶函數那些仍是 0）。</td></tr>
+    <tr><td>70<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>取 <span class="i">u = v − w</span>，得 ‖<span class="i">v − w</span>‖<sup>2</sup> = 0。</td></tr>
+    <tr><td>71<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>把 <span class="i">u</span>、<span class="i">v</span> 用 orthonormal basis 展開，再展開 inner product，交叉項是 0。</td></tr>
+    <tr><td>72–74<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>72：⟨<span class="i">A, B</span>⟩ = trace(<span class="i">AB</span><sup>T</sup>) = −trace(<span class="i">AB</span>)，另一方面 = trace(<span class="i">BA</span><sup>T</sup>) = trace(<span class="i">BA</span>) = trace(<span class="i">AB</span>)，所以 = 0。73、74：寫出 <span class="i">AB</span><sup>T</sup> 的對角線 entries 相加。</td></tr>
+    <tr><td>75<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>symmetric 2×2 的 orthonormal basis：<span class="i">E</span><sub>11</sub>、<span class="i">E</span><sub>22</sub>、(<span class="i">E</span><sub>12</sub> + <span class="i">E</span><sub>21</sub>)/√2，再照第二個例題投影。</td></tr>
+    <tr><td>79–81<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>79：<span class="i">F<sub>u</sub></span> 的 linearity 就是 inner product 的 axioms (3)(4)。80：取 orthonormal basis {<span class="i">w<sub>i</sub></span>}，令 <span class="i">u</span> = Σ<span class="i">T</span>(<span class="i">w<sub>i</sub></span>)<span class="i">w<sub>i</sub></span>。81：<span class="i">v</span><sup>T</sup><span class="i">B</span><sup>T</sup><span class="i">Bv</span> = ‖<span class="i">Bv</span>‖<sup>2</sup>。</td></tr>
+    <tr><td>86、87<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>86 用 orthonormal basis 展開（同 71）；87 的 <span class="i">W</span> = Span{<span class="i">I<sub>n</sub></span>}，投影公式只有一項：(trace <span class="i">A</span> / <span class="i">n</span>)<span class="i">I<sub>n</sub></span>（因為 ‖<span class="i">I<sub>n</sub></span>‖<sup>2</sup> = <span class="i">n</span>）。</td></tr>
+  </tbody></table>
+  <label class="done-toggle"><input type="checkbox" data-done="f75"> 我學完 7.5 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+<script src="../data/site.js"></script>
+<script src="../data/hw.js"></script>
+<script src="../hw/solutions.js"></script>
+<script src="../data/finalpast.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/hw.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模擬考：2024/11/29 Quiz 2｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body data-root="../" data-page="mock">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="mock" data-reveal="展開答案">
+  <h2>模擬考：2024/11/29 Quiz 2</h2>
+  <p class="lede">馮老師班去年的題目，題型最接近今年。計時 50 分鐘，全部寫完再一題一題展開對答案。答案我已用電腦代數系統驗算過；第 5 題是非題沒有官方解答。</p>
+
+  <p class="ex-title">1. <span class="i">A</span> = <span class="mx" data-m="1,-2,2;8,11,-8;4,4,-1"></span>　(a) 求 CP（10%）　(b) 求可逆 <span class="i">P</span> 與對角 <span class="i">D</span> 使 <span class="i">A = PDP</span><sup>−1</sup>（20%）</p>
+  <ol class="steps"><li><div class="ask">看答案</div><div class="ans">CP = −(<span class="i">t</span>−5)(<span class="i">t</span>−3)<sup>2</sup>；<span class="i">P</span> = <span class="mx" data-m="-1,1,-1;1,0,4;0,1,2"></span>，<span class="i">D</span> = diag(3, 3, 5)。完整過程見 <a href="5-3.html">5.3 例題</a>。</div></li></ol>
+
+  <p class="ex-title">2.（10%）<span class="i">W</span> = Null[1 1 1 1 1]，求 <span class="i">v</span> = (1,2,3,4,5) 在 <span class="i">W</span> 上的正交投影。</p>
+  <ol class="steps"><li><div class="ask">看答案</div><div class="ans">(−2, −1, 0, 1, 2)。過程見 <a href="6-3.html">6.3 例題 B</a>。</div></li></ol>
+
+  <p class="ex-title">3. <span class="i">W</span> = Span{(1,0,−1,1), (2,1,−1,0)}　(a) 求單位正交基底（12%）　(b) 求 <span class="i">P<sub>W</sub></span>（8%）</p>
+  <ol class="steps"><li><div class="ask">看答案</div><div class="ans">(a) {(1,0,−1,1)/√3, (1,1,0,−1)/√3}。(b) <span class="i">P<sub>W</sub></span> = <span class="i">CC</span><sup>T</sup> = (1/3)<span class="mx" data-m="2,1,-1,0;1,1,0,-1;-1,0,1,-1;0,-1,-1,2"></span>。檢查：對稱，而且 <span class="i">P<sub>W</sub></span>(1,0,−1,1) = (1,0,−1,1) ✓。</div></li></ol>
+
+  <p class="ex-title">4. <span class="i">n×n</span> 矩陣 <span class="i">A</span> 的 CP 為 <span class="i">f</span>(<span class="i">t</span>) = −<span class="i">t</span><sup>3</sup> + 2<span class="i">t</span><sup>2</sup> − <span class="i">t</span> + 2 = −(<span class="i">t</span>−2)(<span class="i">t</span><sup>2</sup>+1)。(a) <span class="i">n</span> = ？(b) 可否對角化？(c) 為何可逆？(d) 求 <span class="i">A</span><sup>−1</sup> 的 CP。</p>
+  <ol class="steps">
+    <li><div class="ask">(a)(b)</div><div class="ans"><span class="i">n</span> = 3（CP 的次數）。不可對角化：實特徵值只有 2，重數和 1 ≠ 3，<span class="i">t</span><sup>2</sup>+1 沒有實根（判斷條件 1 不成立）。</div></li>
+    <li><div class="ask">(c)</div><div class="ans">det <span class="i">A</span> = <span class="i">f</span>(0) = 2 ≠ 0；或說 0 不是特徵值（5.1 #66、5.2 #74）。</div></li>
+    <li><div class="ask">(d)</div><div class="ans"><span class="i">A</span><sup>−1</sup> 的特徵值是 1/2、±<span class="i">i</span> 的倒數 ∓<span class="i">i</span>，首項仍是 −<span class="i">t</span><sup>3</sup>：CP = −(<span class="i">t</span> − 1/2)(<span class="i">t</span><sup>2</sup> + 1) = −<span class="i">t</span><sup>3</sup> + ½<span class="i">t</span><sup>2</sup> − <span class="i">t</span> + ½。</div></li>
+  </ol>
+
+  <p class="ex-title">5.（20%）是非題</p>
+  <ol class="quiz" data-quiz="mock">
+    <li data-a="T"><span class="q">(a) 兩矩陣相似，則 CP 相同。</span><span class="fb">5.2 Claim。</span></li>
+    <li data-a="F"><span class="q">(b) 兩矩陣 CP 相同，則相似。</span><span class="fb"><span class="mx" data-m="1,1;0,1"></span> 與 <span class="i">I</span>。</span></li>
+    <li data-a="F"><span class="q">(c) <span class="i">S</span> ⊆ ℛ<sup>n</sup>，則 (<span class="i">S</span><sup>⊥</sup>)<sup>⊥</sup> = <span class="i">S</span>。</span><span class="fb">= Span <span class="i">S</span>。</span></li>
+    <li data-a="F"><span class="q">(d) <span class="i">W</span> = Col <span class="i">C</span>，則 <span class="i">P<sub>W</sub></span> = <span class="i">C</span>(<span class="i">C</span><sup>T</sup><span class="i">C</span>)<sup>−1</sup><span class="i">C</span><sup>T</sup>。</span><span class="fb"><span class="i">C</span> 的行可能線性相依，<span class="i">C</span><sup>T</sup><span class="i">C</span> 就不可逆。</span></li>
+    <li data-a="T"><span class="q">(e) <span class="i">A</span> 是 <span class="i">m×n</span>、<span class="i">W</span> = Col <span class="i">A</span>，則 <span class="i">Ax</span> = <span class="i">P<sub>W</sub>b</span> 對每個 <span class="i">b</span> 都有解。</span><span class="fb"><span class="i">P<sub>W</sub>b</span> ∈ Col <span class="i">A</span>。</span></li>
+  </ol>
+  <p class="score" data-score="mock"></p>
+  <label class="done-toggle"><input type="checkbox" data-done="mock"> 我做完模擬考了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

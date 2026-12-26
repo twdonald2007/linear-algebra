@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.4　Inverse 與 Invertible Matrix Theorem｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="m24">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="m24">
+  <h2>2.4　Inverse 與 Invertible Matrix Theorem</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture03 p.4–8</span>　·　課本 2.4（排除 Computing* <span class="i">A</span><sup>−1</sup><span class="i">B</span> 小節）　·　歷屆：<b>Invertible Matrix Theorem</b> 8 年都用到</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>用 [<span class="i">A I<sub>n</sub></span>] → [<span class="i">I<sub>n</sub></span> <span class="i">A</span><sup>−1</sup>] 求 inverse，化不出 <span class="i">I<sub>n</sub></span> 就是 singular。</li>
+    <li>熟練 <b>Invertible Matrix Theorem</b> 的各個等價條件，能在證明題中互相轉換。</li>
+    <li>rank 的性質：rank <span class="i">A</span><sup>T</sup> = rank <span class="i">A</span>，rank <span class="i">AB</span> ≤ rank <span class="i">A</span>。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">Invertible Matrix Theorem</span>　$A$ 為 $n\times n$，下列敘述等價：
+(a) $A$ invertible；(b) $A$ 的 RREF 是 $I_n$；(c) $\operatorname{rank} A = n$；(d) $A$ 的 columns span $\mathcal{R}^n$；(e) $A\mathbf{x}=\mathbf{b}$ 對每個 $\mathbf{b}\in\mathcal{R}^n$ 都有解；(f) $A$ 的 columns linearly independent；(g) $A\mathbf{x}=\mathbf{0}$ 只有 trivial solution；(h) $\operatorname{nullity} A = 0$；(i) $A$ 是 elementary matrices 的乘積；(j) 存在 $B$ 使 $BA = I_n$；(k) 存在 $C$ 使 $AC = I_n$。
+<div class="src">3.2 會再加一條：$\det A \neq 0$。方陣時「span」和「linearly independent」兩件事同時成立或同時失敗。</div></div>
+  <div class="thm"><span class="tag">性質：rank</span>　對大小相容的 matrices：
+$$\operatorname{rank} A^T = \operatorname{rank} A, \qquad \operatorname{rank} AB \le \operatorname{rank} A, \qquad \operatorname{rank} AB \le \operatorname{rank} B .$$
+<div class="src">$P$、$Q$ invertible 時 $\operatorname{rank} PAQ = \operatorname{rank} A$。</div></div>
+  <div class="warn"><b>兩個常考反例：</b>(1) 長方形 matrix 沒有 inverse，就算 <span class="i">Ax = b</span> 恰有一解也不能寫 <span class="i">A</span><sup>−1</sup>。(2) <span class="i">A</span>、<span class="i">B</span> invertible 不代表 <span class="i">A + B</span> invertible：<span class="i">I</span> + (−<span class="i">I</span>) = <span class="i">O</span>。但 <span class="i">AB</span>、<span class="i">cA</span>（<span class="i">c</span> ≠ 0）、<span class="i">A</span><sup>T</sup> 都 invertible。</div>
+
+  <div class="recipe"><h4>解題食譜：求 <span class="i">A</span><sup>−1</sup></h4><ol>
+    <li>寫 [<span class="i">A I<sub>n</sub></span>]。</li>
+    <li>化成 RREF。</li>
+    <li>左半邊是 <span class="i">I<sub>n</sub></span> → 右半邊就是 <span class="i">A</span><sup>−1</sup>；左半邊出現 zero row → singular。</li>
+    <li>驗算 <span class="i">AA</span><sup>−1</sup> 的一兩個 entry。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題：<span class="i">A</span> = <span class="mx" data-m="1,2,3;0,1,4;5,6,0"></span>，求 <span class="i">A</span><sup>−1</sup>。</p>
+  <ol class="steps">
+    <li><div class="ask">消第一個 column（−5r<sub>1</sub> + r<sub>3</sub> → r<sub>3</sub>）。</div><div class="ans"><span class="mx" data-m="1,2,3,|,1,0,0;0,1,4,|,0,1,0;0,-4,-15,|,-5,0,1"></span></div></li>
+    <li><div class="ask">消第二個 column 下方（4r<sub>2</sub> + r<sub>3</sub> → r<sub>3</sub>）。</div><div class="ans"><span class="mx" data-m="1,2,3,|,1,0,0;0,1,4,|,0,1,0;0,0,1,|,-5,4,1"></span>　3 個 pivot，所以 invertible。</div></li>
+    <li><div class="ask">Backward pass：−4r<sub>3</sub> + r<sub>2</sub>、−3r<sub>3</sub> + r<sub>1</sub>，再 −2r<sub>2</sub> + r<sub>1</sub>。</div><div class="ans"><span class="mx" data-m="1,0,0,|,-24,18,5;0,1,0,|,20,-15,-4;0,0,1,|,-5,4,1"></span>，<span class="i">A</span><sup>−1</sup> = <span class="mx" data-m="-24,18,5;20,-15,-4;-5,4,1"></span>。</div></li>
+    <li><div class="ask">驗算。</div><div class="ans"><span class="i">A</span> 的第一個 row (1, 2, 3) 乘 <span class="i">A</span><sup>−1</sup> 的三個 columns：−24 + 40 − 15 = 1、18 − 30 + 12 = 0、5 − 8 + 3 = 0 ✓。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="m24">
+    <li data-a="T"><span class="q"><span class="i">A</span> 是 <span class="i">n×n</span> 且 <span class="i">Ax</span> = 0 只有 trivial solution，則 <span class="i">A</span> invertible。</span><span class="fb">Invertible Matrix Theorem (g) ⇒ (a)。</span></li>
+    <li data-a="F"><span class="q"><span class="i">A</span>、<span class="i">B</span> invertible ⇒ <span class="i">A + B</span> invertible。</span><span class="fb"><span class="i">I</span> + (−<span class="i">I</span>) = <span class="i">O</span>。</span></li>
+    <li data-a="T"><span class="q"><span class="i">A</span>、<span class="i">B</span> 是 <span class="i">n×n</span> invertible ⇒ <span class="i">AB</span> invertible。</span><span class="fb">inverse 是 <span class="i">B</span><sup>−1</sup><span class="i">A</span><sup>−1</sup>。</span></li>
+    <li data-a="F"><span class="q"><span class="i">A</span> 是 3×2，若 <span class="i">Ax = b</span> 對某個 <span class="i">b</span> 恰有一解，則 <span class="i">A</span> 有 inverse。</span><span class="fb">只有方陣才談 inverse（2022 Q1(e) 就是這個陷阱）。</span></li>
+    <li data-a="T"><span class="q"><span class="i">A</span> 是 <span class="i">n×n</span>，若存在 <span class="i">C</span> 使 <span class="i">AC = I<sub>n</sub></span>，則 <span class="i">CA = I<sub>n</sub></span>。</span><span class="fb">Invertible Matrix Theorem (k) ⇒ (a)，所以 <span class="i">C = A</span><sup>−1</sup>。</span></li>
+    <li data-a="T"><span class="q">對任何 <span class="i">m×n</span> matrix，rank <span class="i">A</span><sup>T</sup> = rank <span class="i">A</span>。</span><span class="fb">dim Row <span class="i">A</span> = dim Col <span class="i">A</span>。</span></li>
+    <li data-a="T"><span class="q">rank <span class="i">AB</span> ≤ rank <span class="i">A</span>。</span><span class="fb">Col <span class="i">AB</span> ⊆ Col <span class="i">A</span>（見 4.3）。</span></li>
+  </ol>
+  <p class="score" data-score="m24"></p>
+
+  <h3>現在去寫考古題</h3>
+  <div data-exams="m24"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="m24"> 我學完 2.4 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/exams.js"></script>
+<script src="../assets/js/exams.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

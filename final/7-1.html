@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.1　Vector space 與 subspace｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="f71">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="f71">
+  <h2>7.1　Vector space 與 subspace</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture09 p1–7</span>、<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture10 p1</span>　·　課本 7.1</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>說出 vector space 的 axioms，認得常見例子：ℛ<sup>n</sup>、<span class="i">𝒫</span>、<span class="i">𝒫<sub>n</sub></span>、<span class="i">M</span><sub>m×n</sub>、<span class="i">ℱ</span>(<span class="i">S</span>)、<span class="i">C</span>(ℛ)、<span class="i">ℒ</span>(ℛ<sup>n</sup>, ℛ<sup>m</sup>)。</li>
+    <li>用三個條件判斷一個子集是不是 subspace，失敗就給反例。</li>
+    <li>在 polynomial、matrix、function 的空間裡判斷 linear combination 與 span。</li>
+  </ul></div>
+  <p>Ch 7 把 Ch 1–6 在 ℛ<sup>n</sup> 學到的東西搬到一般的「vector」上：多項式、matrix、函數都可以相加、乘 scalar，所以都是 vector。大部分定理和 ℛ<sup>n</sup> 版本長得一樣，講義常寫「Thm 7.x (vs Thm 4.x)」提醒你對照。</p>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：vector space</span>　集合 $V$ 上定義了 vector addition 和 scalar multiplication，對所有 $\mathbf{u},\mathbf{v},\mathbf{w}\in V$ 與 scalars $a,b$，$\mathbf{u}+\mathbf{v}$、$a\mathbf{u}$ 都是 $V$ 中唯一確定的元素，並滿足：
+(1) $\mathbf{u}+\mathbf{v} = \mathbf{v}+\mathbf{u}$；(2) $(\mathbf{u}+\mathbf{v})+\mathbf{w} = \mathbf{u}+(\mathbf{v}+\mathbf{w})$；(3) 存在 zero vector $\mathbf{0}$ 使 $\mathbf{u}+\mathbf{0}=\mathbf{u}$；(4) 存在 additive inverse $-\mathbf{u}$ 使 $\mathbf{u}+(-\mathbf{u})=\mathbf{0}$；(5) $1\mathbf{u}=\mathbf{u}$；(6) $(ab)\mathbf{u}=a(b\mathbf{u})$；(7) $a(\mathbf{u}+\mathbf{v}) = a\mathbf{u}+a\mathbf{v}$；(8) $(a+b)\mathbf{u} = a\mathbf{u}+b\mathbf{u}$。
+<div class="src">講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture09 p1</span> 列到 (7)；課本有 8 條，第 (8) 條驗證時也要寫。</div></div>
+  <div class="thm"><span class="tag">常見的 vector spaces</span>
+$\mathcal{F}(S)$：從非空集合 $S$ 到 $\mathcal{R}$ 的所有函數，$(f+g)(t) = f(t)+g(t)$，zero vector 是 zero function（Thm 7.1）。
+$\mathcal{M}_{m\times n}$：所有 $m\times n$ matrices，zero vector 是 $O$。
+$\mathcal{P}$：所有多項式；$\mathcal{P}_n$：zero polynomial 與次數 $\le n$ 的多項式。
+$\mathcal{L}(\mathcal{R}^n,\mathcal{R}^m)$：所有 linear transformations $\mathcal{R}^n\to\mathcal{R}^m$。
+$C(\mathcal{R})$、$C([a,b])$：連續函數；$C^\infty$：各階導數都存在的函數。</div>
+  <div class="thm"><span class="tag">定義：subspace</span>　$V$ 的子集 $W$ 是 subspace，若 (i) $\mathbf{0}\in W$；(ii) $\mathbf{u},\mathbf{v}\in W \Rightarrow \mathbf{u}+\mathbf{v}\in W$；(iii) $\mathbf{u}\in W \Rightarrow c\mathbf{u}\in W$。
+<div class="src">Linear combination 只能用<b>有限</b>個 vectors。$\operatorname{Span} S$ 是 $S$ 中 vectors 所有 linear combinations 的集合，一定是 subspace。例：$\operatorname{Span}\{1,x,x^2,x^3\} = \mathcal{P}_3$；$\operatorname{Span}\{1,x,x^2,\ldots\} = \mathcal{P}$，但 $e^x$ 不在裡面。</div></div>
+  <div class="warn"><b>zero vector 要看清楚是哪一個：</b>在 <span class="i">ℱ</span>(<span class="i">S</span>) 是 zero function、在 <span class="i">M</span><sub>m×n</sub> 是 <span class="i">O</span>、在自訂運算的空間可能根本不是 0（例題裡是 1）。「次數剛好是 2 的多項式」不是 subspace：沒有 zero polynomial，<span class="i">x</span><sup>2</sup> + (−<span class="i">x</span><sup>2</sup>) 也跑出去。</div>
+
+  <div class="recipe"><h4>解題食譜：判斷 subspace</h4><ol>
+    <li>寫出這個空間的 zero vector，檢查它在不在 <span class="i">W</span>。不在就結束：不是 subspace。</li>
+    <li>任取 <span class="i">u, v</span> ∈ <span class="i">W</span>、scalar <span class="i">c</span>，用 <span class="i">W</span> 的條件檢查 <span class="i">u + v</span>、<span class="i">cu</span>。</li>
+    <li>失敗就給具體反例（常用：乘 −1、兩個簡單元素相加）。</li>
+    <li>能寫成某個 Span <span class="i">S</span> 或某個 linear transformation 的 null space 時，可以直接下結論。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture09 p3</span>，課本 Review Exercise）：<span class="i">V</span> 是所有正實數，定義 <span class="i">u</span> ⊕ <span class="i">v = uv</span>、<span class="i">c</span> ⊙ <span class="i">v = v<sup>c</sup></span>。驗證 axioms (3)(4)(7)。</p>
+  <ol class="steps">
+    <li><div class="ask">zero vector 是什麼？</div><div class="ans">要 <span class="i">u</span> ⊕ <span class="i">0</span> = <span class="i">u</span> · <span class="i">0</span> = <span class="i">u</span>，所以 zero vector 是 1（它在 <span class="i">V</span> 裡 ✓）。</div></li>
+    <li><div class="ask">additive inverse 是什麼？</div><div class="ans">要 <span class="i">u</span> ⊕ (−<span class="i">u</span>) = 1，所以 −<span class="i">u</span> = 1/<span class="i">u</span>，仍是正實數 ✓。</div></li>
+    <li><div class="ask">axiom (7)：<span class="i">a</span> ⊙ (<span class="i">u</span> ⊕ <span class="i">v</span>) = (<span class="i">a</span> ⊙ <span class="i">u</span>) ⊕ (<span class="i">a</span> ⊙ <span class="i">v</span>)？</div><div class="ans">左邊 (<span class="i">uv</span>)<sup><span class="i">a</span></sup> = <span class="i">u<sup>a</sup>v<sup>a</sup></span>，右邊 <span class="i">u<sup>a</sup></span> ⊕ <span class="i">v<sup>a</sup></span> = <span class="i">u<sup>a</sup>v<sup>a</sup></span> ✓。其他 axioms 同樣用指數律檢查，全部成立，所以是 vector space。</div></li>
+  </ol>
+  <p class="ex-title">逐步例題（講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture09 p4</span>）：<span class="i">W</span> = {<span class="i">A</span> ∈ <span class="i">M</span><sub>n×n</sub> : trace <span class="i">A</span> = 0} 是不是 subspace？</p>
+  <ol class="steps">
+    <li><div class="ask">zero vector。</div><div class="ans">trace <span class="i">O</span> = 0，<span class="i">O</span> ∈ <span class="i">W</span> ✓。</div></li>
+    <li><div class="ask">加法與 scalar multiplication。</div><div class="ans">trace(<span class="i">A + B</span>) = trace <span class="i">A</span> + trace <span class="i">B</span> = 0、trace(<span class="i">cA</span>) = <span class="i">c</span> trace <span class="i">A</span> = 0。三條件成立，是 subspace。2×2 時 <span class="i">W</span> = Span{<span class="mx" data-m="1,0;0,-1"></span>, <span class="mx" data-m="0,1;0,0"></span>, <span class="mx" data-m="0,0;1,0"></span>}。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="f71">
+    <li data-a="T"><span class="q"><span class="i">𝒫<sub>n</sub></span> 是 <span class="i">𝒫</span> 的 subspace。</span><span class="fb">講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture09 p5</span>：含 zero polynomial，次數 ≤ <span class="i">n</span> 的多項式相加、乘 scalar 次數不會變大。</span></li>
+    <li data-a="F"><span class="q">次數剛好是 2 的多項式所成的集合是 <span class="i">𝒫</span> 的 subspace。</span><span class="fb">沒有 zero polynomial。</span></li>
+    <li data-a="T"><span class="q"><span class="i">ℱ</span>(<span class="i">S</span>) 的 zero vector 是對每個 <span class="i">t</span> 都取值 0 的函數。</span><span class="fb">講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture09 p2</span>。</span></li>
+    <li data-a="F"><span class="q">{<span class="i">f</span> ∈ <span class="i">ℱ</span>(ℛ) : <span class="i">f</span>(1) = 2} 是 subspace。</span><span class="fb">zero function 在 1 取值 0 ≠ 2（作業 73）。</span></li>
+    <li data-a="T"><span class="q"><span class="i">e<sup>x</sup></span> 不是 {1, <span class="i">x</span>, <span class="i">x</span><sup>2</sup>, …} 的 linear combination。</span><span class="fb">linear combination 只能有限項，結果是多項式；<span class="i">e<sup>x</sup></span> 不是多項式。</span></li>
+    <li data-a="F"><span class="q">det = 0 的 2×2 matrices 構成 <span class="i">M</span><sub>2×2</sub> 的 subspace。</span><span class="fb">diag(1, 0) + diag(0, 1) = <span class="i">I</span>，det = 1。</span></li>
+    <li data-a="T"><span class="q"><span class="i">V</span> 中任何非空子集的 span 都是 <span class="i">V</span> 的 subspace。</span><span class="fb">講義 <span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture09 p7</span>（對照 ℛ<sup>n</sup> 的 Thm 4.1）。</span></li>
+  </ol>
+  <p class="score" data-score="f71"></p>
+
+  <h3>現在去寫作業</h3>
+  <table class="hw" id="hw" data-hw="f71"><thead><tr><th>題號</th><th>用哪個食譜／提示</th><th>完成</th></tr></thead><tbody>
+    <tr><td>TF 33–54<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>上面的自測；注意 zero vector 與「只能有限項」。</td></tr>
+    <tr><td>8、13<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>8 是 matrix 在不在 span 裡，13 是多項式。設 linear combination 等於它，比較每個 entry／每個次方的係數，變成 linear system，看 consistent 與否。</td></tr>
+    <tr><td>60–65<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td><span class="i">n×n</span> matrices 的子集：symmetric、skew-symmetric、<span class="i">AB = BA</span>（固定 <span class="i">B</span>）是 subspace；det = 0、<span class="i">A</span><sup>2</sup> = <span class="i">A</span> 不是（後者試 <span class="i">I + I</span>）。64 看題目的形式能不能寫成 span。</td></tr>
+    <tr><td>66–69<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td><span class="i">𝒫</span> 的子集：只有偶數次項、只有奇數次項、<span class="i">c</span><sub>0</sub> + <span class="i">c</span><sub>1</sub> = 0 都是；係數全 ≥ 0 不是（乘 −1）。</td></tr>
+    <tr><td>70–72<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td><span class="i">ℱ</span>(<span class="i">S</span>) 的子集：在 <span class="i">S′</span> 上取 0、函數值總和 0 是；<span class="i">f</span>(<span class="i">s</span><sub>1</sub>)<span class="i">f</span>(<span class="i">s</span><sub>2</sub>) = 0 不是（找兩個函數各在一點為 0，相加後兩點都不為 0）。</td></tr>
+    <tr><td>73<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>見自測第 4 題。</td></tr>
+    <tr><td>88–94<br><span class="pdfl off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">課本 ↗</span></td><td>全是 subspace 的證明題，照食譜三條件。92 用積分的線性；93 是 <span class="i">W</span><sub>1</sub> ∩ <span class="i">W</span><sub>2</sub>，94 是 <span class="i">W</span><sub>1</sub> + <span class="i">W</span><sub>2</sub>（和期中 4.1 的證明一樣）。</td></tr>
+  </tbody></table>
+  <label class="done-toggle"><input type="checkbox" data-done="f71"> 我學完 7.1 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+<script src="../data/site.js"></script>
+<script src="../data/hw.js"></script>
+<script src="../hw/solutions.js"></script>
+<script src="../data/finalpast.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/hw.js"></script>
+</body>
+</html>

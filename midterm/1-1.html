@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1–1.2　Matrix、vector 與 linear combination｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="m11">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="m11">
+  <h2>1.1–1.2　Matrix、vector 與 linear combination</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture01 p.1–6</span>　·　課本 1.1、1.2　·　歷屆：「<span class="i">Ax</span> 是 columns 的 linear combination」8 年中 5 年用到</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>說出 <span class="i">m×n</span> matrix 的大小與 entry <span class="i">a<sub>ij</sub></span>，會做加法、scalar multiplication、transpose。</li>
+    <li>把 <span class="i">Ax</span> 看成 <span class="i">A</span> 的 columns 的 linear combination，係數就是 <span class="i">x</span> 的分量。</li>
+    <li>用 <span class="i">Ae<sub>j</sub> = a<sub>j</sub></span> 從 matrix 讀出 column，判斷 <span class="i">b</span> 是不是一組 vectors 的 linear combination。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：matrix–vector product</span>　設 $A = [\mathbf{a}_1\ \mathbf{a}_2\ \cdots\ \mathbf{a}_n]$ 為 $m \times n$ matrix，$\mathbf{x} \in \mathcal{R}^n$。則
+$$A\mathbf{x} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \cdots + x_n\mathbf{a}_n \in \mathcal{R}^m .$$
+<div class="src">特別地 $A\mathbf{e}_j = \mathbf{a}_j$：乘上 standard vector 就把第 $j$ 個 column 挑出來。$I_n\mathbf{x} = \mathbf{x}$。</div></div>
+  <div class="thm"><span class="tag">性質：linearity</span>　對 $m\times n$ matrix $A$、$\mathbf{u},\mathbf{v}\in\mathcal{R}^n$、scalar $c$：
+$$A(\mathbf{u}+\mathbf{v}) = A\mathbf{u}+A\mathbf{v}, \qquad A(c\mathbf{u}) = c(A\mathbf{u}).$$
+<div class="src">之後所有「證明 linearly independent」「證明 linear transformation」的題目，都靠這兩條把 $A$ 提出來。</div></div>
+  <div class="thm"><span class="tag">性質：transpose</span>　$(A+B)^T = A^T + B^T$，$(cA)^T = cA^T$，$(A^T)^T = A$。若 $A^T = A$ 則稱 $A$ 為 symmetric matrix（一定是方陣）。任何方陣都可拆成
+$$A = \tfrac{1}{2}(A + A^T) + \tfrac{1}{2}(A - A^T),$$
+前者 symmetric、後者滿足 $B^T = -B$。</div>
+  <div class="warn"><b>先對大小：</b><span class="i">A</span> 是 <span class="i">m×n</span> 時，<span class="i">x</span> 必須在 ℛ<sup>n</sup>（分量個數 = column 數），<span class="i">Ax</span> 在 ℛ<sup>m</sup>（分量個數 = row 數）。把 <span class="i">m</span>、<span class="i">n</span> 搞反，後面 rank、nullity、onto、one-to-one 全部會跟著錯。</div>
+
+  <div class="recipe"><h4>解題食譜：<span class="i">b</span> 是不是 <span class="i">u<sub>1</sub>, …, u<sub>k</sub></span> 的 linear combination？</h4><ol>
+    <li>排成 augmented matrix [<span class="i">u<sub>1</sub> ⋯ u<sub>k</sub></span> | <span class="i">b</span>]。</li>
+    <li>化成 RREF。</li>
+    <li>出現 [0 ⋯ 0 | <span class="i">c</span>]、<span class="i">c</span> ≠ 0：不是。否則是；令 free variable = 0 就讀出一組係數。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題：<span class="i">a</span><sub>1</sub> = (1, 2)、<span class="i">a</span><sub>2</sub> = (3, 1)，<span class="i">A</span> = [<span class="i">a</span><sub>1</sub> <span class="i">a</span><sub>2</sub>]，求 <span class="i">A</span>(2, −1)。</p>
+  <ol class="steps">
+    <li><div class="ask"><span class="i">x</span> 的分量就是係數：係數是多少？</div><div class="ans"><span class="i">x</span><sub>1</sub> = 2、<span class="i">x</span><sub>2</sub> = −1，所以 <span class="i">Ax</span> = 2<span class="i">a</span><sub>1</sub> − <span class="i">a</span><sub>2</sub>。</div></li>
+    <li><div class="ask">算出來。</div><div class="ans">2(1, 2) − (3, 1) = (−1, 3)。輸出有 2 個分量，和 <span class="i">A</span> 的 row 數一致。</div></li>
+    <li><div class="ask">用「row 乘 vector」驗算。</div><div class="ans"><span class="i">A</span> = <span class="mx" data-m="1,3;2,1"></span>。第一個 row：1·2 + 3·(−1) = −1；第二個 row：2·2 + 1·(−1) = 3 ✓。兩種算法都要會，column 觀點用來想觀念，row 觀點用來算數字。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="m11">
+    <li data-a="F"><span class="q"><span class="i">A</span> 是 3×4，則 <span class="i">Ax</span> 對 <span class="i">x</span> ∈ ℛ<sup>3</sup> 有定義。</span><span class="fb"><span class="i">x</span> 的分量個數要等於 column 數 4，所以 <span class="i">x</span> ∈ ℛ<sup>4</sup>。</span></li>
+    <li data-a="T"><span class="q"><span class="i">Ae</span><sub>2</sub> 是 <span class="i">A</span> 的第 2 個 column。</span><span class="fb"><span class="i">Ae<sub>j</sub></span> = 0·<span class="i">a</span><sub>1</sub> + ⋯ + 1·<span class="i">a<sub>j</sub></span> + ⋯ = <span class="i">a<sub>j</sub></span>。</span></li>
+    <li data-a="T"><span class="q">symmetric matrix 一定是方陣。</span><span class="fb"><span class="i">A</span> 是 <span class="i">m×n</span> 時 <span class="i">A</span><sup>T</sup> 是 <span class="i">n×m</span>，要相等就得 <span class="i">m = n</span>。</span></li>
+    <li data-a="T"><span class="q">零向量是任何一組 vectors 的 linear combination。</span><span class="fb">係數全取 0。</span></li>
+    <li data-a="F"><span class="q"><span class="i">A</span>(<span class="i">u</span> − <span class="i">v</span>) = <span class="i">Au</span> − <span class="i">Av</span> 只在 <span class="i">A</span> 是方陣時成立。</span><span class="fb">linearity 對任何 <span class="i">m×n</span> matrix 都成立。</span></li>
+    <li data-a="F"><span class="q">(1, 1, 1) 是 (1, 0, 0) 和 (0, 1, 0) 的 linear combination。</span><span class="fb">任何組合的第三個分量都是 0。</span></li>
+  </ol>
+  <p class="score" data-score="m11"></p>
+
+  <h3>現在去寫考古題</h3>
+  <div data-exams="m11"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="m11"> 我學完 1.1–1.2 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/exams.js"></script>
+<script src="../assets/js/exams.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

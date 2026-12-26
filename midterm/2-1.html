@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1　Matrix multiplication｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="m21">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="m21">
+  <h2>2.1　Matrix multiplication</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture02 p.15</span>　·　課本 2.1　·　歷屆：column 觀點 <span class="i">AB</span> = [<span class="i">Ab</span><sub>1</sub> ⋯ <span class="i">Ab<sub>p</sub></span>] 8 年中 7 年用到</p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>檢查大小：(<span class="i">m×n</span>)(<span class="i">n×p</span>) = <span class="i">m×p</span>。</li>
+    <li>用 column 觀點 <span class="i">AB</span> = [<span class="i">Ab</span><sub>1</sub> ⋯ <span class="i">Ab<sub>p</sub></span>] 想觀念，用「row × column」算 entry。</li>
+    <li>記住哪些代數規則<b>不</b>成立：<span class="i">AB</span> ≠ <span class="i">BA</span>、<span class="i">AB</span> = <span class="i">O</span> 推不出 <span class="i">A</span> = <span class="i">O</span> 或 <span class="i">B</span> = <span class="i">O</span>。</li>
+  </ul></div>
+
+  <h3>定義與重點</h3>
+  <div class="thm"><span class="tag">定義：matrix product</span>　$A$ 為 $m\times n$，$B = [\mathbf{b}_1\ \cdots\ \mathbf{b}_p]$ 為 $n\times p$。
+$$AB = [A\mathbf{b}_1\ A\mathbf{b}_2\ \cdots\ A\mathbf{b}_p], \qquad (AB)_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj}.$$
+<div class="src">所以 $AB$ 的每個 column 都是 $A$ 的 columns 的 linear combination，這是 4.3「$\operatorname{Col} AB \subseteq \operatorname{Col} A$」的來源。</div></div>
+  <div class="thm"><span class="tag">性質</span>　$(AB)C = A(BC)$，$A(B+C) = AB + AC$，$I_m A = A = A I_n$，
+$$(AB)^T = B^T A^T .$$
+<div class="src">轉置和 inverse 都要把乘積的順序反過來。</div></div>
+  <div class="warn"><b>不成立的三件事：</b>(1) 一般 <span class="i">AB</span> ≠ <span class="i">BA</span>（甚至可能一邊有定義、另一邊沒有）。(2) <span class="i">AB</span> = <span class="i">O</span> 不能推出 <span class="i">A</span> = <span class="i">O</span> 或 <span class="i">B</span> = <span class="i">O</span>，例如 <span class="mx" data-m="0,1;0,0"></span><sup>2</sup> = <span class="i">O</span>。(3) <span class="i">AC</span> = <span class="i">BC</span> 不能消去 <span class="i">C</span>。</div>
+
+  <div class="recipe"><h4>解題食譜：計算 <span class="i">AB</span></h4><ol>
+    <li>先寫大小，確認中間的 <span class="i">n</span> 對得上。</li>
+    <li>一次算一個 column：<span class="i">AB</span> 的第 <span class="i">j</span> 個 column = <span class="i">A</span> × (<span class="i">B</span> 的第 <span class="i">j</span> 個 column)。</li>
+    <li>挑一個 entry 用「<span class="i">A</span> 的 row <span class="i">i</span> · <span class="i">B</span> 的 column <span class="i">j</span>」驗算。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題：<span class="i">A</span> = <span class="mx" data-m="1,2;0,1"></span>，<span class="i">B</span> = <span class="mx" data-m="2,0;1,3"></span>，求 <span class="i">AB</span> 和 <span class="i">BA</span>。</p>
+  <ol class="steps">
+    <li><div class="ask"><span class="i">AB</span> 的第一個 column。</div><div class="ans"><span class="i">A</span>(2, 1) = 2(1, 0) + 1(2, 1) = (4, 1)。</div></li>
+    <li><div class="ask">第二個 column。</div><div class="ans"><span class="i">A</span>(0, 3) = 0(1, 0) + 3(2, 1) = (6, 3)。所以 <span class="i">AB</span> = <span class="mx" data-m="4,6;1,3"></span>。</div></li>
+    <li><div class="ask"><span class="i">BA</span> 呢？</div><div class="ans"><span class="i">BA</span> = [<span class="i">B</span>(1, 0) <span class="i">B</span>(2, 1)] = <span class="mx" data-m="2,4;1,5"></span> ≠ <span class="i">AB</span>。順序不能交換。</div></li>
+  </ol>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="m21">
+    <li data-a="T"><span class="q"><span class="i">A</span> 是 3×2、<span class="i">B</span> 是 2×4，則 <span class="i">AB</span> 是 3×4。</span><span class="fb">(3×2)(2×4) = 3×4。</span></li>
+    <li data-a="F"><span class="q">同上，<span class="i">BA</span> 也有定義。</span><span class="fb">(2×4)(3×2)：中間 4 ≠ 3。</span></li>
+    <li data-a="T"><span class="q"><span class="i">AB</span> 的第 <span class="i">j</span> 個 column 是 <span class="i">A</span> 乘上 <span class="i">B</span> 的第 <span class="i">j</span> 個 column。</span><span class="fb">這就是定義。</span></li>
+    <li data-a="F"><span class="q">(<span class="i">AB</span>)<sup>T</sup> = <span class="i">A</span><sup>T</sup><span class="i">B</span><sup>T</sup>。</span><span class="fb">是 <span class="i">B</span><sup>T</sup><span class="i">A</span><sup>T</sup>；大小都可能對不上。</span></li>
+    <li data-a="F"><span class="q"><span class="i">AB</span> = <span class="i">O</span> ⇒ <span class="i">A</span> = <span class="i">O</span> 或 <span class="i">B</span> = <span class="i">O</span>。</span><span class="fb"><span class="mx" data-m="0,1;0,0"></span> 自己乘自己就是 <span class="i">O</span>。</span></li>
+    <li data-a="T"><span class="q">對方陣 <span class="i">A</span>，<span class="i">A</span><sup>2</sup> − <span class="i">I</span> = (<span class="i">A</span> − <span class="i">I</span>)(<span class="i">A</span> + <span class="i">I</span>)。</span><span class="fb"><span class="i">A</span> 和 <span class="i">I</span> 可交換，展開得 <span class="i">A</span><sup>2</sup> + <span class="i">A</span> − <span class="i">A</span> − <span class="i">I</span>。</span></li>
+    <li data-a="F"><span class="q">(<span class="i">A</span> + <span class="i">B</span>)<sup>2</sup> = <span class="i">A</span><sup>2</sup> + 2<span class="i">AB</span> + <span class="i">B</span><sup>2</sup> 對所有 <span class="i">n×n</span> matrix 成立。</span><span class="fb">展開是 <span class="i">A</span><sup>2</sup> + <span class="i">AB</span> + <span class="i">BA</span> + <span class="i">B</span><sup>2</sup>，需要 <span class="i">AB</span> = <span class="i">BA</span>。</span></li>
+  </ol>
+  <p class="score" data-score="m21"></p>
+
+  <h3>現在去寫考古題</h3>
+  <div data-exams="m21"></div>
+  <label class="done-toggle"><input type="checkbox" data-done="m21"> 我學完 2.1 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/exams.js"></script>
+<script src="../assets/js/exams.js"></script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

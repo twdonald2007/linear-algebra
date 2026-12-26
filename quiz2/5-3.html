@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3　矩陣對角化｜線性代數自學站</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="laMath()"></script>
+</head>
+<body data-root="../" data-page="s53">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="章節"></nav>
+<main>
+<section class="lesson" id="s53">
+  <h2>5.3　矩陣對角化</h2>
+  <p class="meta">講義：<span class="notel off" title="線上版未附這份 PDF（版權），請在自己電腦上的網站開啟">Lecture06 p9–15</span>　·　ILA 5.4　·　<b>2024 Quiz 第 1 題 = 作業 5.3 #9</b></p>
+  <div class="goals"><b>學完要會</b><ul>
+    <li>判斷 <span class="i">A</span> 能不能對角化（兩個條件）。</li>
+    <li>寫出 <span class="i">P</span> 與 <span class="i">D</span> 使 <span class="i">A = PDP</span><sup>−1</sup>（Quiz 必考計算題）。</li>
+    <li>用 <span class="i">A<sup>k</sup> = PD<sup>k</sup>P</span><sup>−1</sup> 算高次方。</li>
+  </ul></div>
+
+  <h3>先看圖：一直乘 A 會發生什麼</h3>
+  <p>這是講義 Ex 3 的矩陣 <span class="mx" data-m="0.85,0.03;0.15,0.97"></span>，特徵值是 1 和 0.82。把起點拖到任何地方，按「乘 A」：0.82 那個方向的分量每次縮小，點會沿著直線滑向 <span class="i">λ</span> = 1 的特徵方向 (1, 5)。這就是 <span class="i">A<sup>k</sup> = PD<sup>k</sup>P</span><sup>−1</sup> 的幾何意義，也是講義上 lim <span class="i">A<sup>k</sup></span> 那個例子。</p>
+  <div class="demo" id="powDemo">
+    <div class="row">
+      <canvas width="440" height="440" aria-label="反覆乘矩陣的軌跡圖"></canvas>
+      <div class="side">
+        <div class="chips"><button class="chip" data-act="step">乘 A 一次</button><button class="chip" data-act="ten">乘 10 次</button><button class="chip" data-act="reset">清除軌跡</button></div>
+        <div class="read" aria-live="polite"></div>
+        <div class="hint">把 <span class="i">v</span> 拆成 <span class="i">a</span>(1,5) + <span class="i">b</span>(−1,1)，那麼 <span class="i">A<sup>k</sup>v</span> = <span class="i">a</span>(1,5) + <span class="i">b</span>(0.82)<sup><span class="i">k</span></sup>(−1,1)。</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>定理</h3>
+  <div class="thm"><span class="tag">定義：可對角化</span>　若存在可逆矩陣 $P$ 與對角矩陣 $D$ 使
+$$A = PDP^{-1},$$
+則稱 $A$ 可對角化（等價於 $A$ 與對角矩陣相似）。</div>
+  <div class="thm"><span class="tag">Thm 5.2</span>　$A$ 可對角化 $\iff$ $\mathcal{R}^n$ 有一組由 $A$ 的特徵向量組成的基底 $\{\mathbf{v}_1,\dots,\mathbf{v}_n\}$。此時
+$$P = \begin{bmatrix} \mathbf{v}_1 & \mathbf{v}_2 & \cdots & \mathbf{v}_n \end{bmatrix}, \qquad D = \begin{bmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{bmatrix},$$
+其中 $A\mathbf{v}_i = \lambda_i\mathbf{v}_i$（$P$ 的行與 $D$ 的對角元素順序要一致）。</div>
+  <div class="thm"><span class="tag">Thm 5.3</span>　對應<b>相異</b>特徵值的特徵向量線性獨立：
+$$\lambda_1, \dots, \lambda_k \text{ 兩兩相異},\; A\mathbf{v}_i = \lambda_i\mathbf{v}_i,\; \mathbf{v}_i \neq \mathbf{0} \;\Longrightarrow\; \{\mathbf{v}_1, \dots, \mathbf{v}_k\} \text{ 線性獨立}.$$
+因此 $n \times n$ 矩陣若有 $n$ 個相異特徵值，必可對角化。<div class="src">Extension of Thm 5.3 講義標「not in any exam」。</div></div>
+  <h3>P 和 D 到底是什麼？</h3>
+  <p>定義只說 <span class="i">P</span> 可逆、<span class="i">D</span> 是對角矩陣。其實兩者都是從特徵值、特徵向量來的：<b><span class="i">P</span> 把特徵向量當成「行」排起來，<span class="i">D</span> 的對角線放對應的特徵值，順序一致</b>。</p>
+  <figure class="trfig"><svg viewBox="0 0 760 520" role="img" aria-label="P 的行是特徵向量，D 的對角是對應特徵值"><text x="20" y="28" class="h">① P 和 D 長什麼樣子</text><text x="20" y="122" class="eq">P =</text><rect class="bc" x="72" y="62" width="48" height="104" rx="8"/><rect class="ba" x="132" y="62" width="48" height="104" rx="8"/><text class="m cb" x="96" y="122">v₁</text><text class="m ca" x="156" y="122">v₂</text><path class="br" d="M70,56 H62 V172 H70"/><path class="br" d="M182,56 H190 V172 H182"/><text x="214" y="122" class="eq">D =</text><rect class="bc" x="262" y="72" width="44" height="38" rx="8"/><rect class="ba" x="318" y="120" width="44" height="38" rx="8"/><text class="ms cb" x="284" y="98">λ₁</text><text class="ms off" x="340" y="98">0</text><text class="ms off" x="284" y="146">0</text><text class="ms ca" x="340" y="146">λ₂</text><path class="br" d="M262,62 H254 V166 H262"/><path class="br" d="M362,62 H370 V166 H362"/><text x="20" y="200">P 的第 j <tspan style="font-weight:700">行（column）</tspan>＝第 j 個特徵向量 vⱼ</text><text x="20" y="224">D 的第 j 個對角元素＝vⱼ 對應的特徵值 λⱼ</text><text x="20" y="250" class="mut">同顏色要配對：P 怎麼排，D 就跟著怎麼排</text><line class="sep" x1="392" y1="20" x2="392" y2="260"/><text x="410" y="28" class="h">② 為什麼？右乘 P 再逐行看</text><text x="410" y="66" class="eq">A = PDP⁻¹　⟹　<tspan class="cb">AP = PD</tspan></text><rect class="bx" x="410" y="84" width="330" height="96" rx="10"/><text x="426" y="110">AP 的第 j 行 = <tspan class="eq">A vⱼ</tspan></text><text x="426" y="136">PD 的第 j 行 = <tspan class="eq">λⱼ vⱼ</tspan></text><text x="426" y="166" class="eq" style="font-weight:700">⟹ A vⱼ = λⱼ vⱼ　<tspan class="gr">（特徵向量！）</tspan></text><text x="410" y="212">P 要可逆 ⟹ v₁, …, vₙ 必須<tspan style="font-weight:700">線性獨立</tspan></text><text x="410" y="240" class="mut">可對角化 ⇔ 找得到 n 個獨立的特徵向量</text><line class="sep" x1="20" y1="276" x2="740" y2="276"/><text x="20" y="308" class="h">③ 例子：A = [4 1; 2 3]，CP = (t − 5)(t − 2)</text><text x="20" y="342"><tspan class="cb">λ = 5</tspan>：A − 5I = [−1 1; 2 −2] ⟹ <tspan class="cb">v₁ = (1, 1)</tspan></text><text x="20" y="368"><tspan class="ca">λ = 2</tspan>：A − 2I = [2 1; 2 1] ⟹ <tspan class="ca">v₂ = (1, −2)</tspan></text><text x="20" y="448" class="eq">P =</text><rect class="bc" x="72" y="394" width="40" height="80" rx="7"/><rect class="ba" x="120" y="394" width="44" height="80" rx="7"/><text class="ms cb" x="92" y="426">1</text><text class="ms cb" x="92" y="462">1</text><text class="ms ca" x="142" y="426">1</text><text class="ms ca" x="142" y="462">−2</text><path class="br" d="M70,388 H62 V480 H70"/><path class="br" d="M166,388 H174 V480 H166"/><text x="196" y="448" class="eq">D =</text><rect class="bc" x="244" y="402" width="36" height="32" rx="6"/><rect class="ba" x="290" y="440" width="36" height="32" rx="6"/><text class="ms cb" x="262" y="426">5</text><text class="ms off" x="308" y="426">0</text><text class="ms off" x="262" y="462">0</text><text class="ms ca" x="308" y="462">2</text><path class="br" d="M244,388 H236 V480 H244"/><path class="br" d="M328,388 H336 V480 H328"/><text x="380" y="342" style="font-weight:700">驗算 AP = PD（不用算 P⁻¹）</text><text x="380" y="370" class="eq">A(1, 1) = (5, 5) = <tspan class="cb">5</tspan>·(1, 1) <tspan class="gr">✓</tspan></text><text x="380" y="396" class="eq">A(1, −2) = (2, −4) = <tspan class="ca">2</tspan>·(1, −2) <tspan class="gr">✓</tspan></text><rect class="bxr" x="380" y="414" width="360" height="78" rx="10"/><text x="394" y="440" class="ro" style="font-size:14px">易錯</text><text x="394" y="462" style="font-size:14px">P 換成 [v₂ v₁]，D 也要換成 diag(2, 5)</text><text x="394" y="484" style="font-size:14px">vⱼ 乘非零常數也行，例如 (1,1) → (2,2)</text></svg><figcaption>圖：<span class="i">A = PDP</span><sup>−1</sup> 中 <span class="i">P</span>、<span class="i">D</span> 的來源，以及一個完整的 2×2 例子。</figcaption></figure>
+
+  <div class="recipe"><h4>判斷能否對角化（講義 p15）</h4><ol>
+    <li>所有特徵值都是實數，且重數加起來 = <span class="i">n</span>。</li>
+    <li>每個特徵值 dim <span class="i">E<sub>λ</sub></span> = 重數。重數 1 的自動成立，<b>只要檢查重數 ≥ 2 的</b>。</li>
+  </ol></div>
+  <div class="recipe"><h4>解題食譜：求 P 與 D（講義 p14 的四步）</h4><ol>
+    <li>算 CP。3×3 時先猜整數根：試常數項的因數。</li>
+    <li>求出所有特徵值 <span class="i">λ</span><sub>1</sub>, …, <span class="i">λ<sub>k</sub></span>。</li>
+    <li>每個特徵值用 5.1 食譜求 <span class="i">E<sub>λ</sub></span> 的基底，順便檢查維度。</li>
+    <li>所有基底向量排成 <span class="i">P</span>，對應特徵值按同樣順序放進 <span class="i">D</span>。驗算 <span class="i">AP = PD</span>（不用算 <span class="i">P</span><sup>−1</sup>）。</li>
+  </ol></div>
+
+  <p class="ex-title">逐步例題（2024 Quiz 第 1 題 = 作業 5.3 #9）：<span class="i">A</span> = <span class="mx" data-m="1,-2,2;8,11,-8;4,4,-1"></span></p>
+  <ol class="steps">
+    <li><div class="ask">(a) 求 CP。展開後是三次式，怎麼分解？（更快的做法見下方「三個快招」）</div><div class="ans">det(<span class="i">A − tI</span>) = −<span class="i">t</span><sup>3</sup> + 11<span class="i">t</span><sup>2</sup> − 39<span class="i">t</span> + 45。常數 45 的因數試 <span class="i">t</span> = 3：−27 + 99 − 117 + 45 = 0 ✓。除掉 (<span class="i">t</span>−3) 後得 −(<span class="i">t</span>−3)(<span class="i">t</span><sup>2</sup> − 8<span class="i">t</span> + 15) = <b>−(<span class="i">t</span>−5)(<span class="i">t</span>−3)<sup>2</sup></b>。</div></li>
+    <li><div class="ask">λ = 3（重數 2）：求 <span class="i">E</span><sub>3</sub>，維度夠不夠？</div><div class="ans"><span class="i">A</span> − 3<span class="i">I</span> = <span class="mx" data-m="-2,-2,2;8,8,-8;4,4,-4"></span> → RREF <span class="mx" data-m="1,1,-1;0,0,0;0,0,0"></span>，<span class="i">x</span><sub>1</sub> = −<span class="i">x</span><sub>2</sub> + <span class="i">x</span><sub>3</sub>。基底 {(−1,1,0), (1,0,1)}，dim = 2 = 重數 ✓。</div></li>
+    <li><div class="ask">λ = 5：求 <span class="i">E</span><sub>5</sub>。</div><div class="ans"><span class="i">A</span> − 5<span class="i">I</span> = <span class="mx" data-m="-4,-2,2;8,6,-8;4,4,-6"></span> → RREF <span class="mx" data-m="1,0,1/2;0,1,-2;0,0,0"></span>，基底 {(−1, 4, 2)}。</div></li>
+    <li><div class="ask">(b) 寫出 P、D，並驗算一行。</div><div class="ans"><span class="i">P</span> = <span class="mx" data-m="-1,1,-1;1,0,4;0,1,2"></span>，<span class="i">D</span> = <span class="mx" data-m="3,0,0;0,3,0;0,0,5"></span>。驗算：<span class="i">A</span>(−1,4,2) = (−1−8+4, −8+44−16, −4+16−2) = (−5, 20, 10) = 5·(−1,4,2) ✓。</div></li>
+  </ol>
+  <div class="cptrick">
+  <h3>(a) 求 CP 的三個快招</h3>
+  <p>上面 (a) 是展開後再猜根。考試時有更快的做法，而且每一招都有幾何意義：<b>det 就是各行向量圍成的體積（2×2 時是面積）</b>，記住這句，三招都看得懂。</p>
+
+  <h4>方法一：先用行／列運算製造公因式，再展開（最推薦）</h4>
+  <figure class="trfig"><svg viewBox="0 0 760 330" role="img" aria-label="行運算是剪切，面積不變；抽公因式是把一邊縮放"><defs><marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--cobalt)" d="M0,0 L10,5 L0,10 z"/></marker></defs><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--amber)" d="M0,0 L10,5 L0,10 z"/></marker></defs><defs><marker id="k1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--ink)" d="M0,0 L10,5 L0,10 z"/></marker></defs><text x="20" y="28" class="h">det ＝ 各行向量圍成的面積（3×3 時是體積）</text><polygon class="pc" points="30,250 130,250 160,140 60,140"/><line class="vc" x1="30" y1="250" x2="130" y2="250" marker-end="url(#c1)"/><line class="va" x1="30" y1="250" x2="60" y2="140" marker-end="url(#a1)"/><text x="124" y="272" class="cb">第1行</text><text x="32" y="132" class="ca">第2行</text><text x="70" y="205" class="c" style="font-size:14px">面積 S</text><text x="30" y="70" style="font-weight:700">原本</text><line class="br" style="stroke-width:1.6" x1="165" y1="190" x2="232" y2="190" marker-end="url(#k1)"/><text x="198" y="178" class="c mut">第2行 + 第1行</text><polygon class="ghost" points="255,250 355,250 385,140 285,140"/><polygon class="pa" points="255,250 355,250 485,140 385,140"/><line class="vc" x1="255" y1="250" x2="355" y2="250" marker-end="url(#c1)"/><line class="va" x1="255" y1="250" x2="385" y2="140" marker-end="url(#a1)"/><line class="hgt" x1="499" y1="250" x2="499" y2="140"/><text x="505" y="200" class="ro" style="font-size:13px">高不變</text><text x="350" y="205" class="c" style="font-size:14px">面積 S</text><text x="255" y="70" style="font-weight:700">剪切（shear）：<tspan class="cg">面積不變 ⇒ det 不變</tspan></text><line class="sep" x1="520" y1="50" x2="520" y2="300"/><polygon class="ghost" points="548,250 648,250 684,118 584,118"/><polygon class="pa" points="548,250 648,250 666,184 566,184"/><line class="vc" x1="548" y1="250" x2="648" y2="250" marker-end="url(#c1)"/><line class="va" x1="548" y1="250" x2="566" y2="184" marker-end="url(#a1)"/><text x="690" y="122" class="mut" style="font-size:13px">c·第2行</text><text x="672" y="188" class="ca" style="font-size:13px">第2行</text><text x="548" y="70" style="font-weight:700">抽出公因式 c：</text><text x="548" y="92" class="cg">整行 ×c ⇒ 面積 ×c</text><text x="20" y="300" class="mut">一行加上另一行的倍數，只是把平行四邊形「推斜」，底和高都沒變；所以可以放心先做行／列運算，製造公因式再抽出來。</text></svg><figcaption>圖 1：方法一為什麼合法——行運算 = 剪切（體積不變），抽公因式 = 縮放一條邊。</figcaption></figure>
+  <p>看 <span class="i">A − tI</span> 的第 2、3 行：(−2, 11−<span class="i">t</span>, 4) 和 (2, −8, −1−<span class="i">t</span>)。相加得 (0, 3−<span class="i">t</span>, 3−<span class="i">t</span>)，<span class="i">t</span> 只剩兩格而且一樣，可以抽出來。</p>
+  <ol class="steps">
+    <li><div class="ask">把第 3 行加到第 2 行（<span class="i">C</span><sub>2</sub> → <span class="i">C</span><sub>2</sub> + <span class="i">C</span><sub>3</sub>，剪切，det 不變）。</div><div class="ans"><span class="mx" data-m="1−t,0,2;8,3−t,−8;4,3−t,−1−t"></span></div></li>
+    <li><div class="ask">第 2 行抽出公因式 3 − <span class="i">t</span>（縮放一條邊）。</div><div class="ans">det = (3−<span class="i">t</span>)·det <span class="mx" data-m="1−t,0,2;8,1,−8;4,1,−1−t"></span></div></li>
+    <li><div class="ask">讓第 2 行只剩一個非零：<span class="i">R</span><sub>3</sub> → <span class="i">R</span><sub>3</sub> − <span class="i">R</span><sub>2</sub>。</div><div class="ans"><span class="mx" data-m="1−t,0,2;8,1,−8;−4,0,7−t"></span></div></li>
+    <li><div class="ask">沿第 2 行展開，只剩 2×2。</div><div class="ans">(1−<span class="i">t</span>)(7−<span class="i">t</span>) + 8 = <span class="i">t</span><sup>2</sup> − 8<span class="i">t</span> + 15 = (<span class="i">t</span>−3)(<span class="i">t</span>−5)，所以 <b>CP = (3−<span class="i">t</span>)(<span class="i">t</span>−3)(<span class="i">t</span>−5) = −(<span class="i">t</span>−3)<sup>2</sup>(<span class="i">t</span>−5)</b>。不用猜根，也不用多項式除法。</div></li>
+  </ol>
+
+  <h4>方法二：3×3 公式，直接讀係數</h4>
+  <span class="eq">det(A − tI) = −t<sup>3</sup> + (tr A) t<sup>2</sup> − (主子式和) t + det A</span>
+  <figure class="trfig"><svg viewBox="0 0 760 250" role="img" aria-label="trace、三個主子式、det 分別取矩陣的哪些位置"><text x="20" y="28" class="h">CP = −t³ + (tr A)t² − (主子式和)t + det A：每一項看哪幾格</text><text x="77" y="58" class="c" style="font-size:14px;font-weight:700">tr A：對角線</text><rect class="cellh" x="20" y="72" width="38" height="34"/><text class="ms" x="39" y="95" style="font-size:15px">1</text><rect class="cell" x="58" y="72" width="38" height="34"/><text class="ms off" x="77" y="95" style="font-size:15px">−2</text><rect class="cell" x="96" y="72" width="38" height="34"/><text class="ms off" x="115" y="95" style="font-size:15px">2</text><rect class="cell" x="20" y="106" width="38" height="34"/><text class="ms off" x="39" y="129" style="font-size:15px">8</text><rect class="cellh" x="58" y="106" width="38" height="34"/><text class="ms" x="77" y="129" style="font-size:15px">11</text><rect class="cell" x="96" y="106" width="38" height="34"/><text class="ms off" x="115" y="129" style="font-size:15px">−8</text><rect class="cell" x="20" y="140" width="38" height="34"/><text class="ms off" x="39" y="163" style="font-size:15px">4</text><rect class="cell" x="58" y="140" width="38" height="34"/><text class="ms off" x="77" y="163" style="font-size:15px">4</text><rect class="cellh" x="96" y="140" width="38" height="34"/><text class="ms" x="115" y="163" style="font-size:15px">−1</text><text x="77" y="208" class="c cb" style="font-size:16px">1+11−1 = 11</text><text x="227" y="58" class="c" style="font-size:14px;font-weight:700">刪第 3 列第 3 行</text><rect class="cella" x="170" y="72" width="38" height="34"/><text class="ms" x="189" y="95" style="font-size:15px">1</text><rect class="cella" x="208" y="72" width="38" height="34"/><text class="ms" x="227" y="95" style="font-size:15px">−2</text><rect class="cell" x="246" y="72" width="38" height="34"/><text class="ms off" x="265" y="95" style="font-size:15px">2</text><rect class="cella" x="170" y="106" width="38" height="34"/><text class="ms" x="189" y="129" style="font-size:15px">8</text><rect class="cella" x="208" y="106" width="38" height="34"/><text class="ms" x="227" y="129" style="font-size:15px">11</text><rect class="cell" x="246" y="106" width="38" height="34"/><text class="ms off" x="265" y="129" style="font-size:15px">−8</text><rect class="cell" x="170" y="140" width="38" height="34"/><text class="ms off" x="189" y="163" style="font-size:15px">4</text><rect class="cell" x="208" y="140" width="38" height="34"/><text class="ms off" x="227" y="163" style="font-size:15px">4</text><rect class="cell" x="246" y="140" width="38" height="34"/><text class="ms off" x="265" y="163" style="font-size:15px">−1</text><text x="227" y="208" class="c ca" style="font-size:16px">27</text><text x="367" y="58" class="c" style="font-size:14px;font-weight:700">刪第 2 列第 2 行</text><rect class="cella" x="310" y="72" width="38" height="34"/><text class="ms" x="329" y="95" style="font-size:15px">1</text><rect class="cell" x="348" y="72" width="38" height="34"/><text class="ms off" x="367" y="95" style="font-size:15px">−2</text><rect class="cella" x="386" y="72" width="38" height="34"/><text class="ms" x="405" y="95" style="font-size:15px">2</text><rect class="cell" x="310" y="106" width="38" height="34"/><text class="ms off" x="329" y="129" style="font-size:15px">8</text><rect class="cell" x="348" y="106" width="38" height="34"/><text class="ms off" x="367" y="129" style="font-size:15px">11</text><rect class="cell" x="386" y="106" width="38" height="34"/><text class="ms off" x="405" y="129" style="font-size:15px">−8</text><rect class="cella" x="310" y="140" width="38" height="34"/><text class="ms" x="329" y="163" style="font-size:15px">4</text><rect class="cell" x="348" y="140" width="38" height="34"/><text class="ms off" x="367" y="163" style="font-size:15px">4</text><rect class="cella" x="386" y="140" width="38" height="34"/><text class="ms" x="405" y="163" style="font-size:15px">−1</text><text x="367" y="208" class="c ca" style="font-size:16px">−9</text><text x="507" y="58" class="c" style="font-size:14px;font-weight:700">刪第 1 列第 1 行</text><rect class="cell" x="450" y="72" width="38" height="34"/><text class="ms off" x="469" y="95" style="font-size:15px">1</text><rect class="cell" x="488" y="72" width="38" height="34"/><text class="ms off" x="507" y="95" style="font-size:15px">−2</text><rect class="cell" x="526" y="72" width="38" height="34"/><text class="ms off" x="545" y="95" style="font-size:15px">2</text><rect class="cell" x="450" y="106" width="38" height="34"/><text class="ms off" x="469" y="129" style="font-size:15px">8</text><rect class="cella" x="488" y="106" width="38" height="34"/><text class="ms" x="507" y="129" style="font-size:15px">11</text><rect class="cella" x="526" y="106" width="38" height="34"/><text class="ms" x="545" y="129" style="font-size:15px">−8</text><rect class="cell" x="450" y="140" width="38" height="34"/><text class="ms off" x="469" y="163" style="font-size:15px">4</text><rect class="cella" x="488" y="140" width="38" height="34"/><text class="ms" x="507" y="163" style="font-size:15px">4</text><rect class="cella" x="526" y="140" width="38" height="34"/><text class="ms" x="545" y="163" style="font-size:15px">−1</text><text x="507" y="208" class="c ca" style="font-size:16px">21</text><text x="667" y="58" class="c" style="font-size:14px;font-weight:700">det A：全部</text><rect class="cellh" x="610" y="72" width="38" height="34"/><text class="ms" x="629" y="95" style="font-size:15px">1</text><rect class="cellh" x="648" y="72" width="38" height="34"/><text class="ms" x="667" y="95" style="font-size:15px">−2</text><rect class="cellh" x="686" y="72" width="38" height="34"/><text class="ms" x="705" y="95" style="font-size:15px">2</text><rect class="cellh" x="610" y="106" width="38" height="34"/><text class="ms" x="629" y="129" style="font-size:15px">8</text><rect class="cellh" x="648" y="106" width="38" height="34"/><text class="ms" x="667" y="129" style="font-size:15px">11</text><rect class="cellh" x="686" y="106" width="38" height="34"/><text class="ms" x="705" y="129" style="font-size:15px">−8</text><rect class="cellh" x="610" y="140" width="38" height="34"/><text class="ms" x="629" y="163" style="font-size:15px">4</text><rect class="cellh" x="648" y="140" width="38" height="34"/><text class="ms" x="667" y="163" style="font-size:15px">4</text><rect class="cellh" x="686" y="140" width="38" height="34"/><text class="ms" x="705" y="163" style="font-size:15px">−1</text><text x="667" y="208" class="c cb" style="font-size:16px">45</text><text x="310" y="236" class="c ca" style="font-size:15px">主子式和 = 27 − 9 + 21 = 39</text></svg><figcaption>圖 2：方法二的四個係數各自來自哪些元素。主子式就是「刪掉同號的列和行」剩下的 2×2 行列式。</figcaption></figure>
+  <p>代入得 −<span class="i">t</span><sup>3</sup> + 11<span class="i">t</span><sup>2</sup> − 39<span class="i">t</span> + 45。寫得很快，但還要自己分解，所以最適合配方法三一起用。</p>
+
+  <h4>方法三：用 trace 和 det 猜特徵值（也是最好的驗算）</h4>
+  <figure class="trfig"><svg viewBox="0 0 760 330" role="img" aria-label="在特徵向量方向上，A 把單位方塊拉成 3×3×5 的長方體"><defs><marker id="k3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--ink)" d="M0,0 L10,5 L0,10 z"/></marker></defs><text x="20" y="28" class="h">在特徵向量方向看 A：每個方向各自伸縮 λ 倍</text><polygon class="f1" points="60.0,250.0 120.0,250.0 120.0,190.0 60.0,190.0"/><polygon class="f2" points="60.0,190.0 120.0,190.0 153.0,167.2 93.0,167.2"/><polygon class="f3" points="120.0,250.0 153.0,227.2 153.0,167.2 120.0,190.0"/><line class="vc" x1="60.0" y1="250.5" x2="120.0" y2="250.5"/><line class="va" x1="60.0" y1="250.0" x2="60.0" y2="190.0"/><line class="vg" x1="120.0" y1="250.0" x2="153.0" y2="227.2"/><text x="90" y="272" class="c cb">v₁ 方向：1</text><text x="48" y="220" class="ca" style="text-anchor:end">v₂：1</text><text x="144.5" y="252.6" class="cg">v₃：1</text><text x="40" y="300" class="mut">體積 1</text><line class="br" style="stroke-width:1.8" x1="205" y1="180" x2="285" y2="180" marker-end="url(#k3)"/><text x="245" y="168" class="c" style="font-weight:700">乘 A</text><polygon class="f1" points="320.0,290.0 410.0,290.0 410.0,140.0 320.0,140.0"/><polygon class="f2" points="320.0,140.0 410.0,140.0 459.5,105.8 369.5,105.8"/><polygon class="f3" points="410.0,290.0 459.5,255.8 459.5,105.8 410.0,140.0"/><line class="vc" x1="320.0" y1="290.5" x2="410.0" y2="290.5"/><line class="va" x1="320.0" y1="290.0" x2="320.0" y2="140.0"/><line class="vg" x1="410.0" y1="290.0" x2="459.5" y2="255.8"/><text x="365" y="312" class="c cb">×3（λ=3）</text><text x="312" y="215" class="ca" style="text-anchor:end">×5</text><text x="312" y="233" class="ca" style="text-anchor:end">（λ=5）</text><text x="442.75" y="288.9" class="cg">×3（λ=3）</text><rect class="bx" x="520" y="70" width="220" height="190" rx="10"/><text x="536" y="100" style="font-weight:700">體積變幾倍？</text><text x="536" y="126" class="eq">3 × 3 × 5 = <tspan class="cb">45 = det A</tspan></text><text x="536" y="166" style="font-weight:700">伸縮倍率加起來</text><text x="536" y="192" class="eq">3 + 3 + 5 = <tspan class="cb">11 = tr A</tspan></text><text x="536" y="232" class="mut" style="font-size:13px">反過來：知道 tr、det，</text><text x="536" y="250" class="mut" style="font-size:13px">就能猜 λ：和 11、積 45</text><text x="520" y="300" class="mut" style="font-size:12px">示意圖：特徵向量不一定互相垂直，</text><text x="520" y="316" class="mut" style="font-size:12px">畫成直角只是方便看。</text></svg><figcaption>圖 3：方法三的幾何意義——det 是體積倍率 = 特徵值的積；trace = 特徵值的和。</figcaption></figure>
+  <p>特徵值的和 = tr <span class="i">A</span> = 11，積 = det <span class="i">A</span> = 45。把 45 拆成三個整數、相加又是 11 的只有 <b>3, 3, 5</b>。再用兩兩相乘的和檢查：3·3 + 3·5 + 3·5 = 39，正好是方法二的係數 ✓。</p>
+
+  <div class="recipe"><h4>考試時怎麼選</h4><ol>
+    <li>先花 10 秒找：有沒有兩行（或兩列）相加／相減後出現 0、<span class="i">c−t</span>、<span class="i">c−t</span>？有 → <b>方法一</b>。</li>
+    <li>找不到 → <b>方法二</b>寫出 CP，再用<b>方法三</b>猜根。</li>
+    <li>不管用哪招，最後都用方法三驗算：特徵值和 = tr、積 = det。</li>
+  </ol></div>
+  </div>
+
+  <p class="ex-title">不能對角化的經典例子：<span class="mx" data-m="2,1;0,2"></span>（作業 #80）</p>
+  <p>只有一個特徵值 2（重數 2），<span class="i">A</span> − 2<span class="i">I</span> = <span class="mx" data-m="0,1;0,0"></span> 的零空間只有 1 維 &lt; 2，所以不行。更快的理由：如果只有一個特徵值 <span class="i">c</span> 又能對角化，那 <span class="i">A = P</span>(<span class="i">cI</span>)<span class="i">P</span><sup>−1</sup> = <span class="i">cI</span>，但 <span class="i">A</span> ≠ 2<span class="i">I</span>。</p>
+
+  <h3>自我檢測</h3>
+  <ol class="quiz" data-quiz="s53">
+    <li data-a="F"><span class="q">若 <span class="i">n×n</span> 矩陣有 <span class="i">n</span> 個相異的特徵向量，則它可對角化。</span><span class="fb"><span class="i">v</span>、2<span class="i">v</span>、3<span class="i">v</span> 都相異但線性相依。要的是 <span class="i">n</span> 個線性獨立的特徵向量。</span></li>
+    <li data-a="F"><span class="q">每個可對角化的 <span class="i">n×n</span> 矩陣都有 <span class="i">n</span> 個相異特徵值。</span><span class="fb"><span class="i">I</span> 可對角化，只有一個特徵值。</span></li>
+    <li data-a="F"><span class="q">可對角化的矩陣一定可逆。</span><span class="fb"><span class="mx" data-m="1,0;0,0"></span> 已經是對角矩陣，但不可逆。</span></li>
+    <li data-a="T"><span class="q">若 <span class="i">A = PDP</span><sup>−1</sup>（<span class="i">D</span> 對角），則 <span class="i">A</span> 的特徵值就是 <span class="i">D</span> 的對角元素。</span><span class="fb"><span class="i">A</span> 與 <span class="i">D</span> 相似，CP 相同。</span></li>
+    <li data-a="F"><span class="q">若 CP 能分解成一次因式的乘積，則 <span class="i">A</span> 可對角化。</span><span class="fb"><span class="mx" data-m="2,1;0,2"></span>：CP = (<span class="i">t</span>−2)<sup>2</sup> 但不能對角化。</span></li>
+    <li data-a="T"><span class="q">若 <span class="i">A</span> 可對角化且 1 是唯一的特徵值，則 <span class="i">A = I</span>。</span><span class="fb"><span class="i">A = PIP</span><sup>−1</sup> = <span class="i">I</span>（作業 #80）。</span></li>
+    <li data-a="T"><span class="q">對應相異特徵值的特徵向量所成的集合線性獨立。</span><span class="fb">Thm 5.3。</span></li>
+  </ol>
+  <p class="score" data-score="s53"></p>
+
+  <h3>現在去寫作業</h3>
+  <table class="hw" id="hw" data-hw="s53"><thead><tr><th>題號</th><th>用哪個食譜／提示</th><th>完成</th></tr></thead><tbody>
+    <tr><td>9<span class="hot">考過原題</span></td><td>上面的例題。先遮住答案自己寫一次。</td></tr>
+    <tr><td>10</td><td>CP = −(<span class="i">t</span>−3)<sup>3</sup>：只有一個特徵值，能對角化 ⇔ <span class="i">A</span> = 3<span class="i">I</span>，所以馬上知道不行。</td></tr>
+    <tr><td>20、5.R 25</td><td>完整四步食譜。重數 ≥ 2 的特徵值一定要檢查維度。</td></tr>
+    <tr><td>TF 29–48</td><td>上面的自測 + 判斷條件。</td></tr>
+    <tr><td>56</td><td>(a) 兩個 CP 算出來比較；(b)(c) 各自檢查特徵空間維度。</td></tr>
+    <tr><td>60、61</td><td>特徵向量和特徵值已給：直接排出 <span class="i">P</span>、<span class="i">D</span>，算 <span class="i">PDP</span><sup>−1</sup>。</td></tr>
+    <tr><td>70、5.R 32</td><td>CP 含參數 <span class="i">c</span>：<span class="i">c</span> 和其他根都不同時一定可以；<span class="i">c</span> 等於另一個根時，再檢查那個重根的維度。</td></tr>
+    <tr><td>80<span class="hot">考過</span></td><td>上面的「只有一個特徵值」論證。</td></tr>
+    <tr><td>81–84</td><td>寫出 <span class="i">A = PDP</span><sup>−1</sup> 後：<span class="i">A</span><sup>T</sup> = (<span class="i">P</span><sup>−1</sup>)<sup>T</sup><span class="i">DP</span><sup>T</sup>、<span class="i">A</span><sup>−1</sup> = <span class="i">PD</span><sup>−1</sup><span class="i">P</span><sup>−1</sup>、<span class="i">A<sup>k</sup> = PD<sup>k</sup>P</span><sup>−1</sup>。</td></tr>
+    <tr><td>85</td><td>相似具遞移性；特徵向量的關係同 5.2 #84。</td></tr>
+    <tr><td>86–89</td><td>都從 <span class="i">A = PDP</span><sup>−1</sup> 出發：立方根取 <span class="i">D</span><sup>1/3</sup>；冪零 ⇒ <span class="i">D</span> = <span class="i">O</span>；<span class="i">f</span>(<span class="i">A</span>) = <span class="i">Pf</span>(<span class="i">D</span>)<span class="i">P</span><sup>−1</sup>；tr(<span class="i">AB</span>) = tr(<span class="i">BA</span>)。</td></tr>
+    <tr><td>5.R 39–42</td><td>39：分 <span class="i">a = b</span>、<span class="i">a ≠ b</span> 兩種情況看 dim <span class="i">E<sub>a</sub></span>；41：(<span class="i">I − A</span>)<span class="i">v</span> = 0 ⇔ <span class="i">Av = v</span>；42：對角矩陣互相可交換。</td></tr>
+  </tbody></table>
+  <label class="done-toggle"><input type="checkbox" data-done="s53"> 我學完 5.3 了</label>
+</section>
+<nav class="pager" id="pager" aria-label="上一頁／下一頁"></nav>
+</main>
+</div>
+
+<script src="../data/site.js"></script>
+<script src="../data/hw.js"></script>
+<script src="../hw/solutions.js"></script>
+<script src="../data/finalpast.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/hw.js"></script>
+<script src="../assets/js/plane.js"></script>
+<script src="../assets/js/demos/power.js"></script>
+</body>
+</html>
