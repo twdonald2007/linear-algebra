@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.4　Least-squares approximation｜線性代數自學站</title>
-<link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=4">
 <meta name="theme-color" content="#F2F4F3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -26,7 +26,7 @@
 
   <h3>先看圖</h3>
   <p>拖動綠色的資料點。藍線是 least-squares line，紅色虛線是每個點的 vertical error <span class="i">y<sub>i</sub></span> − (<span class="i">a</span><sub>0</sub> + <span class="i">a</span><sub>1</sub><span class="i">x<sub>i</sub></span>)。<span class="i">E</span> 是這些紅線長度的平方和；藍線是讓 <span class="i">E</span> 最小的那一條。把所有點拖到同一條線上，<span class="i">E</span> 會變成 0。</p>
-  <div class="demo" id="lsqDemo">
+  <div class="demo" id="lsqDemo"><div class="viz-head"><span class="viz-t">互動圖</span><b class="viz-h">Least-squares line 讓紅色誤差的平方和最小</b></div><p class="viz-k"><span>重點</span>E 量的是垂直方向的誤差；所有點都在同一條線上時 E = 0。</p>
     <div class="row">
       <canvas width="440" height="440" aria-label="可拖曳資料點的 least-squares line 圖"></canvas>
       <div class="side">
@@ -50,6 +50,8 @@ $$\mathbf{y} = \begin{bmatrix}y_1\\ \vdots\\ y_n\end{bmatrix},\quad \mathbf{v}_1
 則 $E = \|\mathbf{y} - C\mathbf{a}\|^2$，$\mathbf{a} = (a_0, a_1)$。$E$ 最小 $\iff$ $C\mathbf{a}$ 是 $W$ 中最接近 $\mathbf{y}$ 的 vector，也就是 $C\mathbf{a} = P_W\mathbf{y}$。因為 $x_i$ 互不相同，$C$ 的 columns linearly independent，所以
 $$\mathbf{a} = (C^TC)^{-1}C^T\mathbf{y}, \qquad\text{等價於解 normal equations } C^TC\,\mathbf{a} = C^T\mathbf{y}.$$
 <div class="src">二次式 $y = a_0 + a_1x + a_2x^2$：再加一個 column $\mathbf{v}_3 = (x_1^2,\ldots,x_n^2)$，$n \ge 3$ 且 $x_i$ 互不相同時同一個公式成立。$k$ 次多項式同理。</div></div>
+  <figure class="viz"><div class="viz-head"><span class="viz-t">圖解</span><b class="viz-h">Least squares 就是從 y 垂直落到 Col C</b></div><p class="viz-k"><span>重點</span>最近的點 Ca = P<sub>W</sub> y；誤差 e = y − Ca 垂直於 Col C，寫成式子就是 normal equations。</p><svg viewBox="0 0 680 290" role="img" aria-label="least squares 的幾何意義" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah1ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17212B"/></marker><marker id="ah1mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6B77"/></marker><marker id="ah1rule" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D5DCDF"/></marker><marker id="ah1grid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E3E8EA"/></marker><marker id="ah1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2457C5"/></marker><marker id="ah1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C77D0A"/></marker><marker id="ah1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F7B5A"/></marker><marker id="ah1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B5364B"/></marker><marker id="ah1wash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8EEF8"/></marker></defs><polygon points="30,256 335,256 410,160 105,160" fill="#E8EEF8" stroke="#2457C5" stroke-width="1.4" stroke-opacity=".6"/><text x="48.0" y="247.0" fill="#2457C5" font-size="14" text-anchor="start" font-family="var(--sans)" font-weight="700">W = Col C</text><line x1="150.0" y1="228.0" x2="205.0" y2="240.0" stroke="#5C6B77" stroke-width="1.6" marker-end="url(#ah1mut)" stroke-dasharray="5 4"/><line x1="205.0" y1="240.0" x2="285.0" y2="58.0" stroke="#5C6B77" stroke-width="1.3" stroke-dasharray="3 4"/><text x="214.0" y="276.0" fill="#5C6B77" font-size="12.5" text-anchor="start" font-family="var(--sans)">灰色：平面上別的點，離 y 都比較遠</text><line x1="150.0" y1="228.0" x2="285.0" y2="58.0" stroke="#2457C5" stroke-width="2.6" marker-end="url(#ah1b)"/><text x="289.0" y="50.0" fill="#2457C5" font-size="17" text-anchor="middle" font-family="var(--math)" font-style="italic">y</text><line x1="150.0" y1="228.0" x2="285.0" y2="206.0" stroke="#0F7B5A" stroke-width="2.6" marker-end="url(#ah1g)"/><line x1="285.0" y1="206.0" x2="285.0" y2="58.0" stroke="#B5364B" stroke-width="2.2" stroke-dasharray="6 4"/><polyline points="285.0,193.0 297.9,190.8 297.9,203.8" fill="none" stroke="#5C6B77" stroke-width="1.2"/><text x="298" y="228" fill="#0F7B5A" font-size="15" font-family="var(--math)" font-style="italic">Ca = P<tspan baseline-shift="sub" font-size="10">W</tspan>y</text><text x="295.0" y="128.0" fill="#B5364B" font-size="14" text-anchor="start" font-family="var(--math)" font-style="italic">e = y − Ca</text><text x="295.0" y="146.0" fill="#B5364B" font-size="14" text-anchor="start" font-family="var(--sans)" font-weight="700">⟂ W</text><text x="150.0" y="245.0" fill="#5C6B77" font-size="13" text-anchor="middle" font-family="var(--sans)">0</text><rect x="440" y="40" width="228" height="232" rx="8" fill="#fff" stroke="#D5DCDF" stroke-width="1.2"/><text x="458.0" y="72.0" fill="#17212B" font-size="14.5" text-anchor="start" font-family="var(--sans)" font-weight="700">E = ‖y − Ca‖²</text><text x="458.0" y="102.0" fill="#5C6B77" font-size="13.5" text-anchor="start" font-family="var(--sans)">最小</text><text x="458.0" y="132.0" fill="#B5364B" font-size="13.5" text-anchor="start" font-family="var(--sans)">⇔ e 垂直於 W</text><text x="458.0" y="162.0" fill="#B5364B" font-size="13.5" text-anchor="start" font-family="var(--sans)">⇔ e 垂直於 C 的每個 column</text><text x="458.0" y="192.0" fill="#17212B" font-size="14.5" text-anchor="start" font-family="var(--sans)" font-weight="700">⇔ Cᵀ(y − Ca) = 0</text><text x="458.0" y="222.0" fill="#0F7B5A" font-size="14.5" text-anchor="start" font-family="var(--sans)" font-weight="700">⇔ CᵀCa = Cᵀy</text><text x="458.0" y="252.0" fill="#5C6B77" font-size="13.5" text-anchor="start" font-family="var(--sans)">（normal equations）</text></svg><figcaption>資料 y 通常不在 W = Col C 這個平面上（方程組 Ca = y inconsistent），所以退而求其次：在平面上找最接近 y 的點。最近的點就是從 y 垂直落下去的腳 P<sub>W</sub>y，這時誤差 e = y − Ca 和平面垂直（紅色虛線）；平面上任何別的點（灰色）都比較遠。「e 垂直於 C 的每個 column」寫成式子就是 Cᵀ(y − Ca) = 0，整理後就是 normal equations。做完題目可以用 e·v₁ = e·v₂ = 0 驗算。</figcaption></figure>
+
   <div class="warn"><b>三個容易錯的地方：</b>(1) <span class="i">E</span> 量的是<b>垂直</b>距離的平方和，不是點到直線的垂直投影距離。(2) <span class="i">C</span> 的第一個 column 是全 1，對應 <span class="i">a</span><sub>0</sub>；順序寫反答案也會反。(3) 不必真的求 (<span class="i">C</span><sup>T</sup><span class="i">C</span>)<sup>−1</sup>，直接解 2×2 或 3×3 的 normal equations 比較快也比較不會算錯。</div>
 
   <div class="recipe"><h4>解題食譜：least-squares line（或 quadratic）</h4><ol>
@@ -94,9 +96,9 @@ $$\mathbf{a} = (C^TC)^{-1}C^T\mathbf{y}, \qquad\text{等價於解 normal equatio
 <script src="../data/hw.js"></script>
 <script src="../hw/solutions.js"></script>
 <script src="../data/finalpast.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/mobile.js"></script>
-<script src="../assets/js/hw.js"></script>
+<script src="../assets/js/core.js?v=4"></script>
+<script src="../assets/js/mobile.js?v=4"></script>
+<script src="../assets/js/hw.js?v=4"></script>
 <script src="../assets/js/plane.js"></script>
 <script src="../assets/js/demos/lsq.js"></script>
 </body>

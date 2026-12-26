@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2.7　Linear transformation 與 standard matrix｜線性代數自學站</title>
-<link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=4">
 <meta name="theme-color" content="#F2F4F3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -26,7 +26,7 @@
 
   <h3>先看圖</h3>
   <p>linear transformation 由 <span class="i">e</span><sub>1</sub>、<span class="i">e</span><sub>2</sub> 被送到哪裡完全決定。拖動兩個琥珀色端點 <span class="i">T</span>(<span class="i">e</span><sub>1</sub>)、<span class="i">T</span>(<span class="i">e</span><sub>2</sub>)：它們就是 standard matrix 的兩個 columns，整個網格跟著變形。藍色單位正方形變成平行四邊形，面積是 |det <span class="i">A</span>|（3.1、3.2 會用到）；兩個端點共線時面積變 0，rank 掉成 1，這個變換既不是 one-to-one 也不是 onto（2.8）。</p>
-  <div class="demo" id="transDemo">
+  <div class="demo" id="transDemo"><div class="viz-head"><span class="viz-t">互動圖</span><b class="viz-h">Standard matrix 的 columns 就是 T(e₁)、T(e₂)</b></div><p class="viz-k"><span>重點</span>單位正方形變成平行四邊形，面積 = |det A|；面積變 0 時 rank 掉成 1。</p>
     <div class="row">
       <canvas width="440" height="440" aria-label="可拖曳的線性變換圖，顯示網格與單位正方形的像"></canvas>
       <div class="side">
@@ -88,8 +88,8 @@ $$A = [T(\mathbf{e}_1)\ T(\mathbf{e}_2)\ \cdots\ T(\mathbf{e}_n)]$$
 <script src="../data/site.js"></script>
 <script src="../data/exams.js"></script>
 <script src="../assets/js/exams.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/mobile.js"></script>
+<script src="../assets/js/core.js?v=4"></script>
+<script src="../assets/js/mobile.js?v=4"></script>
 <script src="../assets/js/plane.js"></script>
 <script src="../assets/js/demos/trans.js"></script>
 </body>

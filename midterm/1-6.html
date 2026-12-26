@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1.6　Span｜線性代數自學站</title>
-<link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=4">
 <meta name="theme-color" content="#F2F4F3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -26,7 +26,7 @@
 
   <h3>先看圖</h3>
   <p>拖動藍色的 <span class="i">u</span> 和琥珀色的 <span class="i">v</span>。只要兩者不共線，Span{<span class="i">u, v</span>} 就是整個平面，綠色的 <span class="i">b</span> 放哪裡都能寫成 <span class="i">c</span><sub>1</sub><span class="i">u</span> + <span class="i">c</span><sub>2</sub><span class="i">v</span>；把 <span class="i">v</span> 拖到 <span class="i">u</span> 那條線上，Span 塌成一條線，線外的 <span class="i">b</span> 就找不到係數。</p>
-  <div class="demo" id="spanDemo">
+  <div class="demo" id="spanDemo"><div class="viz-head"><span class="viz-t">互動圖</span><b class="viz-h">兩個 vectors 能不能 span 整個平面</b></div><p class="viz-k"><span>重點</span>不共線 → Span{u, v} 是整個平面；共線 → 只剩一條線，線外的 b 找不到係數。</p>
     <div class="row">
       <canvas width="440" height="440" aria-label="可拖曳的 span 探索圖"></canvas>
       <div class="side">
@@ -87,8 +87,8 @@ $$\operatorname{Span} S = \{c_1\mathbf{u}_1 + \cdots + c_k\mathbf{u}_k : c_1,\ld
 <script src="../data/site.js"></script>
 <script src="../data/exams.js"></script>
 <script src="../assets/js/exams.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/mobile.js"></script>
+<script src="../assets/js/core.js?v=4"></script>
+<script src="../assets/js/mobile.js?v=4"></script>
 <script src="../assets/js/plane.js"></script>
 <script src="../assets/js/demos/span.js"></script>
 </body>
