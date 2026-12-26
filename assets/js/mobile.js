@@ -35,9 +35,10 @@
     const arrL=document.createElement("span"),arrR=document.createElement("span");arrL.className="hs-edge left";arrR.className="hs-edge right";arrL.textContent="‹";arrR.textContent="›";arrL.setAttribute("aria-hidden","true");arrR.setAttribute("aria-hidden","true");wrap.append(arrL,arrR);
     wraps.push({wrap,hs,upd})});
   const updAll=()=>wraps.forEach(w=>w.upd());addEventListener("resize",updAll);addEventListener("load",updAll);updAll();
-  if("IntersectionObserver" in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const w=wraps.find(x=>x.wrap===e.target);io.unobserve(e.target);
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const w=wraps.find(x=>x.wrap===e.target);io.unobserve(e.target);
       if(!w||!w.wrap.classList.contains("can")||w.wrap.classList.contains("seen"))return;
-      w.wrap.dataset.demo="1";setTimeout(()=>{w.hs.scrollTo({left:56,behavior:"smooth"});setTimeout(()=>{w.hs.scrollTo({left:0,behavior:"smooth"});setTimeout(()=>{delete w.wrap.dataset.demo},700)},650)},350)}),{threshold:.6});
+      setTimeout(()=>w.wrap.classList.add("seen"),4000);/* 看過 4 秒後提示自動淡出，不擋住圖 */
+      if(reduce)return;w.wrap.dataset.demo="1";setTimeout(()=>{w.hs.scrollTo({left:56,behavior:"smooth"});setTimeout(()=>{w.hs.scrollTo({left:0,behavior:"smooth"});setTimeout(()=>{delete w.wrap.dataset.demo},700)},650)},350)}),{threshold:.6});
     wraps.forEach(w=>io.observe(w.wrap))}
 })();
 
