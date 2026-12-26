@@ -1,0 +1,62 @@
+/* 手機／iPad 版面（只在 GitHub Pages 版載入；搭配 assets/js/mobile.js） */
+.mbar,.scrim{display:none}
+@media (min-width:1025px) and (max-width:1279px){
+  .shell{grid-template-columns:250px minmax(0,1fr)}
+  nav.rail{padding:1.1rem .7rem 2rem}
+  .rail li a{font-size:.9rem}
+  main{padding:0 1.6rem 5rem}
+}
+@media (max-width:1024px){
+  .shell{display:block}
+  .mbar{display:flex;align-items:center;gap:.6rem;position:sticky;top:0;z-index:40;height:56px;padding:0 .7rem 0 .4rem;padding-top:env(safe-area-inset-top);background:rgba(242,244,243,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+  .mbar .menu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+  .mbar .menu:active{background:#DDE3E2}
+  .mbar .ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+  .mbar .ttl b{font-family:var(--serif);font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar .ttl small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar .prog{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  nav.rail{position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(86vw,360px);height:100%;height:100dvh;border-right:1px solid var(--rule);border-bottom:0;transform:translateX(-102%);transition:transform .22s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:calc(1.2rem + env(safe-area-inset-top));padding-bottom:calc(2rem + env(safe-area-inset-bottom));box-shadow:none}
+  .rail ol{display:block}
+  .rail li a{padding:.62rem .6rem;font-size:1rem;min-height:44px;align-items:center}
+  body.nav-open nav.rail{transform:none;box-shadow:0 0 40px rgba(0,0,0,.18)}
+  .scrim{display:block;position:fixed;inset:0;z-index:50;background:rgba(23,33,43,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  body.nav-open{overflow:hidden}
+  main{padding:0 1.25rem calc(4rem + env(safe-area-inset-bottom))}
+  section.lesson{padding-top:1.2rem}
+  /* 按鈕夠大好按 */
+  ol.quiz button,.done-toggle,.sol-btn,.ex-btn,.dl-btn,.pager a{min-height:44px}
+  table.hw .ex-btn{padding:.35rem .7rem;margin-top:.3rem}
+  .ex-imgs .sol-btn{padding:.45rem .9rem}
+  /* 圖解：太窄時可左右滑 */
+  figure.viz{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  figure.viz figcaption{position:sticky;left:0}
+}
+@media (max-width:680px){
+  html{font-size:103%}
+  main{padding:0 .95rem calc(3.5rem + env(safe-area-inset-bottom))}
+  h2{font-size:1.55rem;line-height:1.35}
+  .thm,.warn,.recipe{padding:.8rem .85rem}
+  figure.viz{padding:.7rem .6rem}
+  figure.viz svg{min-width:600px}
+  figure.viz .swipe{display:block}
+  table.hw{font-size:.92rem}
+  table.hw th,table.hw td{padding:.5rem .35rem}
+  h3.has-dl{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .hw-bar{justify-content:stretch}.hw-bar .dl-btn{width:100%;justify-content:center}
+  .ex-imgs img{width:100%!important}
+  .mx{font-size:.95em}
+  .pager{flex-direction:column;gap:.6rem}
+  .pager a{width:100%}
+  ol.steps,.steps{padding-left:1.2rem}
+}
+figure.viz .swipe{display:none;font-size:.75rem;color:var(--muted);margin:-.2rem 0 .3rem}
+@media (max-width:1024px){
+  .trfig{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.hw th:last-child{white-space:nowrap;width:2.8rem}
+}
+@media (max-width:680px){
+  .trfig svg{min-width:640px}
+  table.hw td:first-child{width:32%}
+  table.hw td{word-break:break-word}
+}
