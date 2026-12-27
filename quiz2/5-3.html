@@ -62,7 +62,7 @@ $$\lambda_1, \dots, \lambda_k \text{ 兩兩相異},\; A\mathbf{v}_i = \lambda_i\
     <li>所有基底向量排成 <span class="i">P</span>，對應特徵值按同樣順序放進 <span class="i">D</span>。驗算 <span class="i">AP = PD</span>（不用算 <span class="i">P</span><sup>−1</sup>）。</li>
   </ol></div>
 
-  <p class="ex-title">逐步例題（2024 Quiz 第 1 題 = 作業 5.3 #9）：<span class="i">A</span> = <span class="mx" data-m="1,-2,2;8,11,-8;4,4,-1"></span></p>
+  <p class="ex-title">逐步例題（2024 Quiz 第 1 題 = 作業 5.3 #9）：<span class="i">A</span> = <span class="mx" data-m="1,-2,2;8,11,-8;4,4,-1"></span><span class="ex-goal"><b>題目要求</b>(a) 求 characteristic polynomial 和 eigenvalues；(b) 判斷 A 是否 diagonalizable，是的話求 P、D 使 A = PDP<sup>−1</sup>。</span></p>
   <ol class="steps">
     <li><div class="ask">(a) 求 CP。展開後是三次式，怎麼分解？（更快的做法見下方「三個快招」）</div><div class="ans">det(<span class="i">A − tI</span>) = −<span class="i">t</span><sup>3</sup> + 11<span class="i">t</span><sup>2</sup> − 39<span class="i">t</span> + 45。常數 45 的因數試 <span class="i">t</span> = 3：−27 + 99 − 117 + 45 = 0 ✓。除掉 (<span class="i">t</span>−3) 後得 −(<span class="i">t</span>−3)(<span class="i">t</span><sup>2</sup> − 8<span class="i">t</span> + 15) = <b>−(<span class="i">t</span>−5)(<span class="i">t</span>−3)<sup>2</sup></b>。</div></li>
     <li><div class="ask">λ = 3（重數 2）：求 <span class="i">E</span><sub>3</sub>，維度夠不夠？</div><div class="ans"><span class="i">A</span> − 3<span class="i">I</span> = <span class="mx" data-m="-2,-2,2;8,8,-8;4,4,-4"></span> → RREF <span class="mx" data-m="1,1,-1;0,0,0;0,0,0"></span>，<span class="i">x</span><sub>1</sub> = −<span class="i">x</span><sub>2</sub> + <span class="i">x</span><sub>3</sub>。基底 {(−1,1,0), (1,0,1)}，dim = 2 = 重數 ✓。</div></li>
@@ -99,7 +99,7 @@ $$\lambda_1, \dots, \lambda_k \text{ 兩兩相異},\; A\mathbf{v}_i = \lambda_i\
   </ol></div>
   </div>
 
-  <p class="ex-title">不能對角化的經典例子：<span class="mx" data-m="2,1;0,2"></span>（作業 #80）</p>
+  <p class="ex-title">不能對角化的經典例子：<span class="mx" data-m="2,1;0,2"></span>（作業 #80）<span class="ex-goal"><b>題目要求</b>說明為甚麼這個 matrix 不是 diagonalizable。</span></p>
   <p>只有一個特徵值 2（重數 2），<span class="i">A</span> − 2<span class="i">I</span> = <span class="mx" data-m="0,1;0,0"></span> 的零空間只有 1 維 &lt; 2，所以不行。更快的理由：如果只有一個特徵值 <span class="i">c</span> 又能對角化，那 <span class="i">A = P</span>(<span class="i">cI</span>)<span class="i">P</span><sup>−1</sup> = <span class="i">cI</span>，但 <span class="i">A</span> ≠ 2<span class="i">I</span>。</p>
 
   <h3>自我檢測</h3>

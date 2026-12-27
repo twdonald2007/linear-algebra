@@ -102,7 +102,7 @@ $$\mathbf{z} = \frac{\mathbf{v}\cdot\mathbf{a}}{\|\mathbf{a}\|^{2}}\,\mathbf{a},
 $$\mathbf{w} = (\mathbf{v}\cdot\mathbf{w}_1)\mathbf{w}_1 + (\mathbf{v}\cdot\mathbf{w}_2)\mathbf{w}_2.$$
 <b>怎麼選？</b>比較 $\dim W$ 和 $\dim W^{\perp}$，往<b>維度小</b>的那邊投影。題目給 $W = \operatorname{Null}(\text{一兩列})$ 時，$W^{\perp}$ 很小，用方法一；題目直接給 $W$ 的基底、而且 $\dim W$ 很小時，用方法二。考試若指定「用 Gram–Schmidt」，就一定要寫方法二。</div>
 
-  <p class="ex-title">逐步例題 B（2024 Quiz 第 2 題）：<span class="i">W</span> = Null[1 1 1 1 1]，<span class="i">v</span> = (1, 2, 3, 4, 5)。</p>
+  <p class="ex-title">逐步例題 B（2024 Quiz 第 2 題）：<span class="i">W</span> = Null[1 1 1 1 1]，<span class="i">v</span> = (1, 2, 3, 4, 5)。<span class="ex-goal"><b>題目要求</b>把 v 拆成 v = w + z（w ∈ W、z ∈ W<sup>⊥</sup>），也就是求 v 在 W 上的 orthogonal projection w。</span></p>
   <ol class="steps">
     <li><div class="ask">用捷徑：<span class="i">W</span><sup>⊥</sup> 由誰生成？</div><div class="ans"><span class="i">a</span> = (1,1,1,1,1)。如果硬做 Gram–Schmidt，<span class="i">W</span> 是 4 維，要正交化 4 個向量，考試 10 分鐘做不完。</div></li>
     <li><div class="ask">算 <span class="i">z</span> 與 <span class="i">w</span>。</div><div class="ans"><span class="i">v·a</span> = 15，‖<span class="i">a</span>‖<sup>2</sup> = 5，<span class="i">z</span> = 3<span class="i">a</span>；<span class="i">w</span> = <span class="i">v</span> − 3<span class="i">a</span> = <b>(−2, −1, 0, 1, 2)</b>。檢查各分量相加 = 0 ✓。</div></li>
